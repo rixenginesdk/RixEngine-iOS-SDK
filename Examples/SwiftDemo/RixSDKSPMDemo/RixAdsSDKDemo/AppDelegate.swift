@@ -16,9 +16,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         // 延后 SDK 初始化到首帧渲染之后，避免 didFinishLaunching 阻塞导致白屏。
-        DispatchQueue.main.async { [weak self] in
-            self?.initAlxSDK()
-        }
+        initAlxSDK()
+        
         return true
     }
 
