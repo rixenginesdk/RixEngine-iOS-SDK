@@ -16,6 +16,15 @@ The core SDK is distributed with zero third-party dependencies via CocoaPods and
 
 ---
 
+## 📌 SKAdNetwork IDs
+
+Both demo projects in this repository already ship a complete, deduplicated `SKAdNetworkItems` list in their `Info.plist`: **119 unique identifiers** in total (**117** `*.skadnetwork` + **2** `*.adattributionkit`). Copy this array into your own app's `Info.plist` when integrating the SDK so that attribution works as expected.
+
+- **Full list & copy-ready plist snippet**: [SKAdNetworkIDs.md](SKAdNetworkIDs.md) ([中文](SKAdNetworkIDs_ZH.md))
+- **Demo references**: [`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist) · [`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)
+
+---
+
 ## ✨ What's New in v2.3.0
 
 v2.3.0 is a comprehensive upgrade built on stability, driven by speed, and aimed at revenue.

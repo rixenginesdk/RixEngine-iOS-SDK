@@ -14,6 +14,15 @@
 
 ---
 
+## 📌 SKAdNetwork ID 列表
+
+本仓库的两个示例工程均已在各自的 `Info.plist` 中内置完整且已去重的 `SKAdNetworkItems` 列表：共 **119 个唯一标识符**（**117 个** `*.skadnetwork` + **2 个** `*.adattributionkit`）。接入 SDK 时，请将该数组复制到你自己的 App 的 `Info.plist` 中，以确保归因正常工作。
+
+- **完整列表与可直接复制的 plist 片段**：[SKAdNetworkIDs_ZH.md](SKAdNetworkIDs_ZH.md)（[English](SKAdNetworkIDs.md)）
+- **示例工程参考位置**：[`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist) · [`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)
+
+---
+
 ## ✨ 版本亮点
 
 v2.3.0 以「稳定」为底座、以「速度」为抓手、以「收益」为目标，带来一次全面升级。
