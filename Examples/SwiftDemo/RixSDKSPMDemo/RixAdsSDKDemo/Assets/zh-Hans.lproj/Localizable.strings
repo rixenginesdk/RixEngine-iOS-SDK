@@ -7,6 +7,7 @@
 */
 
 "ad_list"="广告列表";
+"ad_platforms"="广告平台";
 
 "alx_ads" = "广告";
 
@@ -68,3 +69,10 @@
 "levelPlay_banner"="LevelPlay广告: Banner";
 "levelPlay_interstitial"="LevelPlay广告: 插屏广告";
 "levelPlay_rewardVideo"="LevelPlay广告: 激励视频";
+
+"desc_alx_ad"="直接接入 RixEngine 广告服务。";
+"desc_admob_ad"="接入 Google AdMob 聚合平台。";
+"desc_max_ad"="接入 AppLovin MAX 聚合平台。";
+"desc_topOn_ad"="接入 TopOn 聚合平台。";
+"desc_levelPlay_ad"="接入 IronSource LevelPlay 聚合平台。";
+"sdk_info_copied"="SDK 信息已复制到剪贴板";

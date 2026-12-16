@@ -17,31 +17,31 @@ class MainListViewController: BasicMenuViewController {
     override var menuSections: [MenuSection] {
         [
             MenuSection(
-                title: "Ad Platforms",
+                title: NSLocalizedString("ad_platforms", comment: ""),
                 items: [
                     MenuItem(
-                        title: "Alx Ad",
-                        description: "Direct integration with RixEngine ad serving.",
+                        title: NSLocalizedString("alx_ad", comment: ""),
+                        description: NSLocalizedString("desc_alx_ad", comment: ""),
                         makeViewController: { RixAdsMainListVC() }
                     ),
                     MenuItem(
-                        title: "Admob Ad",
-                        description: "Google AdMob mediation integration.",
+                        title: NSLocalizedString("admob_ad", comment: ""),
+                        description: NSLocalizedString("desc_admob_ad", comment: ""),
                         makeViewController: { AdmobMainVC() }
                     ),
                     MenuItem(
-                        title: "Max Ad",
-                        description: "AppLovin MAX mediation integration.",
+                        title: NSLocalizedString("max_ad", comment: ""),
+                        description: NSLocalizedString("desc_max_ad", comment: ""),
                         makeViewController: { MaxMainVC() }
                     ),
                     MenuItem(
-                        title: "TopOn Ad",
-                        description: "TopOn mediation integration.",
+                        title: NSLocalizedString("topOn_ad", comment: ""),
+                        description: NSLocalizedString("desc_topOn_ad", comment: ""),
                         makeViewController: { TopOnMainVC() }
                     ),
                     MenuItem(
-                        title: "LevelPlay Ad",
-                        description: "IronSource LevelPlay mediation integration.",
+                        title: NSLocalizedString("levelPlay_ad", comment: ""),
+                        description: NSLocalizedString("desc_levelPlay_ad", comment: ""),
                         makeViewController: { LevelPlayMainVC() }
                     )
                 ]
@@ -321,7 +321,7 @@ extension MainListViewController {
 
     @objc private func headerContainerTapped() {
         UIPasteboard.general.string = sdkInfoClipboardText
-        let alert = UIAlertController(title: nil, message: "SDK 信息已复制到剪贴板", preferredStyle: .alert)
+        let alert = UIAlertController(title: nil, message: NSLocalizedString("sdk_info_copied", comment: ""), preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default))
         present(alert, animated: true)
     }

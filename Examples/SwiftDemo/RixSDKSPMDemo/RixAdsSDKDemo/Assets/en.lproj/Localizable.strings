@@ -7,6 +7,7 @@
 */
 
 "ad_list"="ad list";
+"ad_platforms"="Ad Platforms";
 
 "alx_ads" = "AD";
 
@@ -68,3 +69,10 @@
 "levelPlay_banner"="LevelPlay Ad: Banner";
 "levelPlay_interstitial"="LevelPlay Ad: Interstitial";
 "levelPlay_rewardVideo"="LevelPlay Ad: RewardVideo";
+
+"desc_alx_ad"="Direct integration with RixEngine ad serving.";
+"desc_admob_ad"="Google AdMob mediation integration.";
+"desc_max_ad"="AppLovin MAX mediation integration.";
+"desc_topOn_ad"="TopOn mediation integration.";
+"desc_levelPlay_ad"="IronSource LevelPlay mediation integration.";
+"sdk_info_copied"="SDK info copied to clipboard";
