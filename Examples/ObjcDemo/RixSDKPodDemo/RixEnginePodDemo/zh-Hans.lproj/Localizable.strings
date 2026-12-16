@@ -7,7 +7,7 @@
 */
 "ad_list"="广告列表";
 
-"Alx_ad"="Alx广告";
+"Alx_ad"="Rix广告";
 "admob_ad"="Admob广告";
 "max_ad"="Max广告";
 "ironSource_ad"="IronSource广告";
@@ -34,11 +34,11 @@
 "load_failed"="加载失败:%@";
 "sdk_info_copied"="SDK 信息已复制到剪贴板";
 
-"Alx_banner"="Alx广告: Banner";
-"Alx_interstitial"="Alx广告: 插屏广告";
-"Alx_interstitial_banner"="Alx广告: 插屏广告-banner";
-"Alx_rewardVideo"="Alx广告: 激励视频";
-"Alx_native"="Alx广告: 原生广告";
+"Alx_banner"="Rix广告: Banner";
+"Alx_interstitial"="Rix广告: 插屏广告";
+"Alx_interstitial_banner"="Rix广告: 插屏广告-banner";
+"Alx_rewardVideo"="Rix广告: 激励视频";
+"Alx_native"="Rix广告: 原生广告";
 
 "admob_banner"="Admob广告: Banner";
 "admob_interstitial"="Admob广告: 插屏广告";

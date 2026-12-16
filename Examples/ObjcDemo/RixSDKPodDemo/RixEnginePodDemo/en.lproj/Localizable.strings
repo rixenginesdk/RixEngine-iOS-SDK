@@ -7,7 +7,7 @@
 */
 "ad_list"="ad list";
 
-"Alx_ad"="Alx Ad";
+"Alx_ad"="Rix Ad";
 "admob_ad"="Admob Ad";
 "max_ad"="Max Ad";
 "ironSource_ad"="IronSource Ad";
@@ -34,11 +34,11 @@
 "load_failed"="load failed: %@";
 "sdk_info_copied"="SDK info copied to clipboard";
 
-"Alx_banner"="Alx Ad: Banner";
-"Alx_interstitial"="Alx Ad: Interstitial";
-"Alx_interstitial_banner"="Alx Ad: Interstitial-banner";
-"Alx_rewardVideo"="Alx Ad: RewardVideo";
-"Alx_native"="Alx Ad: native";
+"Alx_banner"="Rix Ad: Banner";
+"Alx_interstitial"="Rix Ad: Interstitial";
+"Alx_interstitial_banner"="Rix Ad: Interstitial-banner";
+"Alx_rewardVideo"="Rix Ad: RewardVideo";
+"Alx_native"="Rix Ad: native";
 
 "admob_banner"="Admob Ad: Banner";
 "admob_interstitial"="Admob Ad: Interstitial";
