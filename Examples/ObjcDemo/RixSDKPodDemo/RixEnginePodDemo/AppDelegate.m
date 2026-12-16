@@ -18,11 +18,11 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
-    [self initAlx];
+    [self initAlxSDK];
     return YES;
 }
 
-- (void)initAlx {
+- (void)initAlxSDK {
     [AlxSdk initializeSDKWithToken:[AdConfig Alx_Token] sid:[AdConfig Alx_Sid] appId:[AdConfig Alx_App_Id]];
     [AlxSdk setDebug:YES];
     // 用户扩展参数

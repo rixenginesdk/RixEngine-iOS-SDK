@@ -240,7 +240,7 @@
 
     UILabel *titleLabel = [[UILabel alloc] init];
     titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    titleLabel.text = @"SDK Demo";
+    titleLabel.text = @"RixEngine Ads SDK";
     titleLabel.font = [UIFont systemFontOfSize:17 weight:UIFontWeightBold];
     titleLabel.textColor = [UIColor colorWithRed:0.10 green:0.11 blue:0.20 alpha:1];
 
@@ -287,7 +287,7 @@
         UILabel *infoLabel = [[UILabel alloc] init];
         infoLabel.translatesAutoresizingMaskIntoConstraints = NO;
         infoLabel.attributedText = [self sdkInfoAttributedString:line];
-        infoLabel.numberOfLines = 0;
+        infoLabel.numberOfLines = 1;
         [infoStack addArrangedSubview:infoLabel];
         [infoLabels addObject:infoLabel];
     }

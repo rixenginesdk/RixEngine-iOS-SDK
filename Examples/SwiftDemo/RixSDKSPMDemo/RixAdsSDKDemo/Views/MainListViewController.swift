@@ -85,18 +85,18 @@ class MainListViewController: BasicMenuViewController {
     /// Logo
     private lazy var logoView: UIImageView = {
         let logoView = UIImageView()
-        logoView.image = UIImage(named: "appLogo") ?? UIImage(named: "Logo")
+        logoView.image = UIImage(named: "appLogo") ?? UIImage(named: "")
         logoView.contentMode = .scaleAspectFill
         logoView.clipsToBounds = true
-        logoView.layer.cornerRadius = 22
+        logoView.layer.cornerRadius = 18
         logoView.translatesAutoresizingMaskIntoConstraints = false
         return logoView
     }()
     /// Title
     private lazy var titleLabel: UILabel = {
         let titleLabel = UILabel()
-        titleLabel.text = "SDK Demo"
-        titleLabel.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+        titleLabel.text = "RixEngine Ads SDK"
+        titleLabel.font = UIFont.systemFont(ofSize: 20, weight: .bold)
         titleLabel.textColor = UIColor(red: 0.1, green: 0.1, blue: 0.2, alpha: 1)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         return titleLabel
