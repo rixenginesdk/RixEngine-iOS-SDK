@@ -39,9 +39,10 @@
 }
 
 - (void)setupLayout {
-    [self.bnLoadAndShow setTitle:NSLocalizedString(@"load_and_show_ad", @"") forState:UIControlStateNormal];
-    [self.bnLoadAndShow setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    self.bnLoadAndShow.backgroundColor = [UIColor darkGrayColor];
+    UIButton *button = self.bnLoadAndShow;
+    button.configuration = nil;
+    [button setTitle:NSLocalizedString(@"load_and_show_ad", @"") forState:UIControlStateNormal];
+    [self styleButton:button];
     
     self.label.textAlignment = NSTextAlignmentCenter;
     self.label.textColor = [UIColor blackColor];

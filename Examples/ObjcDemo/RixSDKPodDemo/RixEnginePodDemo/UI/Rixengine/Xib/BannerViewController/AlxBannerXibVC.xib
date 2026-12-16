@@ -29,13 +29,15 @@
                         <constraint firstAttribute="height" constant="50" id="6jf-Uf-S4M"/>
                     </constraints>
                     <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="加载广告"/>
                     <connections>
                         <action selector="bnLoadAndShow:" destination="-1" eventType="touchUpInside" id="u6T-Yj-jFX"/>
                     </connections>
                 </button>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dZ7-UB-oto">
                     <rect key="frame" x="1" y="188" width="391" height="21"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="lbl-H8-50"/>
+                    </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -43,19 +45,22 @@
                 <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4gr-sg-CHa" customClass="AlxBannerAdView" customModule="AlxAds">
                     <rect key="frame" x="1" y="301" width="391" height="128"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="128" id="bnr-H8-128"/>
+                    </constraints>
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="4gr-sg-CHa" secondAttribute="trailing" constant="1" id="2rZ-SX-24f"/>
-                <constraint firstItem="WYj-dy-cmA" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="1" id="BEm-Mk-1fu"/>
-                <constraint firstItem="dZ7-UB-oto" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="1" id="Cz1-Ou-SVe"/>
-                <constraint firstItem="dZ7-UB-oto" firstAttribute="top" secondItem="WYj-dy-cmA" secondAttribute="bottom" constant="10" id="OV5-CA-rag"/>
-                <constraint firstItem="WYj-dy-cmA" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" constant="10" id="Zi5-nV-9XB"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="WYj-dy-cmA" secondAttribute="trailing" constant="1" id="fDd-Cp-pDB"/>
-                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="dZ7-UB-oto" secondAttribute="trailing" constant="1" id="iMz-5g-FxB"/>
-                <constraint firstItem="4gr-sg-CHa" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="1" id="t73-QS-6L8"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="4gr-sg-CHa" secondAttribute="trailing" constant="0" id="2rZ-SX-24f"/>
+                <constraint firstItem="WYj-dy-cmA" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="0" id="BEm-Mk-1fu"/>
+                <constraint firstItem="dZ7-UB-oto" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="0" id="Cz1-Ou-SVe"/>
+                <constraint firstItem="dZ7-UB-oto" firstAttribute="top" secondItem="WYj-dy-cmA" secondAttribute="bottom" constant="20" id="OV5-CA-rag"/>
+                <constraint firstItem="WYj-dy-cmA" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" constant="0" id="Zi5-nV-9XB"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="WYj-dy-cmA" secondAttribute="trailing" constant="0" id="fDd-Cp-pDB"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="dZ7-UB-oto" secondAttribute="trailing" constant="0" id="iMz-5g-FxB"/>
+                <constraint firstItem="4gr-sg-CHa" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="0" id="t73-QS-6L8"/>
                 <constraint firstItem="4gr-sg-CHa" firstAttribute="top" secondItem="dZ7-UB-oto" secondAttribute="bottom" constant="20" id="tBT-Lb-J9g"/>
             </constraints>
             <point key="canvasLocation" x="-150" y="-30"/>

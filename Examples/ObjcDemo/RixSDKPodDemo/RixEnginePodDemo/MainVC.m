@@ -276,12 +276,21 @@
     objcLabel.font = [UIFont systemFontOfSize:11 weight:UIFontWeightMedium];
     objcLabel.textColor = [UIColor colorWithRed:0.5 green:0.35 blue:0.55 alpha:1];
 
-    UILabel *idfaLabel = [[UILabel alloc] init];
-    idfaLabel.translatesAutoresizingMaskIntoConstraints = NO;
-    idfaLabel.text = [NSString stringWithFormat:@"IDFA:%@", [[ASIdentifierManager sharedManager] advertisingIdentifier].UUIDString];
-    idfaLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightRegular];
-    idfaLabel.textColor = [UIColor colorWithRed:0.64 green:0.66 blue:0.74 alpha:1];
-    idfaLabel.numberOfLines = 2;
+    NSArray<NSString *> *infoLines = [self sdkInfoLines];
+    UIStackView *infoStack = [[UIStackView alloc] init];
+    infoStack.translatesAutoresizingMaskIntoConstraints = NO;
+    infoStack.axis = UILayoutConstraintAxisVertical;
+    infoStack.alignment = UIStackViewAlignmentFill;
+    infoStack.spacing = 10;
+    NSMutableArray<UILabel *> *infoLabels = [NSMutableArray array];
+    for (NSString *line in infoLines) {
+        UILabel *infoLabel = [[UILabel alloc] init];
+        infoLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        infoLabel.attributedText = [self sdkInfoAttributedString:line];
+        infoLabel.numberOfLines = 0;
+        [infoStack addArrangedSubview:infoLabel];
+        [infoLabels addObject:infoLabel];
+    }
 
     UIStackView *titleStack = [[UIStackView alloc] initWithArrangedSubviews:@[titleLabel, versionLabel, objcIcon, objcLabel]];
     titleStack.translatesAutoresizingMaskIntoConstraints = NO;
@@ -294,12 +303,10 @@
 
     [container addSubview:iconWrap];
     [container addSubview:titleStack];
-    [container addSubview:idfaLabel];
+    [container addSubview:infoStack];
 
-    NSLayoutConstraint *idfaTopPreferred = [idfaLabel.topAnchor constraintEqualToAnchor:iconWrap.bottomAnchor constant:14];
-    idfaTopPreferred.priority = UILayoutPriorityDefaultHigh;
-    NSLayoutConstraint *idfaBottomPreferred = [idfaLabel.bottomAnchor constraintEqualToAnchor:container.bottomAnchor constant:-8];
-    idfaBottomPreferred.priority = UILayoutPriorityDefaultHigh;
+    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(headerContainerTapped)];
+    [container addGestureRecognizer:tapGesture];
 
     [NSLayoutConstraint activateConstraints:@[
         [iconWrap.leadingAnchor constraintEqualToAnchor:container.leadingAnchor constant:horizontalInset],
@@ -319,20 +326,22 @@
         [objcIcon.widthAnchor constraintEqualToConstant:14],
         [objcIcon.heightAnchor constraintEqualToConstant:14],
 
-        [idfaLabel.leadingAnchor constraintEqualToAnchor:container.leadingAnchor constant:horizontalInset],
-        [idfaLabel.trailingAnchor constraintEqualToAnchor:container.trailingAnchor constant:-horizontalInset],
-        [idfaLabel.topAnchor constraintGreaterThanOrEqualToAnchor:iconWrap.bottomAnchor constant:14],
-        idfaTopPreferred,
-        [idfaLabel.bottomAnchor constraintLessThanOrEqualToAnchor:container.bottomAnchor constant:-8],
-        idfaBottomPreferred
+        [infoStack.leadingAnchor constraintEqualToAnchor:container.leadingAnchor constant:horizontalInset],
+        [infoStack.trailingAnchor constraintEqualToAnchor:container.trailingAnchor constant:-horizontalInset],
+        [infoStack.topAnchor constraintEqualToAnchor:iconWrap.bottomAnchor constant:14],
+        [infoStack.bottomAnchor constraintEqualToAnchor:container.bottomAnchor constant:-8]
     ]];
 
     CGFloat fittingWidth = self.tableView.bounds.size.width;
     if (fittingWidth > 0) {
         CGFloat textWidth = MAX(0, fittingWidth - (horizontalInset * 2));
-        CGSize idfaSize = [idfaLabel sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)];
-        CGFloat idfaHeight = ceil(idfaSize.height);
-        CGFloat headerHeight = 6 + 44 + 14 + idfaHeight + 8;
+        CGFloat infoHeight = 0;
+        for (UILabel *infoLabel in infoLabels) {
+            CGSize labelSize = [infoLabel sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)];
+            infoHeight += ceil(labelSize.height);
+        }
+        infoHeight += 10 * MAX(0, (NSInteger)infoLines.count - 1);
+        CGFloat headerHeight = 6 + 44 + 14 + infoHeight + 8;
         container.frame = CGRectMake(0, 0, fittingWidth, headerHeight);
         self.tableView.tableHeaderView = container;
     }
@@ -340,6 +349,53 @@
 
 - (NSString *)appVersionText {
     return [AlxSdk getSDKVersion];
+}
+
+- (NSArray<NSString *> *)sdkInfoLines {
+    return @[
+        [NSString stringWithFormat:@"IDFA:%@", [[ASIdentifierManager sharedManager] advertisingIdentifier].UUIDString],
+        [NSString stringWithFormat:@"RixEngineHost:%@", [AlxSdk getRixEngineHost]],
+        [NSString stringWithFormat:@"APPID:%@", [AlxSdk getAppID]],
+        [NSString stringWithFormat:@"SID:%@", [AlxSdk getPubSid]],
+        [NSString stringWithFormat:@"OMSDK Version:%@", [AlxSdk getOMSDKVersion]],
+        [NSString stringWithFormat:@"Alx User ID:%@", [AlxSdk getAlxUserID]]
+    ];
+}
+
+- (NSAttributedString *)sdkInfoAttributedString:(NSString *)text {
+    UIFont *font = [UIFont monospacedSystemFontOfSize:11 weight:UIFontWeightBold];
+    NSDictionary *valueAttributes = @{
+        NSFontAttributeName: font,
+        NSForegroundColorAttributeName: [UIColor colorWithRed:0.5 green:0.5 blue:0.6 alpha:1]
+    };
+    NSRange colonRange = [text rangeOfString:@":"];
+    if (colonRange.location == NSNotFound) {
+        return [[NSAttributedString alloc] initWithString:text attributes:valueAttributes];
+    }
+    NSDictionary *keyAttributes = @{
+        NSFontAttributeName: font,
+        NSForegroundColorAttributeName: [UIColor colorWithRed:0.1 green:0.1 blue:0.2 alpha:1]
+    };
+    NSAttributedString *key = [[NSAttributedString alloc] initWithString:[text substringToIndex:NSMaxRange(colonRange)] attributes:keyAttributes];
+    NSAttributedString *value = [[NSAttributedString alloc] initWithString:[text substringFromIndex:NSMaxRange(colonRange)] attributes:valueAttributes];
+    NSMutableAttributedString *result = [[NSMutableAttributedString alloc] initWithAttributedString:key];
+    [result appendAttributedString:value];
+    return result;
+}
+
+- (NSString *)sdkInfoClipboardText {
+    NSMutableArray<NSString *> *lines = [NSMutableArray arrayWithObject:[NSString stringWithFormat:@"SDK Version: %@", [self appVersionText]]];
+    [lines addObjectsFromArray:[self sdkInfoLines]];
+    return [lines componentsJoinedByString:@"\n"];
+}
+
+- (void)headerContainerTapped {
+    [UIPasteboard generalPasteboard].string = [self sdkInfoClipboardText];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil
+                                                                   message:NSLocalizedString(@"sdk_info_copied", @"")
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)requestATTPermission {

@@ -31,6 +31,7 @@
 "loading"="ad loading……";
 "load_success"="load success";
 "load_failed"="load failed: %@";
+"sdk_info_copied"="SDK info copied to clipboard";
 
 "Alx_banner"="Alx Ad: Banner";
 "Alx_interstitial"="Alx Ad: Interstitial";

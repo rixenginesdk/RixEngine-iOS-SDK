@@ -36,21 +36,6 @@ static NSString *const TAG = @"LevelPlay-banner:";
     ]];
 }
 
-- (UIButton *)createButtonWithTitle:(NSString *)title action:(SEL)action {
-    UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
-    [button setTitle:title forState:UIControlStateNormal];
-    [button addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
-    button.translatesAutoresizingMaskIntoConstraints = NO;
-    return button;
-}
-
-- (UILabel *)createLabel {
-    UILabel *label = [[UILabel alloc] init];
-    label.textAlignment = NSTextAlignmentCenter;
-    label.translatesAutoresizingMaskIntoConstraints = NO;
-    return label;
-}
-
 - (void)buttonLoad {
     NSLog(@"%@ buttonLoad", TAG);
     if (self.isLoading) return;

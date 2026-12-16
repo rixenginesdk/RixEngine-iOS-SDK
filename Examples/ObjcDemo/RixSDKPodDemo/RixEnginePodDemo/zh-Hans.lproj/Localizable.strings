@@ -31,6 +31,7 @@
 "loading"="广告加载中……";
 "load_success"="加载成功";
 "load_failed"="加载失败:%@";
+"sdk_info_copied"="SDK 信息已复制到剪贴板";
 
 "Alx_banner"="Alx广告: Banner";
 "Alx_interstitial"="Alx广告: 插屏广告";
