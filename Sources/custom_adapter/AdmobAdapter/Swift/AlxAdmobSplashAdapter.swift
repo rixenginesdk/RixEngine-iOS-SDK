@@ -1,6 +1,6 @@
 //
 //  AlxAdmobSplashAdapter.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 
 import Foundation
@@ -18,7 +18,7 @@ public class AlxAdmobSplashAdapter: AlxAdmobBaseAdapter, MediationAppOpenAd {
     private var delegate: MediationAppOpenAdEventDelegate? = nil
     private var completionHandler: GADMediationAppOpenLoadCompletionHandler? = nil
     
-    public func loadAppOpenAd(for adConfiguration: GADMediationAppOpenAdConfiguration, completionHandler: @escaping GADMediationAppOpenLoadCompletionHandler) {
+    public func loadAppOpenAd(for adConfiguration: MediationAppOpenAdConfiguration, completionHandler: @escaping GADMediationAppOpenLoadCompletionHandler) {
         NSLog("%@: loadAppOpenAd", AlxAdmobSplashAdapter.TAG)
         guard let params = AlxAdmobBaseAdapter.parseAdparameter(for: adConfiguration.credentials) else {
             let errorStr = "The parameter field is not found in the adConfiguration object"

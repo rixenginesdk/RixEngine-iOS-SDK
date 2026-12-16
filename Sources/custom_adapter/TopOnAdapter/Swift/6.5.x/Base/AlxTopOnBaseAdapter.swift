@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBaseAdapter.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  直接翻译 OC 代码
 //  Translated directly from OC code

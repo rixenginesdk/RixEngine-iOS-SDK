@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBannerDelegate.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  TopOn 6.5.x 新架构：专门的 Delegate 类
 //

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnDebugHelper.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  调试辅助工具：验证 TopOn 适配器类名
 //
@@ -49,11 +49,15 @@ public class AlxTopOnDebugHelper: NSObject {
         
         // 3. 验证 OC 运行时能否通过完整名称找到类
         print("\n3️⃣ 通过完整名称查找类（推荐配置）:")
+        let moduleName = String(reflecting: AlxTopOnBannerAdapter.self)
+            .split(separator: ".", maxSplits: 1, omittingEmptySubsequences: true)
+            .first.map(String.init) ?? ""
+        let qualifiedPrefix = moduleName.isEmpty ? "" : "\(moduleName)."
         let fullNames = [
-            "AlxAdsDemo.AlxTopOnBannerAdapter",
-            "AlxAdsDemo.AlxTopOnInterstitialAdapter",
-            "AlxAdsDemo.AlxTopOnRewardVideoAdapter",
-            "AlxAdsDemo.AlxTopOnNativeAdapter"
+            "\(qualifiedPrefix)AlxTopOnBannerAdapter",
+            "\(qualifiedPrefix)AlxTopOnInterstitialAdapter",
+            "\(qualifiedPrefix)AlxTopOnRewardVideoAdapter",
+            "\(qualifiedPrefix)AlxTopOnNativeAdapter"
         ]
         
         for fullName in fullNames {
@@ -87,7 +91,7 @@ public class AlxTopOnDebugHelper: NSObject {
         // 6. 给出配置建议
         print("📋 TopOn 后台配置建议:")
         print("  如果「通过短名称查找类」全部 ✅，后台配置使用短名称")
-        print("  如果「通过短名称查找类」有 ❌，后台配置使用完整名称（带 AlxAdsDemo. 前缀）")
+        print("  如果「通过短名称查找类」有 ❌，后台配置使用完整名称（带 \(qualifiedPrefix) 前缀）")
         print("")
     }
     

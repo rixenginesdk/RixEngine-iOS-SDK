@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomRewardedVideo.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  LevelPlay RewardedVideo 广告适配器
 //  文档参考: https://docs.unity.com/zh-cn/grow/levelplay/sdk/ios/build-custom-adapter

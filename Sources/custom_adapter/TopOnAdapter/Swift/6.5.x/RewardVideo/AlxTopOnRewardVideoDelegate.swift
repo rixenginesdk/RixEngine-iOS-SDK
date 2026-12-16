@@ -1,6 +1,6 @@
 //
 //  AlxTopOnRewardVideoDelegate.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 
 import Foundation

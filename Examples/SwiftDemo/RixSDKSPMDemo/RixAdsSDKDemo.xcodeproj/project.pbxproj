@@ -8,10 +8,93 @@
 
 /* Begin PBXBuildFile section */
 		3A68BC160DFB8304336AF2F3 /* RixEngineAds in Frameworks */ = {isa = PBXBuildFile; productRef = 08B16BE0D8DFD93D2BEACD92 /* RixEngineAds */; };
+		6C7FB23FF59949C9B7CA8A3E /* AlxAdmobBannerAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 159E57830A2545B0B19CFAC5 /* AlxAdmobBannerAdapter.swift */; };
+		0FBD80464B9140089DB2FC99 /* AlxAdmobBaseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2048DF65AC8D4D4596B32F50 /* AlxAdmobBaseAdapter.swift */; };
+		1ADDB44D4C0A4523931936BE /* AlxAdmobInterstitialAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9DDA8E847684141B3593C4A /* AlxAdmobInterstitialAdapter.swift */; };
+		95A1B39078B448F494606749 /* AlxAdmobMetaInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5F23CD454CF43D29FCA1EA3 /* AlxAdmobMetaInfo.swift */; };
+		8943982C7EBF49B49274F0E5 /* AlxAdmobNativeAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A10FF304714DDB8B575BC0 /* AlxAdmobNativeAdapter.swift */; };
+		02B85F3C51C5408EB155E81E /* AlxAdmobNetworkExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35ED0CB0AB7347F3AA171774 /* AlxAdmobNetworkExtras.swift */; };
+		156CB0CC6B45469A9663D02A /* AlxAdmobRewardVideoAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7F799B34F624975AFC9B9E5 /* AlxAdmobRewardVideoAdapter.swift */; };
+		7AE3B961EA1F4BD697D6DBEC /* AlxAdmobSplashAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98887AABBB74403FA079ACB3 /* AlxAdmobSplashAdapter.swift */; };
+		15EDF943ED8C4F49B1A8F7E2 /* AlxMaxMediationAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CD0A50373246CCA4F479B1 /* AlxMaxMediationAdapter.swift */; };
+		8ACE3DE5D68C4D7EAAA82660 /* AlxLevelPlayMetaInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC5B75BDF164663A9ABE3A6 /* AlxLevelPlayMetaInfo.swift */; };
+		B6598E48EE794B7E84D58CEE /* ISAlxCustomAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFD1E35FF52422C8181952C /* ISAlxCustomAdapter.swift */; };
+		34539A1BBB40499297EA2860 /* ISAlxCustomBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A066A11D7B43A49855C5E5 /* ISAlxCustomBanner.swift */; };
+		91E2E901714644C293A80657 /* ISAlxCustomInterstitial.swift in Sources */ = {isa = PBXBuildFile; fileRef = D550225937514E1DA8BC8EEF /* ISAlxCustomInterstitial.swift */; };
+		20AEE7751E284C139A129889 /* ISAlxCustomRewardedVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E44350DE41CF452D9026FB2B /* ISAlxCustomRewardedVideo.swift */; };
+		2AE2337F6D4A47308AFA924C /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = A09C4BE7E6944FE78E70E0B7 /* GoogleMobileAds */; };
+		1CE4276170DD4183A73B4F26 /* AppLovinSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 08D814C3520C443592EC44E4 /* AppLovinSDK */; };
+		65CF428FE38A4722B67903C4 /* IronSource in Frameworks */ = {isa = PBXBuildFile; productRef = 0240AAFFD1D14F1092F7D779 /* IronSource */; };
+		BB05BE4C0AB17F807B904CD8 /* AlxTopOnBaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA6287BEB9172C3E84F20EA2 /* AlxTopOnBaseManager.swift */; };
+		BB323C8D983EBB5BC6DA70A6 /* AlxTopOnBiddingRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0088C4277AF9F95FE25080 /* AlxTopOnBiddingRequest.swift */; };
+		BB5817EF6C648B3B0635E9BA /* AlxTopOnBiddingRequestManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA72C20A5F7AD68E6996D58D /* AlxTopOnBiddingRequestManager.swift */; };
+		BBAD58ECC706F69047C60F58 /* AlxTopOnDebugHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACF05C19B606712968724AC /* AlxTopOnDebugHelper.swift */; };
+		BBBE1CFBC46AA81FF3BF6BAE /* AlxTopOnMetaInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA4DDEFFF93F6331E9C97EC0 /* AlxTopOnMetaInfo.swift */; };
+		BBFB8737CC1AF25D4C5F7141 /* AlxTopOnTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA8FECD18C519A2FEE7D8011 /* AlxTopOnTool.swift */; };
+		BB9EF468FDD5590696D66FE2 /* AlxTopOnBannerAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA8D398770C77245E6C578B4 /* AlxTopOnBannerAdapter.swift */; };
+		BB9DD0225F82376B9B0E3163 /* AlxTopOnBannerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2F98494C7BAD7A0D351166 /* AlxTopOnBannerDelegate.swift */; };
+		BBE6CB151DB06CA81A7F3C79 /* AlxTopOnBannerEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA929B15F40B2C74071CEE79 /* AlxTopOnBannerEvent.swift */; };
+		BBE4586E6B368EABFCDE6F6D /* AlxTopOnBaseAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA131D746808F12F6597F491 /* AlxTopOnBaseAdapter.swift */; };
+		BB037C8FF3FA553946C55E65 /* AlxTopOnInitAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE9A19F2A06BAC0BE85A762 /* AlxTopOnInitAdapter.swift */; };
+		BBC50072AFC6F04D2F2816E0 /* AlxTopOnInterstitialAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD2C229E1343F504C0D6DCC /* AlxTopOnInterstitialAdapter.swift */; };
+		BB1521E58FC467BB918BD605 /* AlxTopOnInterstitialDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA92CD85FF52FC9045E8246A /* AlxTopOnInterstitialDelegate.swift */; };
+		BB7D99B78F79854AFFA7F530 /* AlxTopOnInterstitialEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABDC5282803CF110E0BE373 /* AlxTopOnInterstitialEvent.swift */; };
+		BB4EE8CFB0D6B62B67BB328D /* AlxTopOnNativeAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA8177A93171619F7514A145 /* AlxTopOnNativeAdapter.swift */; };
+		BBEC836CFC9825E9C7CAB264 /* AlxTopOnNativeDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5B2DBF564578619CAFB85A /* AlxTopOnNativeDelegate.swift */; };
+		BB265E472FF6590D664C05BD /* AlxTopOnNativeEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF37F008BD2750E95EB3FCE /* AlxTopOnNativeEvent.swift */; };
+		BB441EE45339F0555C6A2E27 /* AlxTopOnNativeObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5A625806AD1C1C7BEB84F2 /* AlxTopOnNativeObject.swift */; };
+		BB4ED83AD27987A171ACBEC4 /* AlxTopOnNativeRender.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA06FE07BD99778F1C36591D /* AlxTopOnNativeRender.swift */; };
+		BB2168DAA61F8F9309FF62E8 /* AlxTopOnRewardVideoAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAEE901A8CD4BC131727A599 /* AlxTopOnRewardVideoAdapter.swift */; };
+		BB967B217C3B62536C6E0515 /* AlxTopOnRewardVideoDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB8F0893B384E17FE1CDB69 /* AlxTopOnRewardVideoDelegate.swift */; };
+		BB48F7FFCDA7186E23BBA0E1 /* AlxTopOnRewardVideoEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF834C862A6A8EB1EDD148C /* AlxTopOnRewardVideoEvent.swift */; };
+		BBF1BEFCF0AA234A6434FF58 /* AlxTopOnSplashAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA246F73132844D43962FB39 /* AlxTopOnSplashAdapter.swift */; };
+		BB53697418E0065CC6388C3C /* AlxTopOnSplashDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7CE4CAF14FA8E5B02368C3 /* AlxTopOnSplashDelegate.swift */; };
+		BB53D28ABF3778D51B649909 /* AlxTopOnSplashEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA3AEB22E701CD042720104D /* AlxTopOnSplashEvent.swift */; };
+		C0A1B2C3D4E5F60718293A03 /* TPNiOS in Frameworks */ = {isa = PBXBuildFile; productRef = C0A1B2C3D4E5F60718293A02 /* TPNiOS */; };
+		C0A1B2C3D4E5F60718293A07 /* TPNMediationAdxSmartdigimktAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = C0A1B2C3D4E5F60718293A06 /* TPNMediationAdxSmartdigimktAdapter */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		BA0505793043F0870031167E /* RixAdsSDKDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RixAdsSDKDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		159E57830A2545B0B19CFAC5 /* AlxAdmobBannerAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobBannerAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobBannerAdapter.swift"; sourceTree = "<group>"; };
+		2048DF65AC8D4D4596B32F50 /* AlxAdmobBaseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobBaseAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobBaseAdapter.swift"; sourceTree = "<group>"; };
+		C9DDA8E847684141B3593C4A /* AlxAdmobInterstitialAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobInterstitialAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobInterstitialAdapter.swift"; sourceTree = "<group>"; };
+		B5F23CD454CF43D29FCA1EA3 /* AlxAdmobMetaInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobMetaInfo.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobMetaInfo.swift"; sourceTree = "<group>"; };
+		13A10FF304714DDB8B575BC0 /* AlxAdmobNativeAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobNativeAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobNativeAdapter.swift"; sourceTree = "<group>"; };
+		35ED0CB0AB7347F3AA171774 /* AlxAdmobNetworkExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobNetworkExtras.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobNetworkExtras.swift"; sourceTree = "<group>"; };
+		C7F799B34F624975AFC9B9E5 /* AlxAdmobRewardVideoAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobRewardVideoAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobRewardVideoAdapter.swift"; sourceTree = "<group>"; };
+		98887AABBB74403FA079ACB3 /* AlxAdmobSplashAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxAdmobSplashAdapter.swift; path = "../../../Sources/custom_adapter/AdmobAdapter/Swift/AlxAdmobSplashAdapter.swift"; sourceTree = "<group>"; };
+		B3CD0A50373246CCA4F479B1 /* AlxMaxMediationAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxMaxMediationAdapter.swift; path = "../../../Sources/custom_adapter/MaxAdapter/Swift/AlxMaxMediationAdapter.swift"; sourceTree = "<group>"; };
+		2FC5B75BDF164663A9ABE3A6 /* AlxLevelPlayMetaInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxLevelPlayMetaInfo.swift; path = "../../../Sources/custom_adapter/UnityLevelPlayAdapter/Swift/AlxLevelPlayMetaInfo.swift"; sourceTree = "<group>"; };
+		9FFD1E35FF52422C8181952C /* ISAlxCustomAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ISAlxCustomAdapter.swift; path = "../../../Sources/custom_adapter/UnityLevelPlayAdapter/Swift/ISAlxCustomAdapter.swift"; sourceTree = "<group>"; };
+		21A066A11D7B43A49855C5E5 /* ISAlxCustomBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ISAlxCustomBanner.swift; path = "../../../Sources/custom_adapter/UnityLevelPlayAdapter/Swift/ISAlxCustomBanner.swift"; sourceTree = "<group>"; };
+		D550225937514E1DA8BC8EEF /* ISAlxCustomInterstitial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ISAlxCustomInterstitial.swift; path = "../../../Sources/custom_adapter/UnityLevelPlayAdapter/Swift/ISAlxCustomInterstitial.swift"; sourceTree = "<group>"; };
+		E44350DE41CF452D9026FB2B /* ISAlxCustomRewardedVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ISAlxCustomRewardedVideo.swift; path = "../../../Sources/custom_adapter/UnityLevelPlayAdapter/Swift/ISAlxCustomRewardedVideo.swift"; sourceTree = "<group>"; };
+		AA6287BEB9172C3E84F20EA2 /* AlxTopOnBaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBaseManager.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnBaseManager.swift"; sourceTree = "<group>"; };
+		AA0088C4277AF9F95FE25080 /* AlxTopOnBiddingRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBiddingRequest.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnBiddingRequest.swift"; sourceTree = "<group>"; };
+		AA72C20A5F7AD68E6996D58D /* AlxTopOnBiddingRequestManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBiddingRequestManager.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnBiddingRequestManager.swift"; sourceTree = "<group>"; };
+		AACF05C19B606712968724AC /* AlxTopOnDebugHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnDebugHelper.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnDebugHelper.swift"; sourceTree = "<group>"; };
+		AA4DDEFFF93F6331E9C97EC0 /* AlxTopOnMetaInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnMetaInfo.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnMetaInfo.swift"; sourceTree = "<group>"; };
+		AA8FECD18C519A2FEE7D8011 /* AlxTopOnTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnTool.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/AlxTopOnTool.swift"; sourceTree = "<group>"; };
+		AA8D398770C77245E6C578B4 /* AlxTopOnBannerAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBannerAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Banner/AlxTopOnBannerAdapter.swift"; sourceTree = "<group>"; };
+		AA2F98494C7BAD7A0D351166 /* AlxTopOnBannerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBannerDelegate.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Banner/AlxTopOnBannerDelegate.swift"; sourceTree = "<group>"; };
+		AA929B15F40B2C74071CEE79 /* AlxTopOnBannerEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBannerEvent.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Banner/AlxTopOnBannerEvent.swift"; sourceTree = "<group>"; };
+		AA131D746808F12F6597F491 /* AlxTopOnBaseAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnBaseAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Base/AlxTopOnBaseAdapter.swift"; sourceTree = "<group>"; };
+		AAE9A19F2A06BAC0BE85A762 /* AlxTopOnInitAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnInitAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Base/AlxTopOnInitAdapter.swift"; sourceTree = "<group>"; };
+		AAD2C229E1343F504C0D6DCC /* AlxTopOnInterstitialAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnInterstitialAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Interstitial/AlxTopOnInterstitialAdapter.swift"; sourceTree = "<group>"; };
+		AA92CD85FF52FC9045E8246A /* AlxTopOnInterstitialDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnInterstitialDelegate.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Interstitial/AlxTopOnInterstitialDelegate.swift"; sourceTree = "<group>"; };
+		AABDC5282803CF110E0BE373 /* AlxTopOnInterstitialEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnInterstitialEvent.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Interstitial/AlxTopOnInterstitialEvent.swift"; sourceTree = "<group>"; };
+		AA8177A93171619F7514A145 /* AlxTopOnNativeAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnNativeAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Native/AlxTopOnNativeAdapter.swift"; sourceTree = "<group>"; };
+		AA5B2DBF564578619CAFB85A /* AlxTopOnNativeDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnNativeDelegate.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Native/AlxTopOnNativeDelegate.swift"; sourceTree = "<group>"; };
+		AAF37F008BD2750E95EB3FCE /* AlxTopOnNativeEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnNativeEvent.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Native/AlxTopOnNativeEvent.swift"; sourceTree = "<group>"; };
+		AA5A625806AD1C1C7BEB84F2 /* AlxTopOnNativeObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnNativeObject.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Native/AlxTopOnNativeObject.swift"; sourceTree = "<group>"; };
+		AA06FE07BD99778F1C36591D /* AlxTopOnNativeRender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnNativeRender.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Native/AlxTopOnNativeRender.swift"; sourceTree = "<group>"; };
+		AAEE901A8CD4BC131727A599 /* AlxTopOnRewardVideoAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnRewardVideoAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/RewardVideo/AlxTopOnRewardVideoAdapter.swift"; sourceTree = "<group>"; };
+		AAB8F0893B384E17FE1CDB69 /* AlxTopOnRewardVideoDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnRewardVideoDelegate.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/RewardVideo/AlxTopOnRewardVideoDelegate.swift"; sourceTree = "<group>"; };
+		AAF834C862A6A8EB1EDD148C /* AlxTopOnRewardVideoEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnRewardVideoEvent.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/RewardVideo/AlxTopOnRewardVideoEvent.swift"; sourceTree = "<group>"; };
+		AA246F73132844D43962FB39 /* AlxTopOnSplashAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnSplashAdapter.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Splash/AlxTopOnSplashAdapter.swift"; sourceTree = "<group>"; };
+		AA7CE4CAF14FA8E5B02368C3 /* AlxTopOnSplashDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnSplashDelegate.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Splash/AlxTopOnSplashDelegate.swift"; sourceTree = "<group>"; };
+		AA3AEB22E701CD042720104D /* AlxTopOnSplashEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AlxTopOnSplashEvent.swift; path = "../../../Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/Splash/AlxTopOnSplashEvent.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -41,6 +124,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A68BC160DFB8304336AF2F3 /* RixEngineAds in Frameworks */,
+				2AE2337F6D4A47308AFA924C /* GoogleMobileAds in Frameworks */,
+				1CE4276170DD4183A73B4F26 /* AppLovinSDK in Frameworks */,
+				65CF428FE38A4722B67903C4 /* IronSource in Frameworks */,
+				C0A1B2C3D4E5F60718293A03 /* TPNiOS in Frameworks */,
+				C0A1B2C3D4E5F60718293A07 /* TPNMediationAdxSmartdigimktAdapter in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +140,7 @@
 			children = (
 				BA05057B3043F0870031167E /* RixAdsSDKDemo */,
 				BA05057A3043F0870031167E /* Products */,
+				C27514A144564343AD077AFF /* CustomAdapters */,
 			);
 			sourceTree = "<group>";
 		};
@@ -61,6 +150,84 @@
 				BA0505793043F0870031167E /* RixAdsSDKDemo.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C27514A144564343AD077AFF /* CustomAdapters */ = {
+			isa = PBXGroup;
+			children = (
+				4B0D2B82B85947B7AEBF0A9C /* AdmobAdapter */,
+				ED68C88822CC445C9DE563A2 /* MaxAdapter */,
+				E169DC904C994ABBB5F6A386 /* UnityLevelPlayAdapter */,
+				C0A1B2C3D4E5F60718293A04 /* TopOnAdapter */,
+			);
+			name = CustomAdapters;
+			sourceTree = "<group>";
+		};
+		4B0D2B82B85947B7AEBF0A9C /* AdmobAdapter */ = {
+			isa = PBXGroup;
+			children = (
+				159E57830A2545B0B19CFAC5 /* AlxAdmobBannerAdapter.swift */,
+				2048DF65AC8D4D4596B32F50 /* AlxAdmobBaseAdapter.swift */,
+				C9DDA8E847684141B3593C4A /* AlxAdmobInterstitialAdapter.swift */,
+				B5F23CD454CF43D29FCA1EA3 /* AlxAdmobMetaInfo.swift */,
+				13A10FF304714DDB8B575BC0 /* AlxAdmobNativeAdapter.swift */,
+				35ED0CB0AB7347F3AA171774 /* AlxAdmobNetworkExtras.swift */,
+				C7F799B34F624975AFC9B9E5 /* AlxAdmobRewardVideoAdapter.swift */,
+				98887AABBB74403FA079ACB3 /* AlxAdmobSplashAdapter.swift */,
+			);
+			name = AdmobAdapter;
+			sourceTree = "<group>";
+		};
+		ED68C88822CC445C9DE563A2 /* MaxAdapter */ = {
+			isa = PBXGroup;
+			children = (
+				B3CD0A50373246CCA4F479B1 /* AlxMaxMediationAdapter.swift */,
+			);
+			name = MaxAdapter;
+			sourceTree = "<group>";
+		};
+		E169DC904C994ABBB5F6A386 /* UnityLevelPlayAdapter */ = {
+			isa = PBXGroup;
+			children = (
+				2FC5B75BDF164663A9ABE3A6 /* AlxLevelPlayMetaInfo.swift */,
+				9FFD1E35FF52422C8181952C /* ISAlxCustomAdapter.swift */,
+				21A066A11D7B43A49855C5E5 /* ISAlxCustomBanner.swift */,
+				D550225937514E1DA8BC8EEF /* ISAlxCustomInterstitial.swift */,
+				E44350DE41CF452D9026FB2B /* ISAlxCustomRewardedVideo.swift */,
+			);
+			name = UnityLevelPlayAdapter;
+			sourceTree = "<group>";
+		};
+		C0A1B2C3D4E5F60718293A04 /* TopOnAdapter */ = {
+			isa = PBXGroup;
+			children = (
+				AA6287BEB9172C3E84F20EA2 /* AlxTopOnBaseManager.swift */,
+				AA0088C4277AF9F95FE25080 /* AlxTopOnBiddingRequest.swift */,
+				AA72C20A5F7AD68E6996D58D /* AlxTopOnBiddingRequestManager.swift */,
+				AACF05C19B606712968724AC /* AlxTopOnDebugHelper.swift */,
+				AA4DDEFFF93F6331E9C97EC0 /* AlxTopOnMetaInfo.swift */,
+				AA8FECD18C519A2FEE7D8011 /* AlxTopOnTool.swift */,
+				AA8D398770C77245E6C578B4 /* AlxTopOnBannerAdapter.swift */,
+				AA2F98494C7BAD7A0D351166 /* AlxTopOnBannerDelegate.swift */,
+				AA929B15F40B2C74071CEE79 /* AlxTopOnBannerEvent.swift */,
+				AA131D746808F12F6597F491 /* AlxTopOnBaseAdapter.swift */,
+				AAE9A19F2A06BAC0BE85A762 /* AlxTopOnInitAdapter.swift */,
+				AAD2C229E1343F504C0D6DCC /* AlxTopOnInterstitialAdapter.swift */,
+				AA92CD85FF52FC9045E8246A /* AlxTopOnInterstitialDelegate.swift */,
+				AABDC5282803CF110E0BE373 /* AlxTopOnInterstitialEvent.swift */,
+				AA8177A93171619F7514A145 /* AlxTopOnNativeAdapter.swift */,
+				AA5B2DBF564578619CAFB85A /* AlxTopOnNativeDelegate.swift */,
+				AAF37F008BD2750E95EB3FCE /* AlxTopOnNativeEvent.swift */,
+				AA5A625806AD1C1C7BEB84F2 /* AlxTopOnNativeObject.swift */,
+				AA06FE07BD99778F1C36591D /* AlxTopOnNativeRender.swift */,
+				AAEE901A8CD4BC131727A599 /* AlxTopOnRewardVideoAdapter.swift */,
+				AAB8F0893B384E17FE1CDB69 /* AlxTopOnRewardVideoDelegate.swift */,
+				AAF834C862A6A8EB1EDD148C /* AlxTopOnRewardVideoEvent.swift */,
+				AA246F73132844D43962FB39 /* AlxTopOnSplashAdapter.swift */,
+				AA7CE4CAF14FA8E5B02368C3 /* AlxTopOnSplashDelegate.swift */,
+				AA3AEB22E701CD042720104D /* AlxTopOnSplashEvent.swift */,
+			);
+			name = TopOnAdapter;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -84,6 +251,11 @@
 			name = RixAdsSDKDemo;
 			packageProductDependencies = (
 				08B16BE0D8DFD93D2BEACD92 /* RixEngineAds */,
+				A09C4BE7E6944FE78E70E0B7 /* GoogleMobileAds */,
+				08D814C3520C443592EC44E4 /* AppLovinSDK */,
+				0240AAFFD1D14F1092F7D779 /* IronSource */,
+				C0A1B2C3D4E5F60718293A02 /* TPNiOS */,
+				C0A1B2C3D4E5F60718293A06 /* TPNMediationAdxSmartdigimktAdapter */,
 			);
 			productName = RixAdsSDKDemo;
 			productReference = BA0505793043F0870031167E /* RixAdsSDKDemo.app */;
@@ -116,6 +288,11 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D78AEF41CA998862C77053F8 /* XCLocalSwiftPackageReference "../../.." */,
+				53D82BB2E39C4EFC9162C1E9 /* XCRemoteSwiftPackageReference "GoogleMobileAds" */,
+				455E2268A900462CA1CE982F /* XCRemoteSwiftPackageReference "AppLovinSDK" */,
+				2827C99B0105498AAC2987FC /* XCRemoteSwiftPackageReference "IronSource" */,
+				C0A1B2C3D4E5F60718293A01 /* XCRemoteSwiftPackageReference "TPNiOS_SPM" */,
+				C0A1B2C3D4E5F60718293A05 /* XCRemoteSwiftPackageReference "TPNMediationAdxSmartdigimktAdapter_SPM" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BA05057A3043F0870031167E /* Products */;
@@ -142,6 +319,45 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6C7FB23FF59949C9B7CA8A3E /* AlxAdmobBannerAdapter.swift in Sources */,
+				0FBD80464B9140089DB2FC99 /* AlxAdmobBaseAdapter.swift in Sources */,
+				1ADDB44D4C0A4523931936BE /* AlxAdmobInterstitialAdapter.swift in Sources */,
+				95A1B39078B448F494606749 /* AlxAdmobMetaInfo.swift in Sources */,
+				8943982C7EBF49B49274F0E5 /* AlxAdmobNativeAdapter.swift in Sources */,
+				02B85F3C51C5408EB155E81E /* AlxAdmobNetworkExtras.swift in Sources */,
+				156CB0CC6B45469A9663D02A /* AlxAdmobRewardVideoAdapter.swift in Sources */,
+				7AE3B961EA1F4BD697D6DBEC /* AlxAdmobSplashAdapter.swift in Sources */,
+				15EDF943ED8C4F49B1A8F7E2 /* AlxMaxMediationAdapter.swift in Sources */,
+				8ACE3DE5D68C4D7EAAA82660 /* AlxLevelPlayMetaInfo.swift in Sources */,
+				B6598E48EE794B7E84D58CEE /* ISAlxCustomAdapter.swift in Sources */,
+				34539A1BBB40499297EA2860 /* ISAlxCustomBanner.swift in Sources */,
+				91E2E901714644C293A80657 /* ISAlxCustomInterstitial.swift in Sources */,
+				20AEE7751E284C139A129889 /* ISAlxCustomRewardedVideo.swift in Sources */,
+				BB05BE4C0AB17F807B904CD8 /* AlxTopOnBaseManager.swift in Sources */,
+				BB323C8D983EBB5BC6DA70A6 /* AlxTopOnBiddingRequest.swift in Sources */,
+				BB5817EF6C648B3B0635E9BA /* AlxTopOnBiddingRequestManager.swift in Sources */,
+				BBAD58ECC706F69047C60F58 /* AlxTopOnDebugHelper.swift in Sources */,
+				BBBE1CFBC46AA81FF3BF6BAE /* AlxTopOnMetaInfo.swift in Sources */,
+				BBFB8737CC1AF25D4C5F7141 /* AlxTopOnTool.swift in Sources */,
+				BB9EF468FDD5590696D66FE2 /* AlxTopOnBannerAdapter.swift in Sources */,
+				BB9DD0225F82376B9B0E3163 /* AlxTopOnBannerDelegate.swift in Sources */,
+				BBE6CB151DB06CA81A7F3C79 /* AlxTopOnBannerEvent.swift in Sources */,
+				BBE4586E6B368EABFCDE6F6D /* AlxTopOnBaseAdapter.swift in Sources */,
+				BB037C8FF3FA553946C55E65 /* AlxTopOnInitAdapter.swift in Sources */,
+				BBC50072AFC6F04D2F2816E0 /* AlxTopOnInterstitialAdapter.swift in Sources */,
+				BB1521E58FC467BB918BD605 /* AlxTopOnInterstitialDelegate.swift in Sources */,
+				BB7D99B78F79854AFFA7F530 /* AlxTopOnInterstitialEvent.swift in Sources */,
+				BB4EE8CFB0D6B62B67BB328D /* AlxTopOnNativeAdapter.swift in Sources */,
+				BBEC836CFC9825E9C7CAB264 /* AlxTopOnNativeDelegate.swift in Sources */,
+				BB265E472FF6590D664C05BD /* AlxTopOnNativeEvent.swift in Sources */,
+				BB441EE45339F0555C6A2E27 /* AlxTopOnNativeObject.swift in Sources */,
+				BB4ED83AD27987A171ACBEC4 /* AlxTopOnNativeRender.swift in Sources */,
+				BB2168DAA61F8F9309FF62E8 /* AlxTopOnRewardVideoAdapter.swift in Sources */,
+				BB967B217C3B62536C6E0515 /* AlxTopOnRewardVideoDelegate.swift in Sources */,
+				BB48F7FFCDA7186E23BBA0E1 /* AlxTopOnRewardVideoEvent.swift in Sources */,
+				BBF1BEFCF0AA234A6434FF58 /* AlxTopOnSplashAdapter.swift in Sources */,
+				BB53697418E0065CC6388C3C /* AlxTopOnSplashDelegate.swift in Sources */,
+				BB53D28ABF3778D51B649909 /* AlxTopOnSplashEvent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -170,6 +386,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rixengine.sdk.spm.example.swift.RixAdsSDKDemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -204,6 +424,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rixengine.sdk.spm.example.swift.RixAdsSDKDemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -369,11 +593,79 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		53D82BB2E39C4EFC9162C1E9 /* XCRemoteSwiftPackageReference "GoogleMobileAds" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.13.0;
+			};
+		};
+		455E2268A900462CA1CE982F /* XCRemoteSwiftPackageReference "AppLovinSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.7.1;
+			};
+		};
+		2827C99B0105498AAC2987FC /* XCRemoteSwiftPackageReference "IronSource" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-Swift-Package.git";
+			requirement = {
+				kind = exactVersion;
+				version = 9.8.0;
+			};
+		};
+		C0A1B2C3D4E5F60718293A01 /* XCRemoteSwiftPackageReference "TPNiOS_SPM" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/topon-packages/TPNiOS_SPM.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.5.94;
+			};
+		};
+		C0A1B2C3D4E5F60718293A05 /* XCRemoteSwiftPackageReference "TPNMediationAdxSmartdigimktAdapter_SPM" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/topon-packages/TPNMediationAdxSmartdigimktAdapter_SPM.git";
+			requirement = {
+				kind = exactVersion;
+				version = 60587.2.10;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		08B16BE0D8DFD93D2BEACD92 /* RixEngineAds */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D78AEF41CA998862C77053F8 /* XCLocalSwiftPackageReference "../../.." */;
 			productName = RixEngineAds;
+		};
+		A09C4BE7E6944FE78E70E0B7 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 53D82BB2E39C4EFC9162C1E9 /* XCRemoteSwiftPackageReference "GoogleMobileAds" */;
+			productName = GoogleMobileAds;
+		};
+		08D814C3520C443592EC44E4 /* AppLovinSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 455E2268A900462CA1CE982F /* XCRemoteSwiftPackageReference "AppLovinSDK" */;
+			productName = AppLovinSDK;
+		};
+		0240AAFFD1D14F1092F7D779 /* IronSource */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2827C99B0105498AAC2987FC /* XCRemoteSwiftPackageReference "IronSource" */;
+			productName = UnityMediationSDK;
+		};
+		C0A1B2C3D4E5F60718293A02 /* TPNiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0A1B2C3D4E5F60718293A01 /* XCRemoteSwiftPackageReference "TPNiOS_SPM" */;
+			productName = TPNiOS;
+		};
+		C0A1B2C3D4E5F60718293A06 /* TPNMediationAdxSmartdigimktAdapter */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C0A1B2C3D4E5F60718293A05 /* XCRemoteSwiftPackageReference "TPNMediationAdxSmartdigimktAdapter_SPM" */;
+			productName = TPNMediationAdxSmartdigimktAdapter;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

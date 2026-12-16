@@ -27,22 +27,22 @@ class MainListViewController: BasicMenuViewController {
                     MenuItem(
                         title: "Admob Ad",
                         description: "Google AdMob mediation integration.",
-                        makeViewController: { AdmobAdsMainListVC() }
+                        makeViewController: { AdmobMainVC() }
                     ),
                     MenuItem(
                         title: "Max Ad",
                         description: "AppLovin MAX mediation integration.",
-                        makeViewController: { MaxAdsMainListVC() }
+                        makeViewController: { MaxMainVC() }
                     ),
                     MenuItem(
                         title: "TopOn Ad",
                         description: "TopOn mediation integration.",
-                        makeViewController: { TopOnAdsMainListVC() }
+                        makeViewController: { TopOnMainVC() }
                     ),
                     MenuItem(
                         title: "LevelPlay Ad",
                         description: "IronSource LevelPlay mediation integration.",
-                        makeViewController: { UnityAdsMainListVC() }
+                        makeViewController: { LevelPlayMainVC() }
                     )
                 ]
             ),
@@ -326,4 +326,3 @@ extension MainListViewController {
         present(alert, animated: true)
     }
 }
-

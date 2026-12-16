@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBannerAdapter.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  TopOn 6.5.x 新架构
 //  TopOn 6.5.x New Architecture

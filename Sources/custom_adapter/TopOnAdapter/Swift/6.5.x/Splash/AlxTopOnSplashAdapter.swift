@@ -1,6 +1,6 @@
 //
 //  AlxTopOnSplashAdapter.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  TopOn 6.5.x 新架构
 //

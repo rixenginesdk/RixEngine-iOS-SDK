@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeObject.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  关键：父类属性是 readwrite，必须提供 setter
 //

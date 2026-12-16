@@ -1,6 +1,6 @@
 //
 //  AlxLevelPlayMetaInfo.swift
-//  AlxAdsDemo
+//  AlxAds
 //
 //  LevelPlay (Unity IronSource) 适配器元信息
 //
