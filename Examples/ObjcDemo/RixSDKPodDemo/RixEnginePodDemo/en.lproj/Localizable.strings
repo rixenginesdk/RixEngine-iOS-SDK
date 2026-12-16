@@ -28,6 +28,7 @@
 "show_ad"="show ad";
 "load_and_show_ad"="Load and Show Ad";
 "tip_message"="Ad not loaded";
+"show_ad_no_load"="Please load an ad first";
 "loading"="ad loading……";
 "load_success"="load success";
 "load_failed"="load failed: %@";
@@ -64,3 +65,28 @@
 "levelPlay_banner"="LevelPlay Ad: Banner";
 "levelPlay_interstitial"="LevelPlay Ad: Interstitial";
 "levelPlay_rewardVideo"="LevelPlay Ad: RewardVideo";
+
+"ad_platforms"="Ad Platforms";
+
+"desc_alx_ad"="Direct integration with RixEngine ad serving.";
+"desc_admob_ad"="Google AdMob mediation integration.";
+"desc_max_ad"="AppLovin MAX mediation integration.";
+"desc_topOn_ad"="TopOn mediation integration.";
+"desc_levelPlay_ad"="IronSource LevelPlay mediation integration.";
+
+"desc_alx_banner_ad"="Standard and preloaded banner formats.";
+"desc_banner_ad_xib"="Load banner ads using Interface Builder (Xib).";
+"desc_banner_ad"="Flexible formats at the top, middle or bottom of your app.";
+"desc_reward_video_ad"="Users engage with a video ad in exchange for in-app rewards.";
+"desc_interstitial_ad"="Full-screen ads at natural breaks or transition points.";
+"desc_alx_interstitial_video_ad"="Full-screen video ads at natural breaks or transition points.";
+"desc_interstitial_banner_ad"="Full-screen banner ads at natural breaks or transition points.";
+"desc_native_ad"="Ads that match the look and feel of your app.";
+"desc_alx_native_ad"="Customizable ad components matching app UI.";
+"desc_native_ad_template"="Native template rendering with prebuilt layouts.";
+"desc_native_ad_self_render"="Custom native rendering with full UI control.";
+
+"alx_ads"="AD";
+"ad_not_ready"="Ad wasn't ready";
+"topon_banner_empty"="TopOn BannerView is empty";
+"ok"="OK";

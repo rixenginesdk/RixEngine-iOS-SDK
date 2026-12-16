@@ -30,11 +30,11 @@
 
 - (NSString *)menuSubtitleAtIndex:(NSInteger)index {
     NSArray *subtitles = @[
-        @"Flexible formats at the top, middle or bottom of your app.",
-        @"Users engage with a video ad in exchange for in-app rewards.",
-        @"Full-screen ads at natural breaks or transition points.",
-        @"Native template rendering with prebuilt layouts.",
-        @"Custom native rendering with full UI control."
+        NSLocalizedString(@"desc_banner_ad", @""),
+        NSLocalizedString(@"desc_reward_video_ad", @""),
+        NSLocalizedString(@"desc_interstitial_ad", @""),
+        NSLocalizedString(@"desc_native_ad_template", @""),
+        NSLocalizedString(@"desc_native_ad_self_render", @"")
     ];
     if (index >= 0 && index < subtitles.count) {
         return subtitles[index];

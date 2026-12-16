@@ -9,11 +9,11 @@ import AnyThinkSDK
 class TopOnMainVC: BasicMenuViewController {
 
     private let descriptions = [
-        "Flexible formats at the top, middle or bottom of your app.",
-        "Users engage with a video ad in exchange for in-app rewards.",
-        "Full-screen ads at natural breaks or transition points.",
-        "Native template rendering with prebuilt layouts.",
-        "Custom native rendering with full UI control."
+        NSLocalizedString("desc_banner_ad", comment: ""),
+        NSLocalizedString("desc_reward_video_ad", comment: ""),
+        NSLocalizedString("desc_interstitial_ad", comment: ""),
+        NSLocalizedString("desc_native_ad_template", comment: ""),
+        NSLocalizedString("desc_native_ad_self_render", comment: "")
     ]
 
     override var menuSections: [MenuSection] {

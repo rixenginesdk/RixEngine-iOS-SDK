@@ -68,7 +68,7 @@ class RixBannerVC: BasicUIViewController {
         for index in 1...30 {
             let test = createLabel()
             contentView.addArrangedSubview(test)
-            test.text = "\(index) Banner test title ad. use swift development"
+            test.text = String(format: NSLocalizedString("banner_test_title", comment: ""), index)
         }
 
         NSLayoutConstraint.activate([
@@ -194,4 +194,3 @@ extension RixBannerVC: AlxBannerViewAdDelegate {
         }
     }
 }
-

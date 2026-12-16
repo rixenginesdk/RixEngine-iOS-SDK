@@ -178,27 +178,27 @@
     if (!_items) {
         MainMenuItem *alx = [[MainMenuItem alloc] init];
         alx.title = NSLocalizedString(@"Alx_ad", @"");
-        alx.subtitle = @"Direct integration with RixEngine ad serving.";
+        alx.subtitle = NSLocalizedString(@"desc_alx_ad", @"");
         alx.makeVC = ^UIViewController *{ return [[AlxMainVC alloc] init]; };
 
         MainMenuItem *admob = [[MainMenuItem alloc] init];
         admob.title = NSLocalizedString(@"admob_ad", @"");
-        admob.subtitle = @"Google AdMob mediation integration.";
+        admob.subtitle = NSLocalizedString(@"desc_admob_ad", @"");
         admob.makeVC = ^UIViewController *{ return [[AdmobMainVC alloc] init]; };
 
         MainMenuItem *max = [[MainMenuItem alloc] init];
         max.title = NSLocalizedString(@"max_ad", @"");
-        max.subtitle = @"AppLovin MAX mediation integration.";
+        max.subtitle = NSLocalizedString(@"desc_max_ad", @"");
         max.makeVC = ^UIViewController *{ return [[MaxMainVC alloc] init]; };
 
         MainMenuItem *topOn = [[MainMenuItem alloc] init];
         topOn.title = NSLocalizedString(@"topOn_ad", @"");
-        topOn.subtitle = @"TopOn mediation integration.";
+        topOn.subtitle = NSLocalizedString(@"desc_topOn_ad", @"");
         topOn.makeVC = ^UIViewController *{ return [[TopOnMainVC alloc] init]; };
 
         MainMenuItem *levelPlay = [[MainMenuItem alloc] init];
         levelPlay.title = NSLocalizedString(@"levelPlay_ad", @"");
-        levelPlay.subtitle = @"ironSource LevelPlay mediation integration.";
+        levelPlay.subtitle = NSLocalizedString(@"desc_levelPlay_ad", @"");
         levelPlay.makeVC = ^UIViewController *{ return [[LevelPlayMainVC alloc] init]; };
 
         _items = @[alx, admob, max, topOn, levelPlay];
@@ -394,7 +394,7 @@
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil
                                                                    message:NSLocalizedString(@"sdk_info_copied", @"")
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -435,7 +435,7 @@
 
     UILabel *label = [[UILabel alloc] init];
     label.translatesAutoresizingMaskIntoConstraints = NO;
-    label.text = @"Ad Platforms";
+    label.text = NSLocalizedString(@"ad_platforms", @"");
     label.font = [UIFont systemFontOfSize:13 weight:UIFontWeightSemibold];
     label.textColor = [UIColor colorWithRed:0.46 green:0.47 blue:0.55 alpha:1];
     [container addSubview:label];

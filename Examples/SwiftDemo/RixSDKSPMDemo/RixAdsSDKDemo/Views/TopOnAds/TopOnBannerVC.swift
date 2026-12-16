@@ -79,7 +79,7 @@ class TopOnBannerVC: BasicUIViewController {
     func showAd(){
         if !ATAdManager.shared().bannerAdReady(forPlacementID: AdsConfig.TopOn_Banner_Ad_Id) {
             print("Ad wasn't ready")
-            self.label.text="Ad wasn't ready"
+            self.label.text = NSLocalizedString("ad_not_ready", comment: "")
             return
         }
         let bannerView:ATBannerView? = ATAdManager.shared().retrieveBannerView(forPlacementID: AdsConfig.TopOn_Banner_Ad_Id)
@@ -100,7 +100,7 @@ class TopOnBannerVC: BasicUIViewController {
                 bannerView.heightAnchor.constraint(equalToConstant: bannerSize.height),
             ])
         }else{
-            self.label.text="TopOn BannerView is empty"
+            self.label.text = NSLocalizedString("topon_banner_empty", comment: "")
         }
         
     }

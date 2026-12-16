@@ -102,7 +102,7 @@ class TopOnNativeSelfRenderVC: BasicUIViewController {
         if ATAdManager.shared().nativeAdReady(forPlacementID: AdsConfig.TopOn_Native_Ad_Id) {
             renderAdUI()
         }else{
-            updateUI(false, "showAd: Ad wasn't ready")
+            updateUI(false, NSLocalizedString("ad_not_ready", comment: ""))
             print("\(TAG) Ad wasn't ready")
         }
     }

@@ -322,7 +322,7 @@ extension MainListViewController {
     @objc private func headerContainerTapped() {
         UIPasteboard.general.string = sdkInfoClipboardText
         let alert = UIAlertController(title: nil, message: NSLocalizedString("sdk_info_copied", comment: ""), preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("ok", comment: ""), style: .default))
         present(alert, animated: true)
     }
 }

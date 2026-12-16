@@ -11,7 +11,7 @@
 
 "alx_ads" = "广告";
 
-"alx_ad"="Alx广告";
+"alx_ad"="Rix广告";
 "admob_ad"="Admob广告";
 "max_ad"="Max广告";
 "ironSource_ad"="IronSource广告";
@@ -32,6 +32,7 @@
 "show_ad"="展示广告";
 "load_and_show_ad"="加载并展示广告";
 "tip_message"="广告未加载";
+"show_ad_no_load"="请先加载广告";
 "loading"="广告加载中……";
 "load_success"="加载成功";
 "load_failed"="加载失败:%@";
@@ -76,3 +77,19 @@
 "desc_topOn_ad"="接入 TopOn 聚合平台。";
 "desc_levelPlay_ad"="接入 IronSource LevelPlay 聚合平台。";
 "sdk_info_copied"="SDK 信息已复制到剪贴板";
+
+"desc_alx_banner_ad"="支持标准加载与预加载的 Banner 广告形式。";
+"desc_banner_ad_xib"="使用 Interface Builder（Xib）加载 Banner 广告。";
+"desc_banner_ad"="支持顶部、中部或底部等灵活位置的 Banner 广告。";
+"desc_reward_video_ad"="用户观看视频广告以获得应用内奖励。";
+"desc_interstitial_ad"="在自然停顿或页面切换时展示全屏广告。";
+"desc_alx_interstitial_video_ad"="在自然停顿或页面切换时展示全屏视频广告。";
+"desc_interstitial_banner_ad"="在自然停顿或页面切换时展示全屏横幅广告。";
+"desc_native_ad"="与应用外观和体验相融合的原生广告。";
+"desc_alx_native_ad"="可自定义的广告组件，与应用 UI 风格一致。";
+"desc_native_ad_template"="使用预置布局模板渲染原生广告。";
+"desc_native_ad_self_render"="完全自定义 UI 的自渲染原生广告。";
+"ad_not_ready"="广告尚未就绪";
+"topon_banner_empty"="TopOn BannerView 为空";
+"banner_test_title"="%ld Banner 测试标题广告，使用 Swift 开发";
+"ok"="确定";

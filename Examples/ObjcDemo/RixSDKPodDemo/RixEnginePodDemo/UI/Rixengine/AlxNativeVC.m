@@ -200,7 +200,7 @@
         [callToActionView.heightAnchor constraintEqualToConstant:30],
     ]];
 
-    adTagView.text = @"AD";
+    adTagView.text = NSLocalizedString(@"alx_ads", @"");
     adLogoView.image = nativeAd.adLogo;
     titleView.text = nativeAd.title;
     descView.text = nativeAd.desc;

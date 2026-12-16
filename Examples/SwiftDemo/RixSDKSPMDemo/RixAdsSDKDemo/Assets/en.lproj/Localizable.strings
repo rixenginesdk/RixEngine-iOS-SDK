@@ -11,7 +11,7 @@
 
 "alx_ads" = "AD";
 
-"alx_ad"="Alx Ad";
+"alx_ad"="Rix Ad";
 "admob_ad"="Admob Ad";
 "max_ad"="Max Ad";
 "ironSource_ad"="IronSource Ad";
@@ -32,6 +32,7 @@
 "show_ad"="show ad";
 "load_and_show_ad"="Load and Show Ad";
 "tip_message"="Ad not loaded";
+"show_ad_no_load"="Please load an ad first";
 "loading"="ad loading……";
 "load_success"="load success";
 "load_failed"="load failed: %@";
@@ -76,3 +77,19 @@
 "desc_topOn_ad"="TopOn mediation integration.";
 "desc_levelPlay_ad"="IronSource LevelPlay mediation integration.";
 "sdk_info_copied"="SDK info copied to clipboard";
+
+"desc_alx_banner_ad"="Standard and preloaded banner formats.";
+"desc_banner_ad_xib"="Load banner ads using Interface Builder (Xib).";
+"desc_banner_ad"="Flexible formats at the top, middle or bottom of your app.";
+"desc_reward_video_ad"="Users engage with a video ad in exchange for in-app rewards.";
+"desc_interstitial_ad"="Full-screen ads at natural breaks or transition points.";
+"desc_alx_interstitial_video_ad"="Full-screen video ads at natural breaks or transition points.";
+"desc_interstitial_banner_ad"="Full-screen banner ads at natural breaks or transition points.";
+"desc_native_ad"="Ads that match the look and feel of your app.";
+"desc_alx_native_ad"="Customizable ad components matching app UI.";
+"desc_native_ad_template"="Native template rendering with prebuilt layouts.";
+"desc_native_ad_self_render"="Custom native rendering with full UI control.";
+"ad_not_ready"="Ad wasn't ready";
+"topon_banner_empty"="TopOn BannerView is empty";
+"banner_test_title"="%ld Banner test title ad. use swift development";
+"ok"="OK";

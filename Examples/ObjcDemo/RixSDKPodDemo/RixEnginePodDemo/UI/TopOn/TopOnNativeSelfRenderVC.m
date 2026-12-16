@@ -87,7 +87,7 @@
     if ([[ATAdManager sharedManager] nativeAdReadyForPlacementID:[AdConfig TopOn_Native_Ad_Id]]) {
         [self renderAdUI];
     } else {
-        [self updateUI:NO message:@"showAd: Ad wasn't ready"];
+        [self updateUI:NO message:NSLocalizedString(@"ad_not_ready", @"")];
         NSLog(@"%@ Ad wasn't ready", self.TAG);
     }
 }

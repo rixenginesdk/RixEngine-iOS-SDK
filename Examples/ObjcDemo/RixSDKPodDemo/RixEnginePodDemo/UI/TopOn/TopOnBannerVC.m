@@ -71,7 +71,7 @@
 - (void)showAd {
     if (![[ATAdManager sharedManager] bannerAdReadyForPlacementID:[AdConfig TopOn_Banner_Ad_Id]]) {
         NSLog(@"Ad wasn't ready");
-        self.label.text = @"Ad wasn't ready";
+        self.label.text = NSLocalizedString(@"ad_not_ready", @"");
         return;
     }
 
@@ -93,7 +93,7 @@
             [bannerView.heightAnchor constraintEqualToConstant:self.bannerSize.height],
         ]];
     } else {
-        self.label.text = @"TopOn BannerView is empty";
+        self.label.text = NSLocalizedString(@"topon_banner_empty", @"");
     }
 }
 

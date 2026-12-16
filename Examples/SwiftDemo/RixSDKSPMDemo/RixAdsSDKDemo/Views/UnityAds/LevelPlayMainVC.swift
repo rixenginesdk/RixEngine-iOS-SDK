@@ -13,17 +13,17 @@ class LevelPlayMainVC: BasicMenuViewController {
             MenuSection(items: [
                 MenuItem(
                     title: NSLocalizedString("banner_ad", comment: ""),
-                    description: "Flexible formats at the top, middle or bottom of your app.",
+                    description: NSLocalizedString("desc_banner_ad", comment: ""),
                     makeViewController: { LevelPlayBannerVC() }
                 ),
                 MenuItem(
                     title: NSLocalizedString("rewardVideo_ad", comment: ""),
-                    description: "Users engage with a video ad in exchange for in-app rewards.",
+                    description: NSLocalizedString("desc_reward_video_ad", comment: ""),
                     makeViewController: { LevelPlayRewardVideoVC() }
                 ),
                 MenuItem(
                     title: NSLocalizedString("interstitial_ad", comment: ""),
-                    description: "Full-screen ads at natural breaks or transition points.",
+                    description: NSLocalizedString("desc_interstitial_ad", comment: ""),
                     makeViewController: { LevelPlayInterstitialVC() }
                 )
             ])

@@ -202,7 +202,7 @@ class RixNativeVC: BasicUIViewController {
             callToActionView.heightAnchor.constraint(equalToConstant: 30),
         ])
 
-        adTagView.text = "AD"
+        adTagView.text = NSLocalizedString("alx_ads", comment: "")
         adLogoView.image = nativeAd.adLogo
         titleView.text = nativeAd.title
         descView.text = nativeAd.desc
@@ -262,4 +262,3 @@ extension RixNativeVC: AlxNativeAdDelegate {
         self.closeAd()
     }
 }
-
