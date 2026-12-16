@@ -112,6 +112,8 @@ https://github.com/rixenginesdk/RixEngine-iOS-SDK.git
 Select the package product:
 - `RixEngineAds`: Core SDK (zero external dependencies).
 
+For mediation networks, add the official SPM packages provided by each network. In particular, TopOn (AnyThink) now ships an official SPM package, [`topon-packages/TPNiOS_SPM`](https://github.com/topon-packages/TPNiOS_SPM) (product `TPNiOS`, module `AnyThinkSDK`), which is consumed by the Swift SPM demo. See [Mediation Adapters Integration](#-mediation-adapters-integration) for adapter setup and version notes.
+
 ### 3. Manual Integration
 
 If you prefer direct binary integration:
@@ -124,12 +126,26 @@ If you prefer direct binary integration:
 
 To adhere to the **minimal external dependency principle**, mediation adapters are decoupled from the SDK package distribution. The adapter source code is provided in [`Sources/custom_adapter/`](Sources/custom_adapter) in both **Swift** and **Objective-C**:
 
-| Mediation Platform | Swift Adapter Directory | Objective-C Adapter Directory |
-| :--- | :--- | :--- |
-| **Google AdMob / GAM** | `Sources/custom_adapter/AdmobAdapter/Swift/` | `Sources/custom_adapter/AdmobAdapter/Objc/` |
-| **AppLovin MAX** | `Sources/custom_adapter/MaxAdapter/Swift/` | `Sources/custom_adapter/MaxAdapter/Objc/` |
-| **TopOn (AnyThink)** | `Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/` | `Sources/custom_adapter/TopOnAdapter/Objc/6.5.x/` |
-| **Unity LevelPlay** | `Sources/custom_adapter/UnityLevelPlayAdapter/Swift/` | `Sources/custom_adapter/UnityLevelPlayAdapter/Objc/` |
+| Mediation Platform | Swift Adapter Directory | Objective-C Adapter Directory | SDK Integration Used by the Demos |
+| :--- | :--- | :--- | :--- |
+| **Google AdMob / GAM** | `Sources/custom_adapter/AdmobAdapter/Swift/` | `Sources/custom_adapter/AdmobAdapter/Objc/` | SPM `GoogleMobileAds` 13.13.0 (Swift demo) / CocoaPods `Google-Mobile-Ads-SDK` 13.13.0 (ObjC demo) |
+| **AppLovin MAX** | `Sources/custom_adapter/MaxAdapter/Swift/` | `Sources/custom_adapter/MaxAdapter/Objc/` | SPM `AppLovinSDK` 13.7.1 (Swift demo) / CocoaPods `AppLovinSDK` 13.7.1 (ObjC demo) |
+| **TopOn (AnyThink)** | `Sources/custom_adapter/TopOnAdapter/Swift/6.5.x/` | `Sources/custom_adapter/TopOnAdapter/Objc/6.5.x/` | SPM `TPNiOS_SPM` 6.5.94 (Swift demo) / CocoaPods `TPNiOS` 6.6.20 (ObjC demo) |
+| **Unity LevelPlay** | `Sources/custom_adapter/UnityLevelPlayAdapter/Swift/` | `Sources/custom_adapter/UnityLevelPlayAdapter/Objc/` | SPM `LevelPlay-Swift-Package` 9.8.0 (Swift demo) / CocoaPods `IronSourceSDK` 9.8.0.0 (ObjC demo) |
+
+### Official SPM Packages (TopOn and Other Mediation SDKs)
+
+TopOn (AnyThink) now provides an official SPM package:
+
+- **Repository**: [https://github.com/topon-packages/TPNiOS_SPM](https://github.com/topon-packages/TPNiOS_SPM)
+- **Product**: `TPNiOS`
+- **Module**: `AnyThinkSDK`
+
+The Swift SPM demo (`RixAdsSDKDemo`) consumes this package directly via SPM, alongside the official Google AdMob, AppLovin MAX, and Unity LevelPlay SPM packages. Its target also compiles the Swift custom adapters from `Sources/custom_adapter/` (AdMob, MAX, TopOn 6.5.x, and LevelPlay), and links the optional TopOn Smartdigimkt adapter package `TPNMediationAdxSmartdigimktAdapter_SPM` (`TPNMediationAdxSmartdigimktAdapter` 60587.2.10, which resolves `SmartdigimktSDK` 6.5.87).
+
+> **TopOn version note**: The latest official TopOn SPM tag is currently **`6.5.94`** (pinned by the Swift SPM demo), while the latest CocoaPods release is **`6.6.20`** (pinned by the Objective-C CocoaPods demo). The official SPM package currently lags the CocoaPods release, so the two demos intentionally use different TopOn versions. If your app requires TopOn `6.6.20`, integrate it via CocoaPods (as in `RixEnginePodDemo`); the SPM demo will move to newer tags as TopOn publishes them.
+
+The exact pins live in [`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj/project.pbxproj`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj/project.pbxproj) (SPM) and [`Examples/Podfile`](Examples/Podfile) (CocoaPods).
 
 ### How to Use Adapters
 
@@ -167,23 +183,26 @@ AlxSdk.initializeSDK(token: "YOUR_TOKEN", sid: "YOUR_SID", appId: "YOUR_APP_ID")
 
 ## 📱 Unified Demo Workspace
 
-All sample projects are consolidated into a single unified entry workspace: **[`Examples/RixEngineDemos.xcworkspace`](Examples/RixEngineDemos.xcworkspace)**, following the multi-project workspace pattern.
+All sample projects are consolidated into a single unified entry workspace: **[`Examples/RixEngineDemos.xcworkspace`](Examples/RixEngineDemos.xcworkspace)**, following the multi-project workspace pattern. The repository maintains two demos:
 
 ```text
 Examples/
-├── Podfile                        # CocoaPods configuration managing all demo targets
-├── RixEngineDemos.xcworkspace     # Unified entry point for all Demos
-├── ObjcDemo/
-│   ├── RixSDKPodDemo/             # Objective-C CocoaPods Demo (with full mediation adapters)
-│   └── RixSDKSPMDemo/             # Objective-C SPM Demo (pure SDK integration via SPM)
-└── SwiftDemo/
-    ├── RixSDKPodDemo/             # Swift CocoaPods Demo (with full mediation adapters)
-    └── RixSDKSPMDemo/             # Swift SPM Demo (pure SDK integration via SPM)
+├── Podfile                        # CocoaPods configuration for the ObjC Pod demo only
+├── RixEngineDemos.xcworkspace     # Unified entry point for both demos
+├── SwiftDemo/
+│   └── RixSDKSPMDemo/             # Swift SPM Demo — scheme `RixAdsSDKDemo`
+└── ObjcDemo/
+    └── RixSDKPodDemo/             # Objective-C CocoaPods Demo — scheme `RixEnginePodDemo`
 ```
+
+- **`RixAdsSDKDemo`** (`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj`) — the primary Swift demo. It uses the local `RixEngineAds` Swift Package plus official SPM mediation packages for Google AdMob, AppLovin MAX, Unity LevelPlay, and TopOn (AnyThink, via `TPNiOS_SPM`). Custom mediation adapters are compiled directly from `Sources/custom_adapter/` (Swift versions for AdMob, MAX, TopOn 6.5.x, and LevelPlay). TopOn ad formats are included and testable here.
+- **`RixEnginePodDemo`** (`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo.xcodeproj`) — the Objective-C CocoaPods demo. It uses the `RixEngineAds` pod together with full mediation adapters, including TopOn (`TPNiOS` 6.6.20 and `TPNMediationAdxSmartdigimktAdapter` 6.5.87.2.1).
+
+> **Note**: `Examples/Podfile` now configures only the Objective-C Pod demo (`RixEnginePodDemo`). The workspace `RixEngineDemos.xcworkspace` is the unified entry point for both demos.
 
 ### Running the Demos
 
-1. Navigate to the `Examples` directory and install CocoaPods dependencies:
+1. `pod install` is only needed for the Objective-C CocoaPods demo (`RixEnginePodDemo`). If you only build the Swift SPM demo (`RixAdsSDKDemo`), you can skip this step — Xcode resolves its Swift packages automatically.
    ```shell
    cd Examples
    pod install
@@ -192,11 +211,9 @@ Examples/
    ```shell
    open RixEngineDemos.xcworkspace
    ```
-3. Choose the desired scheme in Xcode:
-   - **`RixEngineObjcDemo`**: Objective-C demo with CocoaPods and adapter testing.
-   - **`AlxAdsDemo`**: Swift demo with CocoaPods and adapter testing.
-   - **`RixEngineSPMDemo`**: Objective-C demo with local Swift Package integration.
-   - **`RixAdsSDKDemo`**: Swift demo with local Swift Package integration.
+3. Choose one of the two schemes in Xcode:
+   - **`RixAdsSDKDemo`**: Primary Swift demo — local Swift Package (`RixEngineAds`) + official SPM mediation packages (Google AdMob 13.13.0, AppLovin MAX 13.7.1, Unity LevelPlay 9.8.0, TopOn 6.5.94), compiling the Swift custom adapters from `Sources/custom_adapter/`.
+   - **`RixEnginePodDemo`**: Objective-C CocoaPods demo — `RixEngineAds` pod + full mediation adapters, including TopOn (`TPNiOS` 6.6.20).
 
 ---
 
