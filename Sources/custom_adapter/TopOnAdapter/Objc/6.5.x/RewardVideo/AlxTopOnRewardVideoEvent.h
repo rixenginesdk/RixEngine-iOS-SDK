@@ -1,6 +1,6 @@
 //
 //  AlxTopOnRewardVideoEvent.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import <AnyThinkSDK/AnyThinkSDK.h>

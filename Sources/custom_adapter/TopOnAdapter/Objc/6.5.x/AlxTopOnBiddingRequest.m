@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBiddingRequest.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnBiddingRequest.h"

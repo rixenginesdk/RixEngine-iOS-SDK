@@ -1,6 +1,6 @@
 //
 //  AlxTopOnMetaInfo.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import <Foundation/Foundation.h>

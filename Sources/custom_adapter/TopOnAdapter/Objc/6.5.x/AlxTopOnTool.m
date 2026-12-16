@@ -1,6 +1,6 @@
 //
 //  AlxTopOnTool.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnTool.h"

@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomRewardedVideo.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 //  LevelPlay RewardedVideo 广告适配器
 //

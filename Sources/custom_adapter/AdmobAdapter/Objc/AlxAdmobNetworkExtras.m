@@ -1,6 +1,6 @@
 //
 //  AlxAdmobNetworkExtras.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxAdmobNetworkExtras.h"

@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomAdapter.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 //  LevelPlay (Unity IronSource) 自定义网络基础适配器
 //  LevelPlay (Unity IronSource) Custom Network Base Adapter

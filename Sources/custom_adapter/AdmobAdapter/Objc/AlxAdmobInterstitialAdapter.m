@@ -1,6 +1,6 @@
 //
 //  AlxAdmobInterstitialAdapter.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxAdmobInterstitialAdapter.h"

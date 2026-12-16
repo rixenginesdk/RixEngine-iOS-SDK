@@ -2,32 +2,18 @@ workspace 'RixEngineDemos'
 platform :ios, '15.0'
 use_frameworks!
 
-target 'RixEngineObjcDemo' do
-  project 'ObjcDemo/RixSDKPodDemo/RixEngineObjcDemo.xcodeproj'
+target 'RixEnginePodDemo' do
+  project 'ObjcDemo/RixSDKPodDemo/RixEnginePodDemo.xcodeproj'
   
   # 本地 SDK 核心库
   pod 'RixEngineAds', :path => '../'
   
-  # 广告聚合平台 SDK（供测试适配器使用）
-  pod 'Google-Mobile-Ads-SDK', '12.6.0'
-  pod 'AppLovinSDK'
-  pod 'TPNiOS', '~> 6.5.34'
-  pod 'TPNMediationAdxSmartdigimktAdapter', '~> 6.5.79'
-  pod 'IronSourceSDK'
-end
-
-target 'AlxAdsDemo' do
-  project 'SwiftDemo/RixSDKPodDemo/AlxAdsDemo.xcodeproj'
-  
-  # 本地 SDK 核心库
-  pod 'RixEngineAds', :path => '../'
-  
-  # 广告聚合平台 SDK（供测试适配器使用）
-  pod 'Google-Mobile-Ads-SDK', '12.6.0'
-  pod 'AppLovinSDK'
-  pod 'TPNiOS', '~> 6.5.34'
-  pod 'TPNMediationAdxSmartdigimktAdapter', '~> 6.5.79'
-  pod 'IronSourceSDK'
+  # 广告聚合平台 SDK（供测试适配器与 TopOn 验证使用）
+  pod 'Google-Mobile-Ads-SDK', '13.13.0'
+  pod 'AppLovinSDK', '13.7.1'
+  pod 'TPNiOS', '6.6.20'
+  pod 'TPNMediationAdxSmartdigimktAdapter', '6.5.87.2.1'
+  pod 'IronSourceSDK', '9.8.0.0'
 end
 
 post_install do |installer|
@@ -40,7 +26,7 @@ post_install do |installer|
     end
   end
 
-  # 保证 Workspace 统一入口包含 CocoaPods 与 SPM 双语言版本及本地 Package
+  # 保证 Workspace 统一入口包含 Swift SPM 主工程与 ObjC CocoaPods 验证工程
   workspace_data_path = File.join(__dir__, 'RixEngineDemos.xcworkspace', 'contents.xcworkspacedata')
   workspace_xml = <<~XML
     <?xml version="1.0" encoding="UTF-8"?>
@@ -48,22 +34,16 @@ post_install do |installer|
        version = "1.0">
        <Group
           location = "container:"
-          name = "CocoaPods Demos">
+          name = "Swift SPM Demo">
           <FileRef
-             location = "group:ObjcDemo/RixSDKPodDemo/RixEngineObjcDemo.xcodeproj">
-          </FileRef>
-          <FileRef
-             location = "group:SwiftDemo/RixSDKPodDemo/AlxAdsDemo.xcodeproj">
+             location = "group:SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj">
           </FileRef>
        </Group>
        <Group
           location = "container:"
-          name = "SPM Demos">
+          name = "ObjC CocoaPods Demo">
           <FileRef
-             location = "group:ObjcDemo/RixSDKSPMDemo/RixEngineSPMDemo.xcodeproj">
-          </FileRef>
-          <FileRef
-             location = "group:SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj">
+             location = "group:ObjcDemo/RixSDKPodDemo/RixEnginePodDemo.xcodeproj">
           </FileRef>
        </Group>
        <FileRef

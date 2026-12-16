@@ -1,6 +1,6 @@
 //
 //  AlxTopOnSplashEvent.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnSplashEvent.h"

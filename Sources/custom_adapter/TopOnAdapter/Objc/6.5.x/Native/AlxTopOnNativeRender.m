@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeRender.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnNativeRender.h"

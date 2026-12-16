@@ -1,6 +1,6 @@
 //
 //  AlxAdmobBannerAdapter.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxAdmobBannerAdapter.h"

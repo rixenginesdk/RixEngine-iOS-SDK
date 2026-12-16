@@ -1,6 +1,6 @@
 //
 //  AlxAdmobNativeAdapter.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxAdmobBaseAdapter.h"

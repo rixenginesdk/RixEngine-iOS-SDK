@@ -1,6 +1,6 @@
 //
 //  AlxMaxMediationAdapter.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxMaxMediationAdapter.h"

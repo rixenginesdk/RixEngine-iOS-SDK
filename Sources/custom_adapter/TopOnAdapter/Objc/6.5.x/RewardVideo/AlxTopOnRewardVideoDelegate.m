@@ -1,6 +1,6 @@
 //
 //  AlxTopOnRewardVideoDelegate.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnRewardVideoDelegate.h"

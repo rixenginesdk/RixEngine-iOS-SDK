@@ -1,6 +1,6 @@
 //
 //  AlxAdmobRewardVideoAdapter.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxAdmobRewardVideoAdapter.h"

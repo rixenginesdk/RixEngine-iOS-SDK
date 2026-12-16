@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBiddingRequestManager.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import <Foundation/Foundation.h>

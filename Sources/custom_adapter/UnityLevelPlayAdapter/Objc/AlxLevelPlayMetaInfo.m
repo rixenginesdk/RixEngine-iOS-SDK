@@ -1,6 +1,6 @@
 //
 //  AlxLevelPlayMetaInfo.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxLevelPlayMetaInfo.h"

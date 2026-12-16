@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomBanner.h
-//  AlxAdsOCDemo
+//  AlxAds
 //
 //  LevelPlay Banner 广告适配器
 //

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBaseManager.m
-//  AlxAdsOCDemo
+//  AlxAds
 //
 
 #import "AlxTopOnBaseManager.h"

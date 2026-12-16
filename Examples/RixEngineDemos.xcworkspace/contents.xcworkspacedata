@@ -3,24 +3,21 @@
    version = "1.0">
    <Group
       location = "container:"
-      name = "CocoaPods Demos">
-      <FileRef
-         location = "group:ObjcDemo/RixSDKPodDemo/RixEngineObjcDemo.xcodeproj">
-      </FileRef>
-      <FileRef
-         location = "group:SwiftDemo/RixSDKPodDemo/AlxAdsDemo.xcodeproj">
-      </FileRef>
-   </Group>
-   <Group
-      location = "container:"
-      name = "SPM Demos">
-      <FileRef
-         location = "group:ObjcDemo/RixSDKSPMDemo/RixEngineSPMDemo.xcodeproj">
-      </FileRef>
+      name = "Swift SPM Demo">
       <FileRef
          location = "group:SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo.xcodeproj">
       </FileRef>
    </Group>
+   <Group
+      location = "container:"
+      name = "ObjC CocoaPods Demo">
+      <FileRef
+         location = "group:ObjcDemo/RixSDKPodDemo/RixEnginePodDemo.xcodeproj">
+      </FileRef>
+   </Group>
+   <FileRef
+      location = "group:..">
+   </FileRef>
    <FileRef
       location = "group:Pods/Pods.xcodeproj">
    </FileRef>
