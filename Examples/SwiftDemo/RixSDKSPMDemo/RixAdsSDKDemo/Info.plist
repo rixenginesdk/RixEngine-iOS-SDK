@@ -75,6 +75,10 @@
 	</dict>
 	<key>SKAdNetworkItems</key>
 	<array>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
+            <string>8nkdnm5av9.adattributionkit</string>
+        </dict>
 		<dict>
 			<key>SKAdNetworkIdentifier</key>
 			<string>9dv46rzjn9.adattributionkit</string>

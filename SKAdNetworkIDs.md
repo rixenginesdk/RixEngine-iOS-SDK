@@ -4,13 +4,13 @@ English | [中文](SKAdNetworkIDs_ZH.md)
 
 This repository ships both demo projects with a complete, deduplicated `SKAdNetworkItems` configuration in their `Info.plist` for SKAdNetwork attribution.
 
-- **Total**: **119 unique identifiers** — **117** `*.skadnetwork` + **2** `*.adattributionkit`
+- **Total**: **120 unique identifiers** — **117** `*.skadnetwork` + **3** `*.adattributionkit`
 - **Uniqueness**: every identifier appears exactly once in each `Info.plist`
 - **Demo references**:
   - Swift SPM demo: [`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist)
   - Objective-C CocoaPods demo: [`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)
 
-Both demos contain the same 119 identifiers in the same order.
+Both demos contain the same 120 identifiers in the same order.
 
 ## How to Configure
 
@@ -21,6 +21,10 @@ Copy the `SKAdNetworkItems` array into your own app's `Info.plist` (merge it wit
 ```xml
 <key>SKAdNetworkItems</key>
 <array>
+	<dict>
+		<key>SKAdNetworkIdentifier</key>
+		<string>8nkdnm5av9.adattributionkit</string>
+	</dict>
 	<dict>
 		<key>SKAdNetworkIdentifier</key>
 		<string>9dv46rzjn9.adattributionkit</string>

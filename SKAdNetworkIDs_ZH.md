@@ -4,13 +4,13 @@
 
 本仓库的两个示例工程均已在各自的 `Info.plist` 中内置完整且已去重的 `SKAdNetworkItems` 配置，用于 SKAdNetwork 归因。
 
-- **总数**：**119 个唯一标识符** —— **117 个** `*.skadnetwork` + **2 个** `*.adattributionkit`
+- **总数**：**120 个唯一标识符** —— **117 个** `*.skadnetwork` + **3 个** `*.adattributionkit`
 - **唯一性**：每个 `Info.plist` 中每个标识符均只出现一次，无重复项
 - **示例工程参考位置**：
   - Swift SPM 示例：[`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist)
   - Objective-C CocoaPods 示例：[`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)
 
-两个示例工程包含完全相同的 119 个标识符，且顺序一致。
+两个示例工程包含完全相同的 120 个标识符，且顺序一致。
 
 ## 配置方法
 
@@ -21,6 +21,10 @@
 ```xml
 <key>SKAdNetworkItems</key>
 <array>
+	<dict>
+		<key>SKAdNetworkIdentifier</key>
+		<string>8nkdnm5av9.adattributionkit</string>
+	</dict>
 	<dict>
 		<key>SKAdNetworkIdentifier</key>
 		<string>9dv46rzjn9.adattributionkit</string>
