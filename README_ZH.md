@@ -16,7 +16,7 @@
 
 ## 📌 SKAdNetwork ID 列表
 
-本仓库的两个示例工程均已在各自的 `Info.plist` 中内置完整且已去重的 `SKAdNetworkItems` 列表：共 **120 个唯一标识符**（**117 个** `*.skadnetwork` + **3 个** `*.adattributionkit`）。接入 SDK 时，请将该数组复制到你自己的 App 的 `Info.plist` 中，以确保归因正常工作。
+本仓库的两个示例工程均已在各自的 `Info.plist` 中内置完整的标识符配置：共 **243 个唯一标识符**（**235 个** `*.skadnetwork` + **8 个** `*.adattributionkit`）。其中 `SKAdNetworkItems` 包含全部 **243 条**，`AdNetworkIdentifiers` 额外列出 **8 个** `*.adattributionkit` 标识符（两个键之间允许重复）。接入 SDK 时，请将这两个配置项复制到你自己的 App 的 `Info.plist` 中，以确保归因正常工作。
 
 - **完整列表与可直接复制的 plist 片段**：[SKAdNetworkIDs_ZH.md](SKAdNetworkIDs_ZH.md)（[English](SKAdNetworkIDs.md)）
 - **示例工程参考位置**：[`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist) · [`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)

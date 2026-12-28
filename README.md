@@ -18,7 +18,7 @@ The core SDK is distributed with zero third-party dependencies via CocoaPods and
 
 ## 📌 SKAdNetwork IDs
 
-Both demo projects in this repository already ship a complete, deduplicated `SKAdNetworkItems` list in their `Info.plist`: **120 unique identifiers** in total (**117** `*.skadnetwork` + **3** `*.adattributionkit`). Copy this array into your own app's `Info.plist` when integrating the SDK so that attribution works as expected.
+Both demo projects in this repository already ship a complete identifier configuration in their `Info.plist`: **243 unique identifiers** in total (**235** `*.skadnetwork` + **8** `*.adattributionkit`). `SKAdNetworkItems` contains all **243** entries, and `AdNetworkIdentifiers` additionally lists the **8** `*.adattributionkit` identifiers (duplication across the two keys is allowed). Copy both keys into your own app's `Info.plist` when integrating the SDK so that attribution works as expected.
 
 - **Full list & copy-ready plist snippet**: [SKAdNetworkIDs.md](SKAdNetworkIDs.md) ([中文](SKAdNetworkIDs_ZH.md))
 - **Demo references**: [`Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist`](Examples/SwiftDemo/RixSDKSPMDemo/RixAdsSDKDemo/Info.plist) · [`Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist`](Examples/ObjcDemo/RixSDKPodDemo/RixEnginePodDemo/Info.plist)
