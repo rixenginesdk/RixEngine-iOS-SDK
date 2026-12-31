@@ -1,7 +1,7 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-compiler-version: Apple Swift version 6.4.4 effective-5.10 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
 // swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name AlxAds
-// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
 import AVFoundation
 import AdSupport
 @_exported import AlxAds
@@ -306,7 +306,7 @@ public enum AlxAdConstant {
   @objc deinit
 }
 @_inheritsConvenienceInitializers @objc(AlxLog) public class AlxLog : ObjectiveC::NSObject {
-  @objc public static func v(_ level: AlxAds::AlxLogLevel, msg: Any, filename: Swift::String = #file, line: Swift::Int = #line, function: Swift::String = #function)
+  @objc public static func VERBOSE(_ level: AlxAds::AlxLogLevel, msg: Any, filename: Swift::String = #file, line: Swift::Int = #line, function: Swift::String = #function)
   @objc public static func i(_ level: AlxAds::AlxLogLevel, msg: Any, filename: Swift::String = #file, line: Swift::Int = #line, function: Swift::String = #function)
   @objc public static func d(_ level: AlxAds::AlxLogLevel, msg: Any, filename: Swift::String = #file, line: Swift::Int = #line, function: Swift::String = #function)
   @objc public static func w(_ level: AlxAds::AlxLogLevel, msg: Any, filename: Swift::String = #file, line: Swift::Int = #line, function: Swift::String = #function)
@@ -342,6 +342,7 @@ public enum AlxAdConstant {
   @objc func bannerViewAdFailToLoad(_ bannerView: AlxAds::AlxBannerAdView, didFailWithError error: any Swift::Error)
   @objc optional func bannerViewAdImpression(_ bannerView: AlxAds::AlxBannerAdView)
   @objc optional func bannerViewAdClick(_ bannerView: AlxAds::AlxBannerAdView)
+  @objc optional func bannerViewAdClickIgnored(_ bannerView: AlxAds::AlxBannerAdView, url: Foundation::URL, source: Swift::String, reason: Swift::String)
   @objc optional func bannerViewAdClose(_ bannerView: AlxAds::AlxBannerAdView)
 }
 @_inheritsConvenienceInitializers @objc public class AlxRewardVideoAd : ObjectiveC::NSObject, AlxAds::AlxAdDelegate {

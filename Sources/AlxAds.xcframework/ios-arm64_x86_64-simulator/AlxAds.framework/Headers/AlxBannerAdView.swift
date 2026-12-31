@@ -56,6 +56,19 @@ import UIKit
     @objc public func isReady() -> Bool {
         return super.ready()
     }
+
+    #if DEBUG
+    /// 加载本地广告响应数据（用于调试/本地素材验证，支持 SDK 标准 JSON 与 OpenRTB seatbid/bid JSON）
+    @objc public func loadLocalAd(data: Data, adUnitId: String = "local_test") {
+        super.bannerViewDelegate = self
+        super.loadLocal(data: data, adUnitId: adUnitId)
+    }
+
+    @objc public func debugLoadLocalHtml(_ html: String, width: Int = 320, height: Int = 50) {
+        super.bannerViewDelegate = self
+        super.loadLocalHtmlForDebug(html, width: width, height: height)
+    }
+    #endif
     
     @objc public func destroy() {
         super.destroys()
@@ -123,6 +136,10 @@ import UIKit
     
     func bannerViewClick() {
         delegate?.bannerViewAdClick?(self)
+    }
+
+    func bannerViewClickIgnored(url: URL, source: String, reason: String) {
+        delegate?.bannerViewAdClickIgnored?(self, url: url, source: source, reason: reason)
     }
     
     func bannerViewClose() {

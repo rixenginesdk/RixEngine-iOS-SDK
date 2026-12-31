@@ -2295,6 +2295,46 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "AlxAds",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "AlxAds",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "WebKit",
+        "printedName": "WebKit",
+        "declKind": "Import",
+        "moduleName": "AlxAds",
+        "declAttributes": [
+          "Preconcurrency"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "AlxAds",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "AVFoundation",
         "printedName": "AVFoundation",
         "declKind": "Import",
@@ -9984,8 +10024,8 @@
         "children": [
           {
             "kind": "Function",
-            "name": "v",
-            "printedName": "v(_:msg:filename:line:function:)",
+            "name": "VERBOSE",
+            "printedName": "VERBOSE(_:msg:filename:line:function:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -10026,8 +10066,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "c:@M@AlxAds@objc(cs)AlxLog(cm)v:msg:filename:line:function:",
-            "mangledName": "$s6AlxAds0A3LogC1v_3msg8filename4line8functionyAA0aC5LevelO_ypSSSiSStFZ",
+            "usr": "c:@M@AlxAds@objc(cs)AlxLog(cm)VERBOSE:msg:filename:line:function:",
+            "mangledName": "$s6AlxAds0A3LogC7VERBOSE_3msg8filename4line8functionyAA0aC5LevelO_ypSSSiSStFZ",
             "moduleName": "AlxAds",
             "static": true,
             "declAttributes": [
@@ -11285,6 +11325,56 @@
             "declAttributes": [
               "Optional",
               "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "bannerViewAdClickIgnored",
+            "printedName": "bannerViewAdClickIgnored(_:url:source:reason:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AlxBannerAdView",
+                "printedName": "AlxAds.AlxBannerAdView",
+                "usr": "c:@M@AlxAds@objc(cs)AlxBannerAdView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@AlxAds@objc(pl)AlxBannerViewAdDelegate(im)bannerViewAdClickIgnored:url:source:reason:",
+            "mangledName": "$s6AlxAds0A20BannerViewAdDelegateP06bannerdE12ClickIgnored_3url6source6reasonyAA0aceD0C_10Foundation3URLVS2StF",
+            "moduleName": "AlxAds",
+            "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxBannerViewAdDelegate>",
+            "sugared_genericSig": "<Self where Self : AlxAds.AlxBannerViewAdDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "Optional",
+              "ObjC",
+              "RawDocComment"
             ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
@@ -15934,7 +16024,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A10MraidStateO7loadingyA2CmF",
             "mangledName": "$s6AlxAds0A10MraidStateO7loadingyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Var",
@@ -15971,7 +16064,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A10MraidStateO7defaultyA2CmF",
             "mangledName": "$s6AlxAds0A10MraidStateO7defaultyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Var",
@@ -16008,7 +16104,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A10MraidStateO8expandedyA2CmF",
             "mangledName": "$s6AlxAds0A10MraidStateO8expandedyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Var",
@@ -16045,7 +16144,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A10MraidStateO7resizedyA2CmF",
             "mangledName": "$s6AlxAds0A10MraidStateO7resizedyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Var",
@@ -16082,7 +16184,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A10MraidStateO6hiddenyA2CmF",
             "mangledName": "$s6AlxAds0A10MraidStateO6hiddenyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Constructor",
@@ -16162,7 +16267,8 @@
         "mangledName": "$s6AlxAds0A10MraidStateO",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "enumRawTypeName": "String",
         "conformances": [
@@ -16295,7 +16401,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A18MraidPlacementTypeO6inlineyA2CmF",
             "mangledName": "$s6AlxAds0A18MraidPlacementTypeO6inlineyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Var",
@@ -16332,7 +16441,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A18MraidPlacementTypeO12interstitialyA2CmF",
             "mangledName": "$s6AlxAds0A18MraidPlacementTypeO12interstitialyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Constructor",
@@ -16412,7 +16524,8 @@
         "mangledName": "$s6AlxAds0A18MraidPlacementTypeO",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "enumRawTypeName": "String",
         "conformances": [
@@ -16582,7 +16695,10 @@
             "declKind": "EnumElement",
             "usr": "s:6AlxAds0A21MraidForceOrientationO4noneyA2CmF",
             "mangledName": "$s6AlxAds0A21MraidForceOrientationO4noneyA2CmF",
-            "moduleName": "AlxAds"
+            "moduleName": "AlxAds",
+            "declAttributes": [
+              "RawDocComment"
+            ]
           },
           {
             "kind": "Constructor",
@@ -16662,7 +16778,8 @@
         "mangledName": "$s6AlxAds0A21MraidForceOrientationO",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "enumRawTypeName": "String",
         "conformances": [
@@ -17060,7 +17177,8 @@
         "mangledName": "$s6AlxAds0A24MraidCustomClosePositionO",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "enumRawTypeName": "String",
         "conformances": [
@@ -17139,7 +17257,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17224,7 +17343,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17364,7 +17484,8 @@
         "mangledName": "$s6AlxAds0A26MraidOrientationPropertiesV",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -17413,7 +17534,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17498,7 +17620,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17583,7 +17706,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17668,7 +17792,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17753,7 +17878,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -17838,7 +17964,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18006,7 +18133,8 @@
         "mangledName": "$s6AlxAds0A21MraidResizePropertiesV",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -18132,7 +18260,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18217,7 +18346,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18302,7 +18432,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18387,7 +18518,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18472,7 +18604,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18557,7 +18690,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18642,7 +18776,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18727,7 +18862,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18812,7 +18948,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18897,7 +19034,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -18982,7 +19120,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19067,7 +19206,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19152,7 +19292,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19237,7 +19378,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19429,7 +19571,8 @@
         "mangledName": "$s6AlxAds0A18MraidConfigurationV",
         "moduleName": "AlxAds",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -19495,7 +19638,8 @@
               "HasInitialValue",
               "Final",
               "HasStorage",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "isLet": true,
             "hasStorage": true,
@@ -19545,7 +19689,8 @@
               "Final",
               "HasStorage",
               "ReferenceOwnership",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "ownership": 1,
             "hasStorage": true,
@@ -19658,7 +19803,8 @@
               "Final",
               "HasStorage",
               "SetterAccess",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19704,7 +19850,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "accessors": [
               {
@@ -19751,7 +19898,8 @@
               "Final",
               "HasStorage",
               "SetterAccess",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "hasStorage": true,
             "accessors": [
@@ -19880,7 +20028,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -19901,7 +20050,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -19922,7 +20072,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -19977,7 +20128,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -20005,7 +20157,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -20040,7 +20193,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -20073,7 +20227,8 @@
             "moduleName": "AlxAds",
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -20154,7 +20309,8 @@
             "static": true,
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -20200,7 +20356,8 @@
             "static": true,
             "declAttributes": [
               "Final",
-              "AccessControl"
+              "AccessControl",
+              "RawDocComment"
             ],
             "funcSelfKind": "NonMutating"
           }
@@ -20211,7 +20368,8 @@
         "moduleName": "AlxAds",
         "declAttributes": [
           "Final",
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -20272,6 +20430,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20299,6 +20460,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20326,6 +20490,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20367,6 +20534,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20394,6 +20564,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20427,6 +20600,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20460,6 +20636,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20494,6 +20673,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20527,6 +20709,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20560,6 +20745,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20606,6 +20794,9 @@
             "genericSig": "<τ_0_0 where τ_0_0 : AlxAds.AlxMraidWebViewDelegate>",
             "sugared_genericSig": "<Self where Self : AlxAds.AlxMraidWebViewDelegate>",
             "protocolReq": true,
+            "declAttributes": [
+              "RawDocComment"
+            ],
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
           },
@@ -20915,7 +21106,8 @@
         "genericSig": "<τ_0_0 : AnyObject>",
         "sugared_genericSig": "<Self : AnyObject>",
         "declAttributes": [
-          "AccessControl"
+          "AccessControl",
+          "RawDocComment"
         ],
         "conformances": [
           {
@@ -21158,21 +21350,21 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastWrapperBean.swift",
       "kind": "Array",
-      "offset": 583,
+      "offset": 607,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastWrapperBean.swift",
       "kind": "Array",
-      "offset": 825,
+      "offset": 849,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVideoVastBean.swift",
       "kind": "StringLiteral",
-      "offset": 511,
+      "offset": 535,
       "length": 2,
       "value": "\"\""
     },
@@ -21200,42 +21392,42 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 636,
+      "offset": 660,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 1044,
+      "offset": 1068,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 1102,
+      "offset": 1126,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 1256,
+      "offset": 1280,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 1299,
+      "offset": 1323,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInlineBean.swift",
       "kind": "Array",
-      "offset": 2700,
+      "offset": 2724,
       "length": 2,
       "value": "[]"
     },
@@ -21297,15 +21489,29 @@
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastWrapper.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1734,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastWrapper.swift",
       "kind": "Dictionary",
-      "offset": 2708,
+      "offset": 2855,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInline.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2112,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Data\/Vast\/AlxVastInline.swift",
       "kind": "Dictionary",
-      "offset": 3019,
+      "offset": 3166,
       "length": 3,
       "value": "[]"
     },
@@ -21457,51 +21663,114 @@
       "value": "false"
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxAdWebView.swift",
       "kind": "StringLiteral",
-      "offset": 620,
+      "offset": 1104,
       "length": 43,
       "value": "\"AlxInternalWebViewAccessibilityIdentifier\""
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxAdWebView.swift",
       "kind": "BooleanLiteral",
-      "offset": 742,
+      "offset": 1218,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1466,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
       "kind": "FloatLiteral",
-      "offset": 1846,
+      "offset": 1812,
       "length": 3,
       "value": "2.0"
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "FloatLiteral",
+      "offset": 2153,
+      "length": 4,
+      "value": "0.08"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
       "kind": "IntegerLiteral",
-      "offset": 1968,
+      "offset": 2557,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2694,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
       "kind": "BooleanLiteral",
-      "offset": 2064,
+      "offset": 2891,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/AlxAdWebView.swift",
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3099,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3326,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3760,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4082,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "Array",
+      "offset": 4142,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4259,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4437,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
+      "kind": "BooleanLiteral",
+      "offset": 4608,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/WebView\/AlxWebViewClickGuard.swift",
       "kind": "StringLiteral",
-      "offset": 10180,
+      "offset": 6910,
       "length": 9,
       "value": "\"unknown\""
     },
@@ -21804,7 +22073,7 @@
       "kind": "StringLiteral",
       "offset": 279,
       "length": 7,
-      "value": "\"2.3.0\""
+      "value": "\"2.4.0\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Config\/AlxConst.swift",
@@ -22852,161 +23121,98 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 4507,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4656,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4666,
-      "length": 3,
-      "value": "125"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4672,
-      "length": 3,
-      "value": "255"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4683,
-      "length": 3,
-      "value": "254"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4689,
-      "length": 3,
-      "value": "255"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4701,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 4749,
-      "length": 4,
-      "value": "true"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4798,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 5084,
+      "offset": 4694,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5115,
+      "offset": 4725,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5181,
+      "offset": 4791,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5246,
+      "offset": 4856,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5282,
+      "offset": 4892,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5323,
+      "offset": 4933,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 5372,
+      "offset": 4982,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 5418,
+      "offset": 5028,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 5527,
+      "offset": 5137,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "FloatLiteral",
-      "offset": 5571,
+      "offset": 5181,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6851,
+      "offset": 6520,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 6892,
+      "offset": 6561,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 6941,
+      "offset": 6610,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxSplashVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 6991,
+      "offset": 6660,
       "length": 5,
       "value": "false"
     },
@@ -23116,6 +23322,13 @@
       "value": "false"
     },
     {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Util\/AlxDeviceUtil.swift",
+      "kind": "BooleanLiteral",
+      "offset": 4495,
+      "length": 5,
+      "value": "false"
+    },
+    {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Util\/AlxAesUtil.swift",
       "kind": "IntegerLiteral",
       "offset": 263,
@@ -23151,6 +23364,20 @@
       "value": "false"
     },
     {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Util\/AlxLog.swift",
+      "kind": "StringLiteral",
+      "offset": 275,
+      "length": 42,
+      "value": "\"com.rixengine.rixads.inline.debug.alllog\""
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Util\/AlxLog.swift",
+      "kind": "StringLiteral",
+      "offset": 362,
+      "length": 23,
+      "value": "\"alx_debug_log_enabled\""
+    },
+    {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Http\/AlxDownloadManager.swift",
       "kind": "IntegerLiteral",
       "offset": 2831,
@@ -23167,7 +23394,14 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Bus\/AlxAdClickAction.swift",
       "kind": "BooleanLiteral",
-      "offset": 11433,
+      "offset": 521,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Bus\/AlxAdClickAction.swift",
+      "kind": "BooleanLiteral",
+      "offset": 11697,
       "length": 5,
       "value": "false"
     },
@@ -23189,6 +23423,13 @@
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Bus\/AlxAdClickAction+InnerHandle.swift",
       "kind": "BooleanLiteral",
       "offset": 102,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Bus\/AlxAdClickAction+InnerHandle.swift",
+      "kind": "BooleanLiteral",
+      "offset": 462,
       "length": 5,
       "value": "false"
     },
@@ -23516,540 +23757,519 @@
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 1243,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 1423,
-      "length": 5,
-      "value": "false"
+      "kind": "IntegerLiteral",
+      "offset": 304,
+      "length": 2,
+      "value": "90"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 1481,
+      "offset": 342,
+      "length": 3,
+      "value": "140"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 389,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 1491,
+      "offset": 398,
+      "length": 2,
+      "value": "12"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 410,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 1500,
+      "offset": 420,
+      "length": 2,
+      "value": "12"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3651,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3831,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3889,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3899,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3908,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "FloatLiteral",
-      "offset": 1510,
+      "offset": 3918,
       "length": 3,
       "value": "0.4"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 1618,
+      "offset": 4026,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 1727,
+      "offset": 4135,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 1817,
+      "offset": 4225,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "StringLiteral",
-      "offset": 1960,
+      "offset": 4368,
       "length": 14,
       "value": "\"alx_voice_on\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 2097,
+      "offset": 4505,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 2390,
+      "offset": 4798,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 2487,
+      "offset": 4895,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "StringLiteral",
-      "offset": 2620,
+      "offset": 5028,
       "length": 11,
       "value": "\"alx_close\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 2755,
+      "offset": 5163,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 3357,
+      "offset": 5765,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 3452,
+      "offset": 5860,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 3551,
+      "offset": 5959,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 3932,
+      "offset": 6431,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 4109,
+      "offset": 6608,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 4341,
+      "offset": 6840,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4404,
+      "offset": 6903,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4414,
+      "offset": 6913,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4423,
+      "offset": 6922,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "FloatLiteral",
-      "offset": 4433,
+      "offset": 6932,
       "length": 4,
       "value": "0.85"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 4487,
+      "offset": 6986,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4539,
+      "offset": 7038,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4622,
+      "offset": 7121,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 4780,
+      "offset": 7279,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4845,
+      "offset": 7344,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4855,
+      "offset": 7354,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4867,
+      "offset": 7366,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 4878,
-      "length": 2,
-      "value": "10"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 5068,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 5116,
+      "offset": 7377,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5295,
+      "offset": 7567,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 5391,
+      "offset": 7615,
+      "length": 2,
+      "value": "10"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "BooleanLiteral",
+      "offset": 7794,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7890,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5584,
+      "offset": 8083,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 5678,
+      "offset": 8177,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 5861,
+      "offset": 8455,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6010,
+      "offset": 8519,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6020,
-      "length": 3,
-      "value": "125"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6026,
-      "length": 3,
-      "value": "255"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6037,
-      "length": 3,
-      "value": "254"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6043,
-      "length": 3,
-      "value": "255"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6055,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 6103,
-      "length": 4,
-      "value": "true"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6152,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "BooleanLiteral",
-      "offset": 6346,
-      "length": 5,
-      "value": "false"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6410,
+      "offset": 8529,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6420,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
-      "kind": "IntegerLiteral",
-      "offset": 6429,
+      "offset": 8538,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "FloatLiteral",
-      "offset": 6439,
+      "offset": 8548,
       "length": 4,
       "value": "0.25"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 6670,
+      "offset": 8779,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 6719,
+      "offset": 8828,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6818,
+      "offset": 8927,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6828,
+      "offset": 8937,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6837,
+      "offset": 8946,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "FloatLiteral",
-      "offset": 6847,
+      "offset": 8956,
       "length": 4,
       "value": "0.65"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 6898,
+      "offset": 9007,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7136,
+      "offset": 9245,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 7209,
+      "offset": 9318,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7255,
+      "offset": 9364,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7348,
+      "offset": 9457,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7448,
+      "offset": 9557,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7530,
+      "offset": 9639,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 7817,
+      "offset": 9926,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7869,
+      "offset": 9978,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 7995,
+      "offset": 10104,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 8097,
+      "offset": 10206,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 8220,
+      "offset": 10329,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 8388,
+      "offset": 10497,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "BooleanLiteral",
-      "offset": 8474,
+      "offset": 10583,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 8568,
+      "offset": 10677,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "FloatLiteral",
-      "offset": 8654,
+      "offset": 10763,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 8724,
+      "offset": 10833,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Control\/AlxVideoVC.swift",
       "kind": "IntegerLiteral",
-      "offset": 8796,
+      "offset": 10905,
       "length": 1,
       "value": "0"
     },
@@ -24112,126 +24332,126 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 1232,
+      "offset": 761,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 1423,
+      "offset": 957,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 1643,
+      "offset": 1182,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 1689,
+      "offset": 1228,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1782,
+      "offset": 1321,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1792,
+      "offset": 1331,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1801,
+      "offset": 1340,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "FloatLiteral",
-      "offset": 1811,
+      "offset": 1350,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1858,
+      "offset": 1397,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "StringLiteral",
-      "offset": 2004,
+      "offset": 1548,
       "length": 16,
       "value": "\"alx_video_play\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2141,
+      "offset": 1685,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2681,
+      "offset": 2227,
       "length": 2,
       "value": "-1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2723,
+      "offset": 2269,
       "length": 2,
       "value": "-1"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2762,
+      "offset": 2308,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2825,
+      "offset": 2372,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2872,
+      "offset": 2414,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "BooleanLiteral",
-      "offset": 2967,
+      "offset": 2499,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Widget\/Video\/AlxVideoView.swift",
       "kind": "StringLiteral",
-      "offset": 10009,
+      "offset": 9540,
       "length": 35,
       "value": "\"com.alxads.videoview.audiosession\""
     },
@@ -24364,329 +24584,329 @@
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 74,
+      "offset": 184,
       "length": 9,
       "value": "\"loading\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 105,
+      "offset": 242,
       "length": 9,
       "value": "\"default\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 135,
+      "offset": 318,
       "length": 10,
       "value": "\"expanded\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 165,
+      "offset": 402,
       "length": 9,
       "value": "\"resized\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 193,
+      "offset": 457,
       "length": 8,
       "value": "\"hidden\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 268,
+      "offset": 597,
       "length": 9,
       "value": "\"unknown\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 296,
+      "offset": 701,
       "length": 8,
       "value": "\"inline\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 329,
+      "offset": 797,
       "length": 14,
       "value": "\"interstitial\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 414,
+      "offset": 964,
       "length": 10,
       "value": "\"portrait\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 446,
+      "offset": 996,
       "length": 11,
       "value": "\"landscape\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 474,
+      "offset": 1060,
       "length": 6,
       "value": "\"none\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 553,
+      "offset": 1249,
       "length": 10,
       "value": "\"top-left\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 584,
+      "offset": 1280,
       "length": 11,
       "value": "\"top-right\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 617,
+      "offset": 1313,
       "length": 12,
       "value": "\"top-center\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 648,
+      "offset": 1344,
       "length": 8,
       "value": "\"center\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 679,
+      "offset": 1375,
       "length": 13,
       "value": "\"bottom-left\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 716,
+      "offset": 1412,
       "length": 14,
       "value": "\"bottom-right\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "StringLiteral",
-      "offset": 755,
+      "offset": 1451,
       "length": 15,
       "value": "\"bottom-center\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "BooleanLiteral",
-      "offset": 990,
+      "offset": 1866,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "IntegerLiteral",
-      "offset": 1502,
+      "offset": 2719,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "IntegerLiteral",
-      "offset": 1531,
+      "offset": 2748,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "IntegerLiteral",
-      "offset": 1561,
+      "offset": 2778,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "IntegerLiteral",
-      "offset": 1591,
+      "offset": 2808,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidConstants.swift",
       "kind": "BooleanLiteral",
-      "offset": 1695,
+      "offset": 2912,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Bridge\/AlxMraidJSBridge.swift",
       "kind": "StringLiteral",
-      "offset": 128,
+      "offset": 479,
       "length": 10,
       "value": "\"alxMraid\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Core\/AlxMraidController.swift",
       "kind": "BooleanLiteral",
-      "offset": 819,
+      "offset": 1461,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Core\/AlxMraidEvent.swift",
       "kind": "Dictionary",
-      "offset": 423,
+      "offset": 681,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Metrics\/MraidScreenMetrics.swift",
       "kind": "IntegerLiteral",
-      "offset": 287,
+      "offset": 852,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Metrics\/MraidScreenMetrics.swift",
       "kind": "BooleanLiteral",
-      "offset": 378,
+      "offset": 1320,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "StringLiteral",
-      "offset": 599,
+      "offset": 1486,
       "length": 10,
       "value": "\"AlxMraid\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "StringLiteral",
-      "offset": 640,
+      "offset": 1527,
       "length": 7,
       "value": "\"1.0.0\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "StringLiteral",
-      "offset": 705,
+      "offset": 1592,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "StringLiteral",
-      "offset": 731,
+      "offset": 1618,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 767,
+      "offset": 1654,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 795,
+      "offset": 1682,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 886,
+      "offset": 1773,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 921,
+      "offset": 1808,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 961,
+      "offset": 1848,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 1005,
+      "offset": 1892,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 1048,
+      "offset": 1935,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 1084,
+      "offset": 1971,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidConfiguration.swift",
       "kind": "BooleanLiteral",
-      "offset": 1124,
+      "offset": 2011,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidManager.swift",
       "kind": "StringLiteral",
-      "offset": 572,
+      "offset": 1141,
       "length": 11,
       "value": "\"alx_mraid\""
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 951,
+      "offset": 1919,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 1226,
+      "offset": 2458,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 1268,
+      "offset": 2581,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/algorix\/RixEngine\/rix-ads-ios-sdk\/AlxAds\/Mraid\/Public\/AlxMraidManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 4557,
+      "offset": 7098,
       "length": 5,
       "value": "false"
     },

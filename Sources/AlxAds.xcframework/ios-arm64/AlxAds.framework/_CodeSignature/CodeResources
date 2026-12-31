@@ -6,7 +6,7 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		4/mlUmEd3WQdGMw8wanw8BHEkno=
+		VuunlR9tDp5ApNEYobMknE+QNPM=
 		</data>
 		<key>Headers/AlxAdDelegate.swift</key>
 		<data>
@@ -18,7 +18,7 @@
 		</data>
 		<key>Headers/AlxAds-Swift.h</key>
 		<data>
-		kVo/2mkkE1VWVNYugTnx7kDptGs=
+		Xk08O48UGFI6oC37uKR+Z9Cq+FY=
 		</data>
 		<key>Headers/AlxAds.h</key>
 		<data>
@@ -26,11 +26,11 @@
 		</data>
 		<key>Headers/AlxBannerAdView.swift</key>
 		<data>
-		XDfDHNqKWwVm4FDXEcpRxlrhqPc=
+		Fgb8OedNXaEW+DHMK+eJtXvT+aU=
 		</data>
 		<key>Headers/AlxBannerViewAdDelegate.swift</key>
 		<data>
-		IUYd6jM7EtZBmuU9TyJDmxP22Rg=
+		DuvRtX+GNOi+JPZ3iOZrIWymplI=
 		</data>
 		<key>Headers/AlxInterstitialAd.swift</key>
 		<data>
@@ -90,35 +90,39 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		YB25p/9h97WzszrNs2yuBx9UUS0=
+		fp1/5TJmxq9E43hLrs7PV7QHuBo=
 		</data>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		8qbeMt8GKOOdqay880stLXs006E=
+		8su9oC4qrkMtGwfnTp29vUNr2SQ=
 		</data>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		b9rk7REP6A7G0iKohpB7N3TvPmI=
+		DbPDnHQMBr1S5p3Z3TFsB7GaZJQ=
 		</data>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		VPZ49LVivBsaGC2vN/2Ky1vTcwU=
+		r/b90fnALaWGb7qZKcSUBy7ksVE=
 		</data>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		b9rk7REP6A7G0iKohpB7N3TvPmI=
+		DbPDnHQMBr1S5p3Z3TFsB7GaZJQ=
 		</data>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		uRPsGsGEzJ6RZzp3+GVdldTVG+k=
+		D/b2mtgB5+bqI8/oTIHlRywvO8g=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
-		IPiUQOGMcUJzlVqGIYM/A7Y5Oh4=
+		CqD9KM56ZkXDS+GjV2be7HUVqp4=
+		</data>
+		<key>Modules/module.private.modulemap</key>
+		<data>
+		Cfo4mYqRwxfrRZ7QdiBm+SjqKeA=
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
-		h9os9hBhX+wvdNFOC+gb53zw/VI=
+		SaH+fayftwoBhBVE29VbR6pzm9Q=
 		</data>
 		<key>PrivateHeaders/OmAdSafe.h</key>
 		<data>
@@ -173,7 +177,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NpVJVCQOVf0GdG5pcF6MjrVpLn3Csd5ywXuqyV76FTk=
+			9RcbB+7D/h4vHTyhxw9Ll2bEfNsfFiZcD8WeWRCnR1s=
 			</data>
 		</dict>
 		<key>Headers/AlxAdDelegate.swift</key>
@@ -194,7 +198,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZMR7Z0+XbrpayXDU3YiBy3RoiHtyx6uAiEQ9iH8EeIs=
+			1xrgiRWAP6x/F/ki3EehLW1ge5ZP7XLXN4zj+DFbFkY=
 			</data>
 		</dict>
 		<key>Headers/AlxAds.h</key>
@@ -208,14 +212,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			racvYIMF/TdpuBmHK4dlD9r6SqO/tkRd2wcIrsbe6Yk=
+			BkKN8XtUdVN9Ym3cjpy7qLCDkuUY1gfuaC/WkvMk5JA=
 			</data>
 		</dict>
 		<key>Headers/AlxBannerViewAdDelegate.swift</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TegSx/3O9vgbGagW5ByCUn7giMkfnhR09gbNhCaBLzY=
+			4cq6d4yBg5LUpd6qNuAKc3AFthafCOE8s+XD2dl7buQ=
 			</data>
 		</dict>
 		<key>Headers/AlxInterstitialAd.swift</key>
@@ -320,49 +324,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			naQFP4v6eXb6OrEu/DSDeL4wO1Ps4RXLmoIOXXadR18=
+			7GHNoW2jCVeXzbCwkFSBeDwGlK42HzgWbritJNsH0fo=
 			</data>
 		</dict>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			V9hK4L6vMYHzxLAp4IJl9+fgHuvT1CtIUR3G5fXjtzM=
+			PDwUMtWR0cawfyklgGwNJ0GY4UVeaRph/Gy2cT5LNHQ=
 			</data>
 		</dict>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			i2oWTabgTQoXkc4niBPa9x3iS5gKXX2rH3NtublLuBI=
+			jr90VVKBxUxc0/Bsoi/OpI5y3lVchEg+bEl2lUTnzP0=
 			</data>
 		</dict>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			V9hK4L6vMYHzxLAp4IJl9+fgHuvT1CtIUR3G5fXjtzM=
+			PDwUMtWR0cawfyklgGwNJ0GY4UVeaRph/Gy2cT5LNHQ=
 			</data>
 		</dict>
 		<key>Modules/AlxAds.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y1sTgyMqdRPviOK3Ad54UimopbQmS2+0uJ9e0Ynbh1U=
+			Ezm/K5gqi/NnIO5IzJ/QDpC0SbY/Up5EdnklDHM/F4Y=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZZdmhADGG6HVPAYPirHkx5BzVugsKegpdnhohJb+4/o=
+			fGoXhehHqFnCxVTPm8r9JIujhkfJAj2x3/MDSy0a3uU=
+			</data>
+		</dict>
+		<key>Modules/module.private.modulemap</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			VLIOjJXJVZm2TDXKOewPxEPBBUPh3hbVSK1ElC/HPYk=
 			</data>
 		</dict>
 		<key>PrivacyInfo.xcprivacy</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Pc9O18LqMDstreahT2U4zbjeWv/1BmmIebqO14WoI+Y=
+			29SVH2+kpnIJFbjDCxB7sFoiKLlw76oe3RmxtBgj5FI=
 			</data>
 		</dict>
 		<key>PrivateHeaders/OmAdSafe.h</key>

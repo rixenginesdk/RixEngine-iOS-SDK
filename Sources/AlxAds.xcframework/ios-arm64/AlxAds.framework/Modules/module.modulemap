@@ -4,7 +4,12 @@ framework module AlxAds {
    
     export *
     module * { export * }
-   
+    
+    // 【勿删】Swift 代码（AlxNativeUIStatus、AlxNativeAdImpl 等）需要在本模块内
+    // 看到 OmSdk 的 OC 头文件；这些头在 Headers 阶段被标记为 Private，
+    // 安装到 framework 后位于 AlxAds.framework/PrivateHeaders/，
+    // clang 在解析 framework 的 module map 时会从 PrivateHeaders 目录查找相对路径。
+    // 删除该子模块会导致 "Cannot find type 'OmAdSafe' in scope" 编译错误。
     module Internal {
         header "OmAdSafe.h"
         header "OmSessionUtil.h"

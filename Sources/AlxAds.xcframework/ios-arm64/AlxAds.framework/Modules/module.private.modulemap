@@ -1,0 +1,21 @@
+// AlxAds_Private.modulemap
+//
+// AlxAds.framework 的私有头文件模块。
+//
+// 本文件由 target 的 MODULEMAP_PRIVATE_FILE 指定，Xcode 构建时拷贝为
+// AlxAds.framework/Modules/module.private.modulemap。
+// Headers 构建阶段中标记为 Private 的头文件会安装到
+// AlxAds.framework/PrivateHeaders/，此处 header 的相对路径由 clang 相对
+// PrivateHeaders 目录解析，因此直接写文件名，不要带 "../PrivateHeaders/"。
+//
+// 注意：凡是在 Headers 阶段标记为 Private 的头文件，都应在此登记；
+// 缺少本文件时 Xcode 的 VerifyModule 会告警：
+//   "module map is missing; there are private headers but no module map"
+
+framework module AlxAds_Private {
+    header "OmAdSafe.h"
+    header "OmSessionUtil.h"
+    header "OmAdType.h"
+    header "OmFriendlyType.h"
+    export *
+}
