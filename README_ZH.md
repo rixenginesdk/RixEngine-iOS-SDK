@@ -2,13 +2,13 @@
 
 中文 | [English](README.md)
 
-[![CocoaPods](https://img.shields.io/cocoapods/v/RixEngineAds?label=CocoaPods&color=4C6FFF)](https://cocoapods.org/pods/RixEngineAds)
+[![CocoaPods](https://img.shields.io/badge/CocoaPods-Git%20Tag-4C6FFF)](https://github.com/rixenginesdk/RixEngine-iOS-SDK)
 [![iOS](https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple&logoColor=white)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5.0%2B-F05138?logo=swift&logoColor=white)](https://swift.org)
 [![SPM](https://img.shields.io/badge/SPM-Compatible-4C6FFF)](Package.swift)
 [![License](https://img.shields.io/badge/License-MIT-4C6FFF)](LICENSE)
 
-> **v2.3.0 稳定版** · 更稳定、更快速、更全面的变现引擎
+> **v2.4.0 稳定版** · 更强的视频广告能力、更完善的 Banner 兼容与更安全的 Web 广告体验
 
 **欢迎使用 RixEngine Mobile Ads SDK for iOS** —— 助您高效变现移动应用。SDK 严格遵循**最小外部依赖原则**：核心 SDK 通过 CocoaPods 和 Swift Package Manager (SPM) 分发，零引入任何第三方依赖；各平台广告聚合适配器（Mediation Adapters）以源码形式开放于 [`Sources/custom_adapter/`](Sources/custom_adapter)，由开发者按需引入，完全掌控第三方广告平台版本。
 
@@ -25,27 +25,24 @@
 
 ## ✨ 版本亮点
 
-v2.3.0 以「稳定」为底座、以「速度」为抓手、以「收益」为目标，带来一次全面升级。
+v2.4.0 聚焦视频广告标准协议能力升级、Banner 网页素材兼容优化，以及 Web 广告点击安全与运行稳定性提升。
 
-### 🛡️ 更稳定
+### 🎬 核心功能升级
 
-- **线上验证底座**：以多款应用与游戏产品长期线上验证的稳定版本为基础，安全可靠。
-- **修复遗留 Bug**：多轮内部迭代修复已知线上崩溃与广告展示异常问题，解决老版本遗留 Bug，提高稳定性。
-- **多设备兼容**：适配最新版本 **iOS 27** 系统及多种设备形态（含 iPhone、iPad、iPhone Duo 折叠屏），提升兼容性。
+- **视频广告能力增强**：拓展视频广告标准协议支持，新增行动号召（CTA）按钮文案动态配置，并完善可见曝光（Viewable Impression）监测能力，提升交互转化与效果归因精准度。
+- **Banner 广告兼容优化**：优化富媒体及复杂网页类 Banner 素材的适配与渲染机制，提升多样化广告创意的展示完整度与填充表现。
 
-### ⚡ 更快速
+### 🔐 合规与数据能力
 
-- **冷/热启动双缓存**：内置冷 / 热启动双缓存，热启动场景预加载提速，冷启动场景广告加载更快。
-- **弱网环境优化**：针对弱网环境专项优化请求链路，显著提升弱网地区的请求成功率。
-- **老旧设备优化**：对老旧设备系统进行加载与展示双端优化，避免内存不足风险，做好安全性防范。
+- **点击转化链路优化**：完善 Banner、插屏与开屏广告的点击打开与兜底跳转逻辑，减少重复跳转，提升点击转化链路的完整性与稳定性。
+- **隐私清单配置更新**：补充隐私清单中的跟踪状态、跟踪域名、精确位置数据收集类型及文件时间戳 API 使用声明，完善归因及隐私合规配置，为应用上架与审核提供更稳妥的保障。
 
-### 🚀 更全面
+### 🛡️ 安全、性能与稳定性
 
-- **Bidding 竞价事件回传**：新增成功 / 失败 / 展示回传 API，竞价链路更加透明、多样且可控。
-- **App StoreKit 内联安装**：支持 App StoreKit 内联安装功能，减少转化路径，提高 eCPM 与转化率。
-- **广告样式更丰富**：全面覆盖插屏、激励视频、横幅广告、原生广告、开屏广告。
-- **白名单测试设备**：加入白名单测试设备功能，可针对单独设备进行精准测试，联调更高效便捷。
-- **三方聚合平台升级**：第三方适配器针对 AdMob、GAM、MAX、Unity Ads、TopOn 等主流聚合平台新版本进行适配支持与升级。
+- **Web 广告安全加固**：完善 WebView 点击风控与兜底机制，进一步提升点击有效性校验和交互安全防护能力，保障广告展示与交互过程安全稳定。
+- **集成与运行稳定性优化**：扩展自定义跳转协议 scheme 识别，修复音频会话并发隔离及 `regionCode`、`WKWebView` 等废弃 API 警告，完善模块映射，规范 User ID 输出，降低宿主工程集成告警并提升联调效率。
+
+📄 **完整版本说明**：[简体中文](release_docs/v2.4.0.zh.html) · [English](release_docs/v2.4.0.en.html)
 
 ---
 
@@ -72,40 +69,26 @@ v2.3.0 以「稳定」为底座、以「速度」为抓手、以「收益」为�
 | **Swift** | 5.0 及以上 |
 | **CocoaPods** | 1.16 及以上（若使用 CocoaPods） |
 
-### 1. CocoaPods 集成（推荐核心 SDK）
+### 1. CocoaPods 集成（Git 仓库 + Tag）
 
 > **关于 CocoaPods 官方源（Trunk）可用性说明**：
-> - **当前版本（`v2.3.0`）**：支持直接通过 CocoaPods 官方中心源拉取（下方方式 A：`pod 'RixEngineAds', '~> 2.3.0'`）。
-> - **后续长期方案（2026 年 12 月 2 日后）**：鉴于 [CocoaPods 官方将于 2026 年 12 月 2 日将 Trunk 永久设为只读](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)，开发者也可在 `Podfile` 中通过 **Git 仓库 + Tag 方式**（下方方式 B）集成，或直接使用 **Swift Package Manager (SPM)** 集成，均不受官方 Trunk 状态影响。
+> [CocoaPods 官方 Specs 仓库（Trunk）](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) 已于 **2026 年 12 月 2 日**起永久设为只读，**`v2.4.0` 不再发布至 CocoaPods Trunk**。请直接通过本仓库的 Git 地址与发布 Tag 集成（或使用下方的 SPM）。历史版本仍可从 Trunk 获取，后续新版本将继续通过 Git Tag 分发。
 
-**方式 A：通过 CocoaPods 官方源集成**
-
-```ruby
-source 'https://cdn.cocoapods.org/'
-
-platform :ios, '15.0'
-use_frameworks!
-
-target 'YourApp' do
-  pod 'RixEngineAds', '~> 2.3.0'
-end
-```
-
-**方式 B：通过 Git 仓库与 Tag 直接集成（永久有效，不依赖官方 Trunk）**
+通过 Git 仓库与发布 Tag 引入：
 
 ```ruby
 platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'RixEngineAds', :git => 'https://github.com/rixenginesdk/RixEngine-iOS-SDK.git', :tag => '2.3.0'
+  pod 'RixEngineAds', :git => 'https://github.com/rixenginesdk/RixEngine-iOS-SDK.git', :tag => '2.4.0'
 end
 ```
 
 执行安装：
 
 ```shell
-pod install --repo-update
+pod install
 ```
 
 ### 2. Swift Package Manager (SPM) 集成

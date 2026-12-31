@@ -2,13 +2,13 @@
 
 English | [中文](README_ZH.md)
 
-[![CocoaPods](https://img.shields.io/cocoapods/v/RixEngineAds?label=CocoaPods&color=4C6FFF)](https://cocoapods.org/pods/RixEngineAds)
+[![CocoaPods](https://img.shields.io/badge/CocoaPods-Git%20Tag-4C6FFF)](https://github.com/rixenginesdk/RixEngine-iOS-SDK)
 [![iOS](https://img.shields.io/badge/iOS-15.0%2B-000000?logo=apple&logoColor=white)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5.0%2B-F05138?logo=swift&logoColor=white)](https://swift.org)
 [![SPM](https://img.shields.io/badge/SPM-Compatible-4C6FFF)](Package.swift)
 [![License](https://img.shields.io/badge/License-MIT-4C6FFF)](LICENSE)
 
-> **v2.3.0 Stable** · A more stable, faster, and more capable monetization engine
+> **v2.4.0 Stable** · Stronger video-ad capabilities, broader Banner compatibility, and safer web ads
 
 **Welcome to the RixEngine Mobile Ads SDK for iOS** — helping you monetize mobile applications efficiently while strictly following the **minimal external dependency principle**.
 
@@ -25,29 +25,26 @@ Both demo projects in this repository already ship a complete identifier configu
 
 ---
 
-## ✨ What's New in v2.3.0
+## ✨ What's New in v2.4.0
 
-v2.3.0 is a comprehensive upgrade built on stability, driven by speed, and aimed at revenue.
+v2.4.0 focuses on video ad protocol capabilities, Banner web-creative compatibility, and web-ad click security and runtime stability.
 
-### 🛡️ More Stable
+### 🎬 Core Feature Upgrades
 
-- **Proven in Production**: Built upon a stable release validated over the long term across multiple apps and games — safe and reliable.
-- **Legacy Issues Resolved**: Multiple internal iterations fix known production crashes and ad display anomalies, clearing out long-standing bugs.
-- **Broad Device & OS Compatibility**: Adapted for the latest **iOS 27** and diverse form factors, including iPhone, iPad, and foldable devices (iPhone Duo).
+- **Enhanced video ad capabilities**: Expanded support for standard video ad protocols, added dynamic action-call (CTA) button copy configuration, and improved Viewable Impression tracking — boosting engagement conversion and attribution accuracy.
+- **Improved Banner ad compatibility**: Optimized adaptation and rendering for rich-media and complex web-based Banner creatives, improving display completeness and fill performance.
 
-### ⚡ Faster
+### 🔐 Compliance & Data
 
-- **Cold / Warm Start Caching**: Built-in dual caching for cold and warm starts — faster preloading on warm start, quicker ad loading on cold start.
-- **Weak-Network Optimization**: The request pipeline is specifically optimized for weak-network environments, significantly improving request success rates in those regions.
-- **Legacy Device Optimization**: Loading and rendering optimizations reduce the risk of out-of-memory issues and add safety safeguards on older devices.
+- **Click Conversion Flow Optimization**: Improved click-opening and fallback navigation for Banner, Interstitial, and Splash ads to reduce duplicate redirects and make the click conversion flow more complete and reliable.
+- **Privacy Manifest Updates**: Added tracking status, tracking-domain declarations, the precise-location data type, and the file-timestamp API declaration to the privacy manifest, refining attribution and privacy compliance configuration for more reliable App Store submission and review.
 
-### 🚀 More Capabilities
+### 🛡️ Security, Performance & Stability
 
-- **Bidding Event Callbacks**: New win / loss / impression callback APIs make the bidding pipeline more transparent and controllable.
-- **App StoreKit Inline Installation**: Integrated StoreKit inline app installation shortens the user conversion path to lift eCPM and conversion rates.
-- **Rich Ad Formats**: Full support for Interstitial, Rewarded Video, Banner, Native, and Splash ads.
-- **Allowlisted Test Devices**: Target individual devices for streamlined integration and testing.
-- **Mediation Adapter Upgrades**: Updated and adapted third-party mediation adapters for the latest versions of AdMob, GAM, AppLovin MAX, Unity Ads, TopOn, and other major platforms.
+- **Web Ad Security Hardening**: Improved the WebView click-guard and fallback mechanism to further strengthen click-validity checks and interaction security, helping keep ad display and interactions secure and stable.
+- **Integration & Runtime Stability**: Expanded custom URL scheme detection; resolved audio-session concurrency isolation and deprecated API warnings for `regionCode`, `WKWebView`, and related APIs; refined module maps; standardized User ID output to reduce host-app integration warnings and improve troubleshooting.
+
+📄 **Full release notes**: [简体中文](release_docs/v2.4.0.zh.html) · [English](release_docs/v2.4.0.en.html)
 
 ---
 
@@ -74,40 +71,26 @@ v2.3.0 is a comprehensive upgrade built on stability, driven by speed, and aimed
 | **Swift** | 5.0 or later |
 | **CocoaPods** | 1.16 or later (if using CocoaPods) |
 
-### 1. CocoaPods (Recommended for Core SDK)
+### 1. CocoaPods (Git Repository & Tag)
 
 > **Important Notice on CocoaPods Trunk Availability**:
-> - **Current Availability (`v2.3.0`)**: Standard CocoaPods Trunk installation (`pod 'RixEngineAds', '~> 2.3.0'`) is supported.
-> - **Long-Term Usage (Post Dec 2, 2026)**: As the official [CocoaPods Specs Repo (Trunk)](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) is scheduled to become permanently read-only on **December 2, 2026**, you can also integrate `2.3.0` (and all future releases) either by specifying the **Git repository and tag** directly in your `Podfile` (Method B below) or by migrating to **Swift Package Manager (SPM)**.
+> The official [CocoaPods Specs Repo (Trunk)](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) became permanently read-only on **December 2, 2026**. **`v2.4.0` will not be published to CocoaPods Trunk**, so install it directly from this Git repository and release tag (or use SPM below). Earlier releases remain available on Trunk; new releases will continue to be distributed through Git tags.
 
-**Method A: Via CocoaPods Trunk**
-
-```ruby
-source 'https://cdn.cocoapods.org/'
-
-platform :ios, '15.0'
-use_frameworks!
-
-target 'YourApp' do
-  pod 'RixEngineAds', '~> 2.3.0'
-end
-```
-
-**Method B: Via Git Repository & Tag (Permanent & Trunk-Independent)**
+Add the pod with the repository and release tag:
 
 ```ruby
 platform :ios, '15.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'RixEngineAds', :git => 'https://github.com/rixenginesdk/RixEngine-iOS-SDK.git', :tag => '2.3.0'
+  pod 'RixEngineAds', :git => 'https://github.com/rixenginesdk/RixEngine-iOS-SDK.git', :tag => '2.4.0'
 end
 ```
 
 Then run:
 
 ```shell
-pod install --repo-update
+pod install
 ```
 
 ### 2. Swift Package Manager (SPM)
