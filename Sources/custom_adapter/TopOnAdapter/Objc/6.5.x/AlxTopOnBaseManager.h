@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBaseManager.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>
@@ -11,6 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (class, nonatomic, assign) BOOL isInitialized;
 + (NSString *)unitID;
++ (NSString *)slotID;
 + (nullable NSString *)parseUnitIDFromServerInfo:(nullable NSDictionary *)serverInfo;
 
 + (nullable NSString *)initSDKWithServerInfo:(NSDictionary *)serverInfo;

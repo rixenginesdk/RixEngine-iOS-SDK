@@ -44,14 +44,14 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
     
     public static func setUp(with configuration: MediationServerConfiguration,
                                   completionHandler: GADMediationAdapterSetUpCompletionBlock) {
-        NSLog("%@: setUp",TAG)
+        print("\(TAG): setUp")
         // 在此处初始化自定义事件所对应的 SDK，初始化完成后调用 completionHandler 通知成功
         // This is where you will initialize the SDK that this custom event is built for.
         // Upon finishing the SDK initialization, call the completion handler with success.
         
         if AlxAdmobBaseAdapter.isInitialized {
             let errorStr = "The alx sdk has been initialized"
-            NSLog("%@: %@",AlxAdmobBaseAdapter.TAG,errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): \(errorStr)")
             completionHandler(NSError(domain: errorStr, code: -100))
             return
         }
@@ -69,26 +69,26 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
     
     required public override init() {
         super.init()
-        NSLog("%@: init",AlxAdmobBaseAdapter.TAG)
+        print("\(AlxAdmobBaseAdapter.TAG): init")
     }
     
     // MARK: - 解析广告参数 / Parse Ad Parameters
     public static func parseAdparameter(for parameters: MediationCredentials)-> [String:Any]?{
         guard let params:String = parameters.settings[AlxAdmobBaseAdapter.PARAMETER] as? String else{
             let errorStr="The parameter field is not found in the adConfiguration object"
-            NSLog("%@: %@",AlxAdmobBaseAdapter.TAG,errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): \(errorStr)")
             return nil
         }
         
         guard let data = params.data(using: .utf8) else{
-            NSLog("%@: parameter: Data obj is nil", AlxAdmobBaseAdapter.TAG)
+            print("\(AlxAdmobBaseAdapter.TAG): parameter: Data obj is nil")
             return nil
         }
         do{
             let json = try JSONSerialization.jsonObject(with: data,options: []) as! [String:Any]
             return json
         }catch{
-            NSLog("%@: parameter parse error: %@", AlxAdmobBaseAdapter.TAG,error.localizedDescription)
+            print("\(AlxAdmobBaseAdapter.TAG): parameter parse error: \(error.localizedDescription)")
         }
         return nil
     }
@@ -97,13 +97,13 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
     // MARK: - SDK 初始化 / SDK Initialization
     @discardableResult
     public static func initSdk(for parameters: [String:Any]?)->(success:Bool,error:String){
-        NSLog("%@: alx-sdk-version:%@",AlxAdmobBaseAdapter.TAG,AlxSdk.getSDKVersion())
-        NSLog("%@: admob-sdk-version:%@",AlxAdmobBaseAdapter.TAG,string(for: MobileAds.shared.versionNumber))
-        NSLog("%@: admob-adapter-version:%@",AlxAdmobBaseAdapter.TAG,AlxAdmobMetaInfo.ADAPTER_VERSION)
+        print("\(AlxAdmobBaseAdapter.TAG): alx-sdk-version:\(AlxSdk.getSDKVersion())")
+        print("\(AlxAdmobBaseAdapter.TAG): admob-sdk-version:\(string(for: MobileAds.shared.versionNumber))")
+        print("\(AlxAdmobBaseAdapter.TAG): admob-adapter-version:\(AlxAdmobMetaInfo.ADAPTER_VERSION)")
         
         guard let parameters = parameters else {
             let errorStr="initialize alx params is empty"
-            NSLog("%@: error: %@",AlxAdmobBaseAdapter.TAG,errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): error: \(errorStr)")
             return (success:false,error:errorStr)
         }
         
@@ -111,7 +111,7 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
         // Retrieve the parameter string from the parameters dictionary
         guard let paramsStr = parameters["parameter"] as? String else {
             let errorStr = "parameter string is missing or not a string"
-            NSLog("%@: error: %@", AlxAdmobBaseAdapter.TAG, errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): error: \(errorStr)")
             return (success: false, error: errorStr)
         }
         
@@ -119,7 +119,7 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
         // Convert the JSON string to a Data object
         guard let admobJSONData = paramsStr.data(using: .utf8) else {
             let errorStr = "failed to convert parameter string to data"
-            NSLog("%@: error: %@", AlxAdmobBaseAdapter.TAG, errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): error: \(errorStr)")
             return (success: false, error: errorStr)
         }
         
@@ -127,7 +127,7 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
         // Parse the Data object into a JSON dictionary
         guard let paramsDict = (try? JSONSerialization.jsonObject(with: admobJSONData, options: [])) as? [String: Any] else {
             let errorStr = "failed to parse parameter JSON"
-            NSLog("%@: error: %@", AlxAdmobBaseAdapter.TAG, errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): error: \(errorStr)")
             return (success: false, error: errorStr)
         }
         
@@ -138,14 +138,15 @@ public class AlxAdmobBaseAdapter: NSObject, MediationAdapter {
         
         guard let appid=appid,let sid=sid,let token=token else{
             let errorStr="initialize alx params: appid or sid or token is empty"
-            NSLog("%@: error: %@",AlxAdmobBaseAdapter.TAG,errorStr)
+            print("\(AlxAdmobBaseAdapter.TAG): error: \(errorStr)")
             return (success:false,error:errorStr)
         }
         
-        NSLog("%@: token=%@; appid=%@; sid=%@",AlxAdmobBaseAdapter.TAG,token,appid,sid)
+        print("\(AlxAdmobBaseAdapter.TAG): token=\(token); appid=\(appid); sid=\(sid)")
+        sdkInfo()
         AlxSdk.initializeSDK(token: token, sid: sid, appId: appid)
         AlxAdmobBaseAdapter.isInitialized = true
-        sdkInfo()
+        
         
         if let debug,!debug.isEmpty {
             if debug.lowercased() == "true" {

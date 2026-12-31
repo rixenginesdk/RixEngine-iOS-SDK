@@ -1,6 +1,6 @@
 //
 //  AlxTopOnSplashDelegate.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnSplashDelegate.h"
@@ -57,89 +57,33 @@ static NSString *const TAG = @"AlxTopOnSplashDelegate";
 
 - (void)splashAdCountdown:(AlxSplashAd *)ad countdown:(NSInteger)countdown {
     NSLog(@"%@: splashAdCountdown: %ld", TAG, (long)countdown);
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnSplashAdCountdownTime:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:@(countdown)];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnSplashAdCountdownTime:countdown];
 }
 
 #pragma mark - Helper Notifications
 
 - (void)notifySplashLoaded:(NSDictionary *)adExtra {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnSplashAdLoadedExtra:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:adExtra];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnSplashAdLoadedExtra:adExtra];
 }
 
 - (void)notifyLoadFailed:(NSError *)error {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdLoadFailed:adExtra:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:error withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnAdLoadFailed:error adExtra:nil];
 }
 
 - (void)notifyAdShow {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdShow:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnAdShow:@{}];
 }
 
 - (void)notifyAdClick {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdClick:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnAdClick:@{}];
 }
 
 - (void)notifyAdClosed {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdClosed:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnAdClosed:@{}];
 }
 
 - (void)notifyAdShowFailed:(NSError *)error {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdShowFailed:extra:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:error withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnAdShowFailed:error extra:nil];
 }
 
 @end

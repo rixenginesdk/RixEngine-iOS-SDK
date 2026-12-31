@@ -1,6 +1,6 @@
 //
 //  AlxAdmobNativeAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxAdmobNativeAdapter.h"
@@ -112,7 +112,7 @@ static NSString *const TAG = @"AlxAdmobNativeAdapter";
  nonclickableAssetViews:(NSDictionary<GADNativeAssetIdentifier, UIView *> *)nonclickableAssetViews
          viewController:(UIViewController *)viewController {
     self.nativeAd.rootViewController = viewController;
-    [self.nativeAd registerViewWithContainer:view clickableViews:clickableAssetViews.allValues closeView:nil];
+    [self.nativeAd registerViewWithContainer:view clickableViews:clickableAssetViews.allValues];
 }
 
 - (BOOL)handlesUserClicks {

@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomInterstitial.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  LevelPlay Interstitial 广告适配器
 //  文档参考: https://docs.unity.com/zh-cn/grow/levelplay/sdk/ios/build-custom-adapter
@@ -22,13 +22,13 @@ public class ISAlxCustomInterstitial: ISBaseInterstitial {
     // MARK: - ISBaseInterstitial
 
     public override func loadAd(with adData: ISAdData, delegate: ISInterstitialAdDelegate) {
-        NSLog("%@: loadAd", Self.TAG)
+        print("\(Self.TAG): loadAd")
         self.adDelegate = delegate
         ISAlxCustomAdapter.initSdk(with: adData)
 
         guard let unitId = adData.configuration["unitid"] as? String, !unitId.isEmpty else {
             let msg = "unitid is empty"
-            NSLog("%@: error: %@", Self.TAG, msg)
+            print("\(Self.TAG): error: \(msg)")
             (delegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
                 withErrorType: 2,
                 errorCode: ISAdapterErrors.missingParams.rawValue,
@@ -36,29 +36,28 @@ public class ISAlxCustomInterstitial: ISBaseInterstitial {
             return
         }
 
-        NSLog("%@: loadAd unitid=%@", Self.TAG, unitId)
+        print("\(Self.TAG): loadAd unitid=\(unitId)")
         let ad = AlxInterstitialAd()
         ad.delegate = self
         self.interstitialAd = ad
-        
         ad.loadAd(adUnitId: unitId)
     }
 
     public override func isAdAvailable(with adData: ISAdData) -> Bool {
         let ready = interstitialAd?.isReady() ?? false
-        NSLog("%@: isAdAvailable = %@", Self.TAG, ready ? "YES" : "NO")
+        print("\(Self.TAG): isAdAvailable = \(ready ? "YES" : "NO")")
         return ready
     }
 
     public override func showAd(with viewController: UIViewController,
                                 adData: ISAdData,
                                 delegate: ISInterstitialAdDelegate) {
-        NSLog("%@: showAd", Self.TAG)
+        print("\(Self.TAG): showAd")
         self.adDelegate = delegate
 
         guard isAdAvailable(with: adData) else {
             let msg = "ad is not ready"
-            NSLog("%@: error: %@", Self.TAG, msg)
+            print("\(Self.TAG): error: \(msg)")
             (delegate as? ISAlxAdapterFailureReporter)?.adDidFailToShow(
                 withErrorCode: 1000,
                 errorMessage: msg)
@@ -76,12 +75,12 @@ public class ISAlxCustomInterstitial: ISBaseInterstitial {
 extension ISAlxCustomInterstitial: AlxInterstitialAdDelegate {
 
     public func interstitialAdLoad(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdLoad", Self.TAG)
+        print("\(Self.TAG): interstitialAdLoad")
         adDelegate?.adDidLoad()
     }
 
     public func interstitialAdFailToLoad(_ ad: AlxInterstitialAd, didFailWithError error: Error) {
-        NSLog("%@: interstitialAdFailToLoad: %@", Self.TAG, error.localizedDescription)
+        print("\(Self.TAG): interstitialAdFailToLoad: \(error.localizedDescription)")
         (adDelegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
             withErrorType: 2,
             errorCode: (error as NSError).code,
@@ -89,23 +88,23 @@ extension ISAlxCustomInterstitial: AlxInterstitialAdDelegate {
     }
 
     public func interstitialAdImpression(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdImpression", Self.TAG)
+        print("\(Self.TAG): interstitialAdImpression")
         adDelegate?.adDidOpen()
     }
 
     public func interstitialAdClick(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdClick", Self.TAG)
+        print("\(Self.TAG): interstitialAdClick")
         adDelegate?.adDidClick()
     }
 
     public func interstitialAdClose(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdClose", Self.TAG)
+        print("\(Self.TAG): interstitialAdClose")
         adDelegate?.adDidClose()
         interstitialAd = nil
     }
 
     public func interstitialAdRenderFail(_ ad: AlxInterstitialAd, didFailWithError error: Error) {
-        NSLog("%@: interstitialAdRenderFail: %@", Self.TAG, error.localizedDescription)
+        print("\(Self.TAG): interstitialAdRenderFail: \(error.localizedDescription)")
         (adDelegate as? ISAlxAdapterFailureReporter)?.adDidFailToShow(
             withErrorCode: 1000,
             errorMessage: error.localizedDescription)

@@ -1,6 +1,6 @@
 //
 //  AlxAdmobMetaInfo.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>

@@ -54,10 +54,10 @@ public class AlxAdmobNativeAdapter: AlxAdmobBaseAdapter, MediationNativeAd {
     
     
     public func loadNativeAd(for adConfiguration: MediationNativeAdConfiguration, completionHandler: @escaping GADMediationNativeLoadCompletionHandler) {
-        NSLog("%@: loadNativeAd",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): loadNativeAd")
         guard let params = AlxAdmobBaseAdapter.parseAdparameter(for: adConfiguration.credentials) else {
             let errorStr="The parameter field is not found in the adConfiguration object"
-            NSLog("%@: config params is empty",AlxAdmobNativeAdapter.TAG)
+            print("\(AlxAdmobNativeAdapter.TAG): config params is empty")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
@@ -68,19 +68,18 @@ public class AlxAdmobNativeAdapter: AlxAdmobBaseAdapter, MediationNativeAd {
         
         guard let adId = params["unitid"] as? String,!adId.isEmpty else{
             let errorStr="unitid is empty in the parameter configuration"
-            NSLog("%@: error: %@",AlxAdmobNativeAdapter.TAG,errorStr)
+            print("\(AlxAdmobNativeAdapter.TAG): error: \(errorStr)")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
         
-        NSLog("%@: loadNativeAd unitid=%@",AlxAdmobNativeAdapter.TAG,adId)
+        print("\(AlxAdmobNativeAdapter.TAG): loadNativeAd unitid=\(adId)")
         self.completionHandler = completionHandler
         
         // 开始加载广告
         // Load ad
         let loader = AlxNativeAdLoader(adUnitID: adId)
         loader.delegate = self
-        
         loader.loadAd()
     }
     
@@ -144,12 +143,12 @@ public class AlxAdmobNativeAdapter: AlxAdmobBaseAdapter, MediationNativeAd {
 extension AlxAdmobNativeAdapter:AlxNativeAdLoaderDelegate{
     
     public func nativeAdLoaded(didReceive ads: [AlxNativeAd]) {
-        NSLog("%@: nativeAdLoaded",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): nativeAdLoaded")
         
         guard let nativeAd = ads.first else{
             if let handler=self.completionHandler{
                 let errorStr="native ad data is empty"
-                NSLog("%@: native ad data is empty",AlxAdmobNativeAdapter.TAG)
+                print("\(AlxAdmobNativeAdapter.TAG): native ad data is empty")
                 self.delegate=handler(nil,self.error(code: -100,msg: errorStr))
             }
             return
@@ -168,7 +167,7 @@ extension AlxAdmobNativeAdapter:AlxNativeAdLoaderDelegate{
     }
     
     public func nativeAdFailToLoad(didFailWithError error: Error) {
-        NSLog("%@: nativeAdFailToLoad",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): nativeAdFailToLoad")
         if let handler=self.completionHandler{
             self.delegate=handler(nil,error)
         }
@@ -179,17 +178,17 @@ extension AlxAdmobNativeAdapter:AlxNativeAdLoaderDelegate{
 
 extension AlxAdmobNativeAdapter:AlxNativeAdDelegate{
     public func nativeAdImpression(_ nativeAd:AlxNativeAd){
-        NSLog("%@: nativeAdImpression",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): nativeAdImpression")
         self.delegate?.reportImpression()
     }
     
     public func nativeAdClick(_ nativeAd:AlxNativeAd){
-        NSLog("%@: nativeAdClick",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): nativeAdClick")
         self.delegate?.reportClick()
     }
     
     public func nativeAdClose(_ nativeAd:AlxNativeAd){
-        NSLog("%@: nativeAdClose",AlxAdmobNativeAdapter.TAG)
+        print("\(AlxAdmobNativeAdapter.TAG): nativeAdClose")
         self.delegate?.didDismissFullScreenView()
     }
 }

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeDelegate.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnNativeDelegate.h"

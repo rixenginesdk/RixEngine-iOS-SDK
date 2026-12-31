@@ -1,36 +1,26 @@
 //
 //  AlxTopOnBannerAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnBannerAdapter.h"
 #import "AlxTopOnBaseManager.h"
-#import "AlxTopOnBannerEvent.h"
-#import "AlxTopOnBiddingRequest.h"
-#import "AlxTopOnBiddingRequestManager.h"
-#import "AlxTopOnTool.h"
 #import "AlxTopOnBannerDelegate.h"
 
 static NSString *const TAG = @"AlxTopOnBannerAdapter";
 
-// 告诉编译器：这个类实现了该协议
-// Inform the compiler that this class conforms to AlxBannerViewAdDelegate
-@interface ATBannerAdStatusBridge (AlxDelegate) <AlxBannerViewAdDelegate>
-@end
-
 @interface AlxTopOnBannerAdapter ()
 // Alx SDK 的 Banner 广告对象 / Alx SDK banner ad object
-@property (nonatomic, strong) AlxBannerAdView *bannerAd;
+@property (nonatomic, strong, nullable) AlxBannerAdView *bannerAd;
 // 广告事件代理 / Ad event delegate
-@property (nonatomic, strong) AlxTopOnBannerDelegate *bannerDelegate;
+@property (nonatomic, strong, nullable) AlxTopOnBannerDelegate *bannerDelegate;
 @end
 
 @implementation AlxTopOnBannerAdapter
 
 #pragma mark - 懒加载 / Lazy Load
 
-// 初始化 bannerDelegate 属性 / Initialize the bannerDelegate property
-- (AlxTopOnBannerDelegate *)bannerDelegate {
+- (AlxTopOnBannerDelegate *)getBannerDelegate {
     if (_bannerDelegate == nil) {
         _bannerDelegate = [[AlxTopOnBannerDelegate alloc] init];
         _bannerDelegate.adStatusBridge = self.adStatusBridge;
@@ -38,107 +28,47 @@ static NSString *const TAG = @"AlxTopOnBannerAdapter";
     return _bannerDelegate;
 }
 
-#pragma mark - 广告加载 / Ad Load
+#pragma mark - 广告加载 / Ad Load (ATBaseBannerAdapterProtocol)
 
-// 实现广告加载方法（文档要求通常需要在主线程执行）
-// Implement the ad loading method (documentation requires execution on the main thread)
+// 实现广告加载方法（TopOn 6.5.x 新架构）
+// Implement the ad loading method (TopOn 6.5.x new architecture)
 - (void)loadADWithArgument:(ATAdMediationArgument *)argument {
     NSLog(@"%@: loadAD", TAG);
     NSLog(@"%@: loadAD: isMainThread=%@", TAG, [NSThread isMainThread] ? @"YES" : @"NO");
     
-    NSString *bidId = argument.serverContentDic[kATAdapterCustomInfoBuyeruIdKey];
-    NSLog(@"%@: loadAD: bidId=%@", TAG, bidId ?: @"空");
-    
-    // 文档要求，通常需要在主线程执行 / Documentation requires execution on the main thread
     dispatch_async(dispatch_get_main_queue(), ^{
-        NSString *uuitId = [AlxTopOnBaseManager parseUnitIDFromServerInfo:argument.serverContentDic];
-        if (!uuitId || uuitId.length == 0) {
-            NSString *errorStr = @"uuitid is empty";
+        self.bannerDelegate = [[AlxTopOnBannerDelegate alloc] init];
+        self.bannerDelegate.adStatusBridge = self.adStatusBridge;
+        self.bannerDelegate.onAdLoaded = [self beginBiddingRequestWithArgument:argument];
+        NSString *unitId = [AlxTopOnBaseManager parseUnitIDFromServerInfo:argument.serverContentDic];
+        if (!unitId || unitId.length == 0) {
+            NSString *errorStr = @"unitid is empty";
             NSLog(@"%@: loadAD: error = %@", TAG, errorStr);
             NSError *error = [AlxTopOnBaseManager errorWithCode:-100 message:errorStr];
             [self.adStatusBridge atOnAdLoadFailed:error adExtra:nil];
             return;
         }
-        NSLog(@"%@: loadAD: uuitid = %@", TAG, uuitId);
+        NSLog(@"%@: loadAD: unitid = %@", TAG, unitId);
         
-        if (bidId) {
-            // Bidding 场景：从缓存中取出已加载的广告
-            // Bidding scenario: retrieve the pre-loaded ad from cache
-            AlxTopOnBindBiddingAdBlock bindBiddingAd = [self beginBiddingRequestWithArgument:argument];
-            AlxTopOnBiddingRequest *biddingRequest = [[AlxTopOnTool shared] getRequestItemWithUnitID:uuitId];
-            if (biddingRequest) {
-                self.bannerAd = (AlxBannerAdView *)biddingRequest.customObject;
-                
-                if (self.bannerAd) {
-                    bindBiddingAd(self.bannerAd);
-                    NSLog(@"%@: loadAD: bid ad loaded, notify success", TAG);
-                    [self.adStatusBridge atOnBannerAdLoadedWithView:self.bannerAd adExtra:nil];
-                } else {
-                    NSLog(@"%@: loadAD: bid ad object is empty", TAG);
-                    NSError *error = [NSError errorWithDomain:@"AlxTopOnAdapter" code:-100 userInfo:@{NSLocalizedDescriptionKey: @"Bid ad object is empty"}];
-                    [self.adStatusBridge atOnAdLoadFailed:error adExtra:nil];
-                }
-            } else {
-                NSLog(@"%@: loadAD: bid request not found in cache", TAG);
-                NSError *error = [NSError errorWithDomain:@"AlxTopOnAdapter" code:-100 userInfo:@{NSLocalizedDescriptionKey: @"Bid request not found"}];
-                [self.adStatusBridge atOnAdLoadFailed:error adExtra:nil];
-            }
-            // ⚠️ 注意：移除缓存 / Remove from cache
-            [[AlxTopOnTool shared] removeRequestItemWithUnitID:uuitId];
-        } else {
-            ATUnitGroupModel *unitGroupModel = argument.serverContentDic[kATAdapterCustomInfoUnitGroupModelKey];
-            // 通过 argument 对象获取必要的加载信息，如尺寸等，创建好必要的参数，准备传入给第三方的横幅加载方法
-            // Retrieve necessary loading info (e.g. size) from the argument object, prepare parameters for the banner load method
-            CGSize bannerSize = CGSizeMake(320, 50);
-            if (!CGSizeEqualToSize(argument.bannerSize, CGSizeZero) && unitGroupModel) {
-                bannerSize = argument.bannerSize;
-                NSLog(@"%@: loadAD: width = %.2f, height = %.2f", TAG, bannerSize.width, bannerSize.height);
-            }
-            
-            self.bannerAd = [[AlxBannerAdView alloc] initWithFrame:CGRectMake(0, 0, bannerSize.width, bannerSize.height)];
-            
-            // ⚠️ 注意：delegate 应该设置为 bannerDelegate，而不是 adStatusBridge
-            // ⚠️ Note: delegate must be set to bannerDelegate, not adStatusBridge
-            self.bannerDelegate.adStatusBridge = self.adStatusBridge;
-            self.bannerDelegate.onAdLoaded = [self beginBiddingRequestWithArgument:argument];
-            self.bannerAd.delegate = self.bannerDelegate;
-            self.bannerAd.refreshInterval = 0;
-            self.bannerAd.translatesAutoresizingMaskIntoConstraints = NO;
-            
-            NSLog(@"%@: start loading ad with unitId: %@", TAG, uuitId);
-            AlxAdRequest *req = [self buildAdRequestWithArgument:argument];
-            [self.bannerAd loadAdWithAdUnitId:uuitId request:req];
+        CGSize bannerSize = CGSizeMake(320, 50);
+        ATUnitGroupModel *unitGroupModel = argument.serverContentDic[kATAdapterCustomInfoUnitGroupModelKey];
+        if (!CGSizeEqualToSize(argument.bannerSize, CGSizeZero) && [unitGroupModel isKindOfClass:[ATUnitGroupModel class]]) {
+            bannerSize = argument.bannerSize;
+            NSLog(@"%@: loadAD: width = %.2f, height = %.2f", TAG, bannerSize.width, bannerSize.height);
         }
+        
+        self.bannerAd = [[AlxBannerAdView alloc] initWithFrame:CGRectMake(0, 0, bannerSize.width, bannerSize.height)];
+        
+        // ⚠️ 注意：delegate 应该设置为 bannerDelegate，而不是 adStatusBridge
+        // ⚠️ Note: delegate must be set to bannerDelegate, not adStatusBridge
+        self.bannerAd.delegate = [self getBannerDelegate];
+        self.bannerAd.refreshInterval = 0;
+        self.bannerAd.translatesAutoresizingMaskIntoConstraints = NO;
+        
+        NSLog(@"%@: start loading ad with unitId: %@", TAG, unitId);
+        AlxAdRequest *req = [self buildAdRequestWithArgument:argument];
+        [self.bannerAd loadAdWithAdUnitId:unitId request:req];
     });
-}
-
-#pragma mark - C2S Header Bidding 竞价 / C2S Header Bidding
-
-+ (void)bidRequestWithPlacementModel:(ATPlacementModel *)placementModel
-                      unitGroupModel:(ATUnitGroupModel *)unitGroupModel
-                                info:(NSDictionary *)info
-                          completion:(void (^)(ATBidInfo * _Nullable, NSError * _Nullable))completion {
-    NSLog(@"%@: bidRequestWithPlacementModel", TAG);
-    
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (![AlxTopOnBaseManager isInitialized]) {
-            [AlxTopOnBaseManager initSDKWithServerInfo:info];
-        }
-    });
-    
-    AlxTopOnBannerEvent *customEvent = [[AlxTopOnBannerEvent alloc] initWithInfo:info localInfo:info];
-    customEvent.isC2SBiding = YES;
-    
-    AlxTopOnBiddingRequest *request = [[AlxTopOnBiddingRequest alloc]
-                                       initWithUnitGroup:unitGroupModel
-                                       customEvent:customEvent
-                                       unitID:[AlxTopOnBaseManager parseUnitIDFromServerInfo:info]
-                                       placementID:placementModel.placementID
-                                       extraInfo:info
-                                       adType:ATAdFormatBanner
-                                       bidCompletion:completion];
-    
-    [[AlxTopOnBiddingRequestManager shared] startWithRequest:request];
 }
 
 #pragma mark - 广告就绪检查 / Ad Ready Check

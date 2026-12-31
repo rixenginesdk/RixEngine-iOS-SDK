@@ -1,6 +1,6 @@
 //
 //  AlxTopOnSplashEvent.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 
 import Foundation

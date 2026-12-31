@@ -1,6 +1,6 @@
 //
 //  AlxAdmobMetaInfo.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxAdmobMetaInfo.h"
@@ -8,7 +8,7 @@
 @implementation AlxAdmobMetaInfo
 
 + (NSString *)ADAPTER_VERSION {
-    return @"2.2.0";
+    return @"2.4.0";
 }
 
 @end

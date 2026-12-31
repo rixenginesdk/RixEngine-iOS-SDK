@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBaseManager.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnBaseManager.h"
@@ -23,6 +23,10 @@ static BOOL _isInitialized = NO;
 
 + (NSString *)unitID {
     return @"unitid";
+}
+
++ (NSString *)slotID {
+    return @"slot_id";
 }
 
 + (nullable NSString *)parseUnitIDFromServerInfo:(nullable NSDictionary *)serverInfo {
@@ -66,9 +70,9 @@ static BOOL _isInitialized = NO;
         return errorStr;
     }
     
+    [self sdkInfo];
     [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
     [self setIsInitialized:YES];
-    [self sdkInfo];
     
     if (debug.length > 0) {
         if ([debug.lowercaseString isEqualToString:@"true"]) {

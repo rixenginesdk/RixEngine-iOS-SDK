@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeObject.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnNativeObject.h"
@@ -126,8 +126,9 @@
             self.nativeAd.rootViewController = registerArgument.viewController;
         }
         
+        NSArray<UIView *> *views = (clickableViews.count > 0) ? clickableViews : @[container];
         [self.nativeAd registerViewWithContainer:container
-                                  clickableViews:clickableViews ?: @[container]];
+                                  clickableViews:views];
     }
 }
 

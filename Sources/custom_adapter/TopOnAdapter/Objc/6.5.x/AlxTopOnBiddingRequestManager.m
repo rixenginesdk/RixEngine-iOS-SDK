@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBiddingRequestManager.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnBiddingRequestManager.h"
@@ -11,6 +11,7 @@
 #import "AlxTopOnInterstitialEvent.h"
 #import "AlxTopOnRewardVideoEvent.h"
 #import "AlxTopOnNativeEvent.h"
+#import "AlxTopOnSplashEvent.h"
 #import <AlxAds/AlxAds.h>
 #import <AnyThinkSDK/AnyThinkSDK.h>
 
@@ -37,6 +38,8 @@ static NSString *const TAG = @"AlxTopOnBiddingRequestManager";
             [self startLoadNativeAdWithRequest:request];
         } else if (request.adType == ATAdFormatBanner) {
             [self startLoadBannerAdWithRequest:request];
+        } else if (request.adType == ATAdFormatSplash) {
+            [self startLoadSplashAdWithRequest:request];
         }
     });
 }
@@ -166,9 +169,44 @@ static NSString *const TAG = @"AlxTopOnBiddingRequestManager";
     [bannerAd loadAdWithAdUnitId:unitID];
 }
 
+- (void)startLoadSplashAdWithRequest:(AlxTopOnBiddingRequest *)request {
+    NSString *unitID = request.unitID;
+    if (!unitID || unitID.length == 0) {
+        NSString *errorStr = @"unitid is empty";
+        NSLog(@"%@: startLoadSplashAd: error = %@", TAG, errorStr);
+        if (request.bidCompletion) {
+            request.bidCompletion(nil, [AlxTopOnBaseManager errorWithCode:-100 message:@"unitId is empty"]);
+        }
+        return;
+    }
+    NSLog(@"%@: startLoadSplashAd: unitid=%@", TAG, unitID);
+    
+    if (![request.customEvent isKindOfClass:[AlxTopOnSplashEvent class]]) {
+        NSLog(@"%@: startLoadSplashAd: customEvent is empty", TAG);
+        if (request.bidCompletion) {
+            request.bidCompletion(nil, [AlxTopOnBaseManager errorWithCode:-100 message:@"customEvent object is empty"]);
+        }
+        return;
+    }
+    
+    AlxSplashAd *splashAd = [[AlxSplashAd alloc] init];
+    splashAd.delegate = (id<AlxSplashAdDelegate>)request.customEvent;
+    
+    if ([request.extraInfo[kATSplashExtraNewBottomViewKey] isKindOfClass:[UIView class]]) {
+        splashAd.customBottomView = request.extraInfo[kATSplashExtraNewBottomViewKey];
+    } else if ([request.extraInfo[kATSplashExtraContainerViewKey] isKindOfClass:[UIView class]]) {
+        splashAd.customBottomView = request.extraInfo[kATSplashExtraContainerViewKey];
+    }
+    
+    request.customObject = splashAd;
+    [[AlxTopOnTool shared] saveRequestItem:request withUnitId:unitID];
+    
+    [splashAd loadAdWithAdUnitId:unitID];
+}
+
 + (void)disposeLoadSuccessWithPrice:(double)price unitID:(NSString *)unitID {
     NSLog(@"%@: disposeLoadSuccess", TAG);
-    NSString *priceStr = [NSString stringWithFormat:@"%f", price];
+    NSString *priceStr = [NSString stringWithFormat:@"%@", @(price)];
     
     if (!unitID) {
         NSLog(@"%@: disposeLoadSuccess: unitID is empty", TAG);

@@ -1,17 +1,17 @@
 //
 //  AlxTopOnInterstitialDelegate.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>
-#import "AlxToponAdapterCommonHeader.h"
+#import "AlxTopOnAdapterCommonHeader.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AlxTopOnInterstitialDelegate : NSObject <AlxInterstitialAdDelegate>
 
-@property (nonatomic, strong) ATInterstitialAdStatusBridge *adStatusBridge;
-@property (nonatomic, weak) AlxInterstitialAd *interstitialAd;  // 保存广告对象引用
+@property (nonatomic, strong, nullable) ATInterstitialAdStatusBridge *adStatusBridge;
+@property (nonatomic, weak, nullable) AlxInterstitialAd *interstitialAd;  // 保存广告对象引用
 @property (nonatomic, copy, nullable) BOOL (^onAdLoaded)(id<AlxAdDelegate> ad);
 
 @end

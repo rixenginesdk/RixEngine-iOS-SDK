@@ -17,10 +17,10 @@ public class AlxAdmobRewardVideoAdapter: AlxAdmobBaseAdapter, MediationRewardedA
     private var completionHandler: GADMediationRewardedLoadCompletionHandler? = nil
    
     public func loadRewardedAd(for adConfiguration: MediationRewardedAdConfiguration, completionHandler: @escaping GADMediationRewardedLoadCompletionHandler) {
-        NSLog("%@: loadRewardedAd",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): loadRewardedAd")
         guard let params = AlxAdmobBaseAdapter.parseAdparameter(for: adConfiguration.credentials) else {
             let errorStr="The parameter field is not found in the adConfiguration object"
-            NSLog("%@: config params is empty",AlxAdmobRewardVideoAdapter.TAG)
+            print("\(AlxAdmobRewardVideoAdapter.TAG): config params is empty")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
@@ -31,24 +31,23 @@ public class AlxAdmobRewardVideoAdapter: AlxAdmobBaseAdapter, MediationRewardedA
         
         guard let adId = params["unitid"] as? String,!adId.isEmpty else{
             let errorStr="unitid is empty in the parameter configuration"
-            NSLog("%@: error: %@",AlxAdmobRewardVideoAdapter.TAG,errorStr)
+            print("\(AlxAdmobRewardVideoAdapter.TAG): error: \(errorStr)")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
         
-        NSLog("%@: loadRewardedAd unitid=%@",AlxAdmobRewardVideoAdapter.TAG,adId)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): loadRewardedAd unitid=\(adId)")
         self.completionHandler = completionHandler
         
         // 开始加载广告
         // Load ad
         self.rewardedAd = AlxRewardVideoAd()
         self.rewardedAd?.delegate = self
-        
         self.rewardedAd?.loadAd(adUnitId: adId)
     }
     
     public func present(from viewController: UIViewController) {
-        NSLog("%@: present",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): present")
         DispatchQueue.main.async {
             if let rewardedAd = self.rewardedAd, rewardedAd.isReady() {
                 rewardedAd.showAd(present: viewController)
@@ -61,52 +60,52 @@ public class AlxAdmobRewardVideoAdapter: AlxAdmobBaseAdapter, MediationRewardedA
 extension AlxAdmobRewardVideoAdapter:AlxRewardVideoAdDelegate{
     
     public func rewardVideoAdLoad(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdLoad",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdLoad")
         if let handler=self.completionHandler{
             self.delegate=handler(self,nil)
         }
     }
     
     public func rewardVideoAdFailToLoad(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdLoad",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdLoad")
         if let handler=self.completionHandler{
             self.delegate=handler(nil,error)
         }
     }
     
     public func rewardVideoAdImpression(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdImpression",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdImpression")
         self.delegate?.willPresentFullScreenView()
         self.delegate?.reportImpression()
     }
     
     public func rewardVideoAdClick(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClick",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdClick")
         self.delegate?.reportClick()
     }
     
     public func rewardVideoAdClose(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClose",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdClose")
         self.delegate?.didDismissFullScreenView()
     }
     
     public func rewardVideoAdPlayStart(_ ad:AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayStart",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdPlayStart")
         self.delegate?.didStartVideo()
     }
     
     public func rewardVideoAdPlayEnd(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayEnd",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdPlayEnd")
         self.delegate?.didEndVideo()
     }
     
     public func rewardVideoAdReward(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdReward",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdReward")
         self.delegate?.didRewardUser()
     }
     
     public func rewardVideoAdPlayFail(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdPlayFail",AlxAdmobRewardVideoAdapter.TAG)
+        print("\(AlxAdmobRewardVideoAdapter.TAG): rewardVideoAdPlayFail")
     }
     
 }

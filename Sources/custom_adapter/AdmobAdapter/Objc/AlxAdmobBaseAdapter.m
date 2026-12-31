@@ -1,6 +1,6 @@
 //
 //  AlxAdmobBaseAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxAdmobBaseAdapter.h"
@@ -155,9 +155,9 @@ static BOOL _isInitialized = NO;
     }
     
     NSLog(@"%@: token=%@; appid=%@; sid=%@", TAG, token, appid, sid);
+    [self sdkInfo];
     [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
     _isInitialized = YES;
-    [self sdkInfo];
     
     if (debug && debug.length > 0) {
         if ([debug.lowercaseString isEqualToString:@"true"]) {

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeRender.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnNativeRender.h"
@@ -20,7 +20,7 @@ static NSString *const TAG = @"AlxTopOnNativeRender";
     return self;
 }
 
-- (void)renderOffer:(ATNativeADCache *)offer {
+- (void)renderOffer:(ATAdOfferCacheModel *)offer {
     [super renderOffer:offer];
     NSLog(@"%@: renderOffer", TAG);
     
@@ -36,14 +36,15 @@ static NSString *const TAG = @"AlxTopOnNativeRender";
 - (UIView *)getNetWorkMediaView {
     NSLog(@"%@: getNetWorkMediaView", TAG);
     
-    if (self.nativeObject && self.nativeObject.nativeAd && self.nativeObject.nativeAd.mediaContent) {
-        NSLog(@"%@: getNetWorkMediaView: creating mediaView", TAG);
-        AlxMediaView *mediaView = [[AlxMediaView alloc] initWithFrame:self.configuration.mediaViewFrame];
-        [mediaView setMediaContent:self.nativeObject.nativeAd.mediaContent];
+    // ⚠️ 直接使用 nativeObject 的 mediaView 属性，避免重复创建
+    if (self.nativeObject && self.nativeObject.mediaView) {
+        NSLog(@"%@: getNetWorkMediaView: using mediaView from nativeObject", TAG);
+        UIView *mediaView = self.nativeObject.mediaView;
+        mediaView.frame = self.configuration.mediaViewFrame;
         return mediaView;
     }
     
-    NSLog(@"%@: getNetWorkMediaView: no media content", TAG);
+    NSLog(@"%@: getNetWorkMediaView: no media view available", TAG);
     return [[UIView alloc] init];
 }
 

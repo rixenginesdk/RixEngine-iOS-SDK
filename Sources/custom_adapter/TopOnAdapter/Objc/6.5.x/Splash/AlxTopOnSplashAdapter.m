@@ -1,22 +1,18 @@
 //
 //  AlxTopOnSplashAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnSplashAdapter.h"
 #import "AlxTopOnBaseManager.h"
 #import "AlxTopOnSplashDelegate.h"
-#import "AlxTopOnSplashEvent.h"
-#import "AlxTopOnBiddingRequest.h"
-#import "AlxTopOnBiddingRequestManager.h"
-#import "AlxTopOnTool.h"
 
 static NSString *const TAG = @"AlxTopOnSplashAdapter";
 
 @interface AlxTopOnSplashAdapter ()
 
-@property (nonatomic, strong) AlxSplashAd *splashAd;
-@property (nonatomic, strong) AlxTopOnSplashDelegate *splashDelegate;
+@property (nonatomic, strong, nullable) AlxSplashAd *splashAd;
+@property (nonatomic, strong, nullable) AlxTopOnSplashDelegate *splashDelegate;
 
 @end
 
@@ -40,12 +36,11 @@ static NSString *const TAG = @"AlxTopOnSplashAdapter";
     NSLog(@"%@: loadAD", TAG);
     NSLog(@"%@: loadAD: isMainThread=%@", TAG, [NSThread isMainThread] ? @"YES" : @"NO");
 
-    NSString *bidId = argument.serverContentDic[kATAdapterCustomInfoBuyeruIdKey];
-    NSLog(@"%@: loadAD: bidId=%@", TAG, bidId ?: @"空");
-
     dispatch_async(dispatch_get_main_queue(), ^{
+        self.splashDelegate = [[AlxTopOnSplashDelegate alloc] init];
+        self.splashDelegate.adStatusBridge = self.adStatusBridge;
+        self.splashDelegate.onAdLoaded = [self beginBiddingRequestWithArgument:argument];
         NSString *unitId = [AlxTopOnBaseManager parseUnitIDFromServerInfo:argument.serverContentDic];
-
         if (!unitId || unitId.length == 0) {
             NSString *errorStr = @"unitid is empty";
             NSLog(@"%@: loadAD: error = %@", TAG, errorStr);
@@ -55,7 +50,7 @@ static NSString *const TAG = @"AlxTopOnSplashAdapter";
         }
         NSLog(@"%@: loadAD: unitid = %@", TAG, unitId);
 
-        // 自定义底部视图
+        // 提取自定义底部视图 (若有)
         UIView *bottomView = nil;
         if ([argument.localInfoDic[kATSplashExtraNewBottomViewKey] isKindOfClass:[UIView class]]) {
             bottomView = argument.localInfoDic[kATSplashExtraNewBottomViewKey];
@@ -65,7 +60,7 @@ static NSString *const TAG = @"AlxTopOnSplashAdapter";
             bottomView = argument.localInfoDic[kATSplashExtraContainerViewKey];
         }
 
-        // autoCloseOnFinish
+        // 提取 autoCloseOnFinish 配置 (若有，默认 NO)
         BOOL autoClose = NO;
         if (argument.localInfoDic[@"autoCloseOnFinish"]) {
             autoClose = [argument.localInfoDic[@"autoCloseOnFinish"] boolValue];
@@ -81,105 +76,26 @@ static NSString *const TAG = @"AlxTopOnSplashAdapter";
             autoClose = [argument.serverContentDic[@"is_auto_close"] boolValue];
         }
 
-        if (bidId) {
-            // Bidding 场景
-            AlxTopOnBindBiddingAdBlock bindBiddingAd = [self beginBiddingRequestWithArgument:argument];
-            AlxTopOnBiddingRequest *biddingRequest = (AlxTopOnBiddingRequest *)[[AlxTopOnTool shared] getRequestItemWithUnitID:unitId];
-            if (biddingRequest) {
-                self.splashAd = (AlxSplashAd *)biddingRequest.customObject;
-                if (bottomView) {
-                    self.splashAd.customBottomView = bottomView;
-                }
-                self.splashAd.autoCloseOnFinish = autoClose;
+        self.splashAd = [[AlxSplashAd alloc] init];
+        self.splashAd.delegate = [self getSplashDelegate];
+        self.splashDelegate.splashAd = self.splashAd;
+        self.splashAd.customBottomView = bottomView;
+        self.splashAd.autoCloseOnFinish = autoClose;
 
-                if (self.splashAd) {
-                    bindBiddingAd(self.splashAd);
-                    NSLog(@"%@: loadAD: bid ad loaded, notify success", TAG);
-                    NSMutableDictionary *adExtra = [NSMutableDictionary dictionary];
-                    adExtra[kATAdAssetsCustomObjectKey] = self.splashAd;
-                    [self notifySplashLoaded:adExtra];
-                } else {
-                    NSLog(@"%@: loadAD: bid ad object is empty", TAG);
-                    NSError *error = [NSError errorWithDomain:@"AlxTopOnAdapter" code:-100 userInfo:@{NSLocalizedDescriptionKey: @"Bid ad object is empty"}];
-                    [self notifyLoadFailed:error];
-                }
-            } else {
-                NSLog(@"%@: loadAD: bid request not found in cache", TAG);
-                NSError *error = [NSError errorWithDomain:@"AlxTopOnAdapter" code:-100 userInfo:@{NSLocalizedDescriptionKey: @"Bid request not found"}];
-                [self notifyLoadFailed:error];
-            }
-            [[AlxTopOnTool shared] removeRequestItemWithUnitID:unitId];
-        } else {
-            // 普通加载场景
-            self.splashAd = [[AlxSplashAd alloc] init];
-            AlxTopOnSplashDelegate *delegate = [self getSplashDelegate];
-            delegate.adStatusBridge = self.adStatusBridge;
-            delegate.onAdLoaded = [self beginBiddingRequestWithArgument:argument];
-            self.splashAd.delegate = delegate;
-            self.splashDelegate.splashAd = self.splashAd;
-            self.splashAd.customBottomView = bottomView;
-            self.splashAd.autoCloseOnFinish = autoClose;
-
-            NSLog(@"%@: start loading splash ad with unitId: %@", TAG, unitId);
-            AlxAdRequest *req = [self buildAdRequestWithArgument:argument];
-            [self.splashAd loadAdWithAdUnitId:unitId request:req];
-        }
+        NSLog(@"%@: start loading splash ad with unitId: %@", TAG, unitId);
+        AlxAdRequest *req = [self buildAdRequestWithArgument:argument];
+        [self.splashAd loadAdWithAdUnitId:unitId request:req];
     });
 }
 
 #pragma mark - Helper Notifications
 
 - (void)notifySplashLoaded:(NSDictionary *)adExtra {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnSplashAdLoadedExtra:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:adExtra];
-#pragma clang diagnostic pop
-        }
-    }
+    [self.adStatusBridge atOnSplashAdLoadedExtra:adExtra];
 }
 
 - (void)notifyLoadFailed:(NSError *)error {
-    if (self.adStatusBridge) {
-        SEL selector = NSSelectorFromString(@"atOnAdLoadFailed:adExtra:");
-        if ([self.adStatusBridge respondsToSelector:selector]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [self.adStatusBridge performSelector:selector withObject:error withObject:@{}];
-#pragma clang diagnostic pop
-        }
-    }
-}
-
-#pragma mark - C2S Header Bidding
-
-+ (void)bidRequestWithPlacementModel:(ATPlacementModel *)placementModel
-                      unitGroupModel:(ATUnitGroupModel *)unitGroupModel
-                                info:(NSDictionary *)info
-                          completion:(void (^)(ATBidInfo * _Nullable, NSError * _Nullable))completion {
-    NSLog(@"%@: bidRequestWithPlacementModel", TAG);
-
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (![AlxTopOnBaseManager isInitialized]) {
-            [AlxTopOnBaseManager initSDKWithServerInfo:info];
-        }
-    });
-
-    AlxTopOnSplashEvent *customEvent = [[AlxTopOnSplashEvent alloc] initWithInfo:info localInfo:info];
-    customEvent.isC2SBiding = YES;
-
-    AlxTopOnBiddingRequest *request = [[AlxTopOnBiddingRequest alloc]
-                                       initWithUnitGroup:unitGroupModel
-                                       customEvent:customEvent
-                                       unitID:[AlxTopOnBaseManager parseUnitIDFromServerInfo:info]
-                                       placementID:placementModel.placementID
-                                       extraInfo:info
-                                       adType:ATAdFormatSplash
-                                       bidCompletion:completion];
-
-    [[AlxTopOnBiddingRequestManager shared] startWithRequest:request];
+    [self.adStatusBridge atOnAdLoadFailed:error adExtra:nil];
 }
 
 #pragma mark - Ad Ready Check

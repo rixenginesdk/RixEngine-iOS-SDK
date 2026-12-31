@@ -22,10 +22,10 @@ public class AlxAdmobBannerAdapter: AlxAdmobBaseAdapter, MediationBannerAd {
     private var completionHandler: GADMediationBannerLoadCompletionHandler? = nil
     
     public func loadBanner(for adConfiguration: MediationBannerAdConfiguration, completionHandler: @escaping GADMediationBannerLoadCompletionHandler) {
-        NSLog("%@: loadBanner",AlxAdmobBannerAdapter.TAG)
+        print("\(AlxAdmobBannerAdapter.TAG): loadBanner")
         guard let params = AlxAdmobBaseAdapter.parseAdparameter(for: adConfiguration.credentials) else {
             let errorStr="The parameter field is not found in the adConfiguration object"
-            NSLog("%@: config params is empty",AlxAdmobBannerAdapter.TAG)
+            print("\(AlxAdmobBannerAdapter.TAG): config params is empty")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
@@ -36,12 +36,12 @@ public class AlxAdmobBannerAdapter: AlxAdmobBaseAdapter, MediationBannerAd {
         
         guard let adId = params["unitid"] as? String,!adId.isEmpty else{
             let errorStr="unitid is empty in the parameter configuration"
-            NSLog("%@: error: %@",AlxAdmobBannerAdapter.TAG,errorStr)
+            print("\(AlxAdmobBannerAdapter.TAG): error: \(errorStr)")
             self.delegate=completionHandler(nil,self.error(code: -100,msg: errorStr))
             return
         }
         
-        NSLog("%@: loadBanner unitid=%@",AlxAdmobBannerAdapter.TAG,adId)
+        print("\(AlxAdmobBannerAdapter.TAG): loadBanner unitid=\(adId)")
         self.completionHandler = completionHandler
         
         // 开始加载广告
@@ -51,7 +51,6 @@ public class AlxAdmobBannerAdapter: AlxAdmobBaseAdapter, MediationBannerAd {
         self.bannerAd?.delegate = self
         self.bannerAd?.refreshInterval = 0
         self.bannerAd?.rootViewController=adConfiguration.topViewController
-        
         self.bannerAd?.loadAd(adUnitId: adId)
     }
     
@@ -65,31 +64,31 @@ extension AlxAdmobBannerAdapter:AlxBannerViewAdDelegate {
     
     
     public func bannerViewAdLoad(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdLoad",AlxAdmobBannerAdapter.TAG)
+        print("\(AlxAdmobBannerAdapter.TAG): bannerViewAdLoad")
         if let handler=self.completionHandler{
             self.delegate=handler(self,nil)
         }
     }
     
     public func bannerViewAdFailToLoad(_ bannerView: AlxBannerAdView, didFailWithError error: Error){
-        NSLog("%@: bannerViewAdFailToLoad: %@",AlxAdmobBannerAdapter.TAG,error.localizedDescription)
+        print("\(AlxAdmobBannerAdapter.TAG): bannerViewAdFailToLoad: \(error.localizedDescription)")
         if let handler=self.completionHandler{
             self.delegate=handler(self,error)
         }
     }
     
     public func bannerViewAdImpression(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdImpression",AlxAdmobBannerAdapter.TAG)
+        print("\(AlxAdmobBannerAdapter.TAG): bannerViewAdImpression")
         self.delegate?.reportImpression()
     }
     
     public func bannerViewAdClick(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClick",AlxAdmobBannerAdapter.TAG)
+        print("\(AlxAdmobBannerAdapter.TAG): bannerViewAdClick")
         self.delegate?.reportClick()
     }
     
     public func bannerViewAdClose(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClose",AlxAdmobBannerAdapter.TAG)
+        print("\(AlxAdmobBannerAdapter.TAG): bannerViewAdClose")
         self.delegate?.didDismissFullScreenView()
     }
     

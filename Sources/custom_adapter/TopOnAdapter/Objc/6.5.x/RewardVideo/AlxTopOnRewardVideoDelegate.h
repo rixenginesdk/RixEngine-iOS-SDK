@@ -1,17 +1,17 @@
 //
 //  AlxTopOnRewardVideoDelegate.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>
-#import "AlxToponAdapterCommonHeader.h"
+#import "AlxTopOnAdapterCommonHeader.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AlxTopOnRewardVideoDelegate : NSObject <AlxRewardVideoAdDelegate>
 
-@property (nonatomic, strong) ATRewardedAdStatusBridge *adStatusBridge;
-@property (nonatomic, weak) AlxRewardVideoAd *rewardedAd;  // 保存广告对象引用
+@property (nonatomic, strong, nullable) ATRewardedAdStatusBridge *adStatusBridge;
+@property (nonatomic, weak, nullable) AlxRewardVideoAd *rewardedAd;  // 保存广告对象引用
 @property (nonatomic, copy, nullable) BOOL (^onAdLoaded)(id<AlxAdDelegate> ad);
 
 @end

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnRewardVideoEvent.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnRewardVideoEvent.h"
@@ -8,6 +8,10 @@
 #import "AlxTopOnBiddingRequestManager.h"
 
 static NSString *const TAG = @"AlxTopOnRewardVideoEvent";
+
+@interface AlxTopOnRewardVideoEvent ()
+@property (nonatomic, assign) BOOL isRewarded;
+@end
 
 @implementation AlxTopOnRewardVideoEvent
 
@@ -44,7 +48,7 @@ static NSString *const TAG = @"AlxTopOnRewardVideoEvent";
 
 - (void)rewardVideoAdClose:(AlxRewardVideoAd *)ad {
     NSLog(@"%@: rewardVideoAdClose", TAG);
-    [self trackRewardedVideoAdCloseRewarded:YES extra:@{@"":@""}];
+    [self trackRewardedVideoAdCloseRewarded:self.isRewarded extra:@{}];
 }
 
 - (void)rewardVideoAdPlayStart:(AlxRewardVideoAd *)ad {
@@ -59,13 +63,13 @@ static NSString *const TAG = @"AlxTopOnRewardVideoEvent";
 
 - (void)rewardVideoAdReward:(AlxRewardVideoAd *)ad {
     NSLog(@"%@: rewardVideoAdReward", TAG);
+    self.isRewarded = YES;
     [self trackRewardedVideoAdRewarded];
 }
 
 - (void)rewardVideoAdPlayFail:(AlxRewardVideoAd *)ad didFailWithError:(NSError *)error {
     NSLog(@"%@: rewardVideoAdPlayFail", TAG);
-//    [self trackRewardedVideoAdPlayFailed:error];
-    [self trackRewardedVideoAdPlayEventWithError:error extra:@{@"":@""}];
+    [self trackRewardedVideoAdPlayEventWithError:error];
 }
 
 - (NSString *)networkUnitId {

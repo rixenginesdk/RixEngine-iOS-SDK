@@ -1,6 +1,6 @@
 //
 //  AlxAdmobSplashAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxAdmobSplashAdapter.h"
@@ -63,15 +63,13 @@ static NSString *const TAG = @"AlxAdmobSplashAdapter";
 
 - (void)presentFromViewController:(UIViewController *)viewController {
     NSLog(@"%@: present", TAG);
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.splashAd && [self.splashAd isReady]) {
-            [self.splashAd showAdWithPresent:viewController];
-        } else {
-            NSString *errorStr = @"Splash ad is not ready to present";
-            NSLog(@"%@: error: %@", TAG, errorStr);
-            [self.delegate didFailToPresentWithError:[self errorWithCode:-101 msg:errorStr]];
-        }
-    });
+    if (self.splashAd && [self.splashAd isReady]) {
+        [self.splashAd showAdWithPresent:viewController];
+    } else {
+        NSString *errorStr = @"Splash ad is not ready to present";
+        NSLog(@"%@: error: %@", TAG, errorStr);
+        [self.delegate didFailToPresentWithError:[self errorWithCode:-101 msg:errorStr]];
+    }
 }
 
 #pragma mark - AlxSplashAdDelegate
@@ -109,6 +107,10 @@ static NSString *const TAG = @"AlxAdmobSplashAdapter";
 - (void)splashAdRenderDidFail:(AlxSplashAd *)ad didFailWithError:(NSError *)error {
     NSLog(@"%@: splashAdRenderDidFail: %@", TAG, error.localizedDescription);
     [self.delegate didFailToPresentWithError:error];
+}
+
+- (void)splashAdCountdown:(AlxSplashAd *)ad countdown:(NSInteger)countdown {
+    NSLog(@"%@: splashAdCountdown: %ld", TAG, (long)countdown);
 }
 
 @end

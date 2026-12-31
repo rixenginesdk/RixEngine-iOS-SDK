@@ -1,10 +1,13 @@
 //
 //  AlxTopOnInitAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnInitAdapter.h"
+#import "AlxTopOnMetaInfo.h"
 #import <AdSupport/AdSupport.h>
+
+static NSString *const TAG = @"AlxTopOnBaseInitAdapter";
 
 @implementation AlxTopOnInitAdapter
 
@@ -12,16 +15,16 @@
 /// Initialize the Ad SDK.
 /// - Parameter adInitArgument: 包含后台配置信息的参数对象 / Parameter object containing server configuration info.
 - (void)initWithInitArgument:(ATAdInitArgument *)adInitArgument {
-    NSLog(@"AlxTopOnInitAdapter: initWithInitArgument");
+    NSLog(@"AlxTopOnInitAdapter: initWith");
+    NSLog(@"%@: alx-sdk-version:%@", TAG, [AlxSdk getSDKVersion]);
+    NSLog(@"%@: topon-sdk-version:%@", TAG, [[ATAPI sharedInstance] version]);
+    NSLog(@"%@: topon-adapter-version:%@", TAG, [AlxTopOnMetaInfo ADAPTER_VERSION]);
     
     // 从 adInitArgument 对象中获取后台配置的信息
     // Retrieve server-configured parameters from the adInitArgument object
     NSString *appid = adInitArgument.serverContentDic[@"appid"];
     NSString *sid = adInitArgument.serverContentDic[@"sid"];
     NSString *token = adInitArgument.serverContentDic[@"token"];
-    NSString *debug = adInitArgument.serverContentDic[@"isdebug"];
-    
-    NSLog(@"AlxTopOnInitAdapter: appid = %@, sid = %@, token = %@, debug = %@", appid, sid, token, debug);
     
     // 参数检查 / Parameter validation
     if (!appid || !sid || !token) {
@@ -33,8 +36,13 @@
         return;
     }
     
+    NSString *debug = adInitArgument.serverContentDic[@"isdebug"];
+    NSLog(@"AlxTopOnInitAdapter: appid = %@, sid = %@, token = %@, debug = %@", appid, sid, token, debug ?: @"nil");
+    
     dispatch_async(dispatch_get_main_queue(), ^{
-        // 初始化 Alx SDK / Initialize Alx SDK
+        // 上报适配器信息 / Report adapter info
+        [self setTopOnSDKInfo];
+        // 上报信息要在RixSDK初始化之前完成
         [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
         
         // 设置调试模式 / Set debug mode
@@ -57,14 +65,6 @@
         }
         [AlxSdk setGDPRConsentMessage:gdprConsent ?: @""];
         
-        // 记录 SDK 信息 / Record SDK info
-        NSDictionary *data = @{
-            @"sdk_name": @"TopOn",
-            @"sdk_version": [[ATAPI sharedInstance] version] ?: @"",
-            @"adapter_version": [self adapterVersion] ?: @""
-        };
-        [AlxSdk addExtraParametersWithKey:@"alx_adapter" value:data];
-        
         NSLog(@"AlxTopOnInitAdapter: init success");
         // ⚠️ 注意：通知 TopOn SDK 初始化成功
         // ⚠️ Note: Notify TopOn SDK of successful initialization
@@ -75,14 +75,23 @@
 /// 返回广告平台 SDK 的版本号
 /// Returns the version number of the ad platform SDK.
 - (nullable NSString *)sdkVersion {
-    return AlxSdk.getSDKVersion;
+    return [AlxSdk getSDKVersion];
 }
 
 /// 返回适配器版本号
 /// Returns the adapter version number.
 - (nullable NSString *)adapterVersion {
-    return @"1.3.0";
+    return [AlxTopOnMetaInfo ADAPTER_VERSION];
 }
 
+- (void)setTopOnSDKInfo {
+    // 上报适配器信息 / Report adapter info
+    NSDictionary *data = @{
+        @"sdk_name": @"TopOn",
+        @"sdk_version": [[ATAPI sharedInstance] version] ?: @"",
+        @"adapter_version": [AlxTopOnMetaInfo ADAPTER_VERSION]
+    };
+    [AlxSdk addExtraParametersWithKey:@"alx_adapter" value:data];
+}
 
 @end

@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomBanner.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 //  LevelPlay Banner 广告适配器
 //
@@ -44,21 +44,26 @@ static NSString *const TAG = @"ISAlxCustomBanner";
     NSLog(@"%@: loadAd unitid=%@", TAG, unitId);
 
     CGSize adSize = [self bannerSizeFromISSize:size];
+    __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        self.bannerAdView = [[AlxBannerAdView alloc] initWithFrame:CGRectMake(0, 0, adSize.width, adSize.height)];
-        self.bannerAdView.delegate = self;
-        self.bannerAdView.refreshInterval = 0;
-        self.bannerAdView.rootViewController = viewController;
-        [self.bannerAdView loadAdWithAdUnitId:unitId];
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        AlxBannerAdView *banner = [[AlxBannerAdView alloc] initWithFrame:CGRectMake(0, 0, adSize.width, adSize.height)];
+        banner.delegate = strongSelf;
+        banner.refreshInterval = 0;
+        banner.rootViewController = viewController;
+        strongSelf.bannerAdView = banner;
+        [banner loadAdWithAdUnitId:unitId];
     });
 }
 
 /// LevelPlay 销毁 Banner
 - (void)destroyAdWithAdData:(ISAdData *)adData {
     NSLog(@"%@: destroyAd", TAG);
+    __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        [self.bannerAdView destroy];
-        self.bannerAdView = nil;
+        [weakSelf.bannerAdView destroy];
+        weakSelf.bannerAdView = nil;
     });
 }
 

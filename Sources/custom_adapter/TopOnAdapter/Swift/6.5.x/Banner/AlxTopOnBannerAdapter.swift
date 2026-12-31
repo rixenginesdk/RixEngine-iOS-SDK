@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBannerAdapter.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  TopOn 6.5.x 新架构
 //  TopOn 6.5.x New Architecture
@@ -19,9 +19,7 @@ public class AlxTopOnBannerAdapter: AlxTopOnBaseAdapter, ATBaseBannerAdapterProt
     
     // ⚠️ ATBaseBannerAdapterProtocol 要求的属性，由 TopOn SDK 自动设置
     // ⚠️ Required property of ATBaseBannerAdapterProtocol; automatically set by TopOn SDK.
-    // 使用隐式解包可选类型，表示运行时总是有值，但初始化时可以为 nil
-    // Uses implicitly unwrapped optional: always has a value at runtime, but can be nil at init.
-    @objc public var adStatusBridge: ATBannerAdStatusBridge!
+    @objc public var adStatusBridge: ATBannerAdStatusBridge = ATBannerAdStatusBridge()
     
     // Alx SDK 的 banner 广告对象 / Alx SDK banner ad object
     private var bannerAd: AlxBannerAdView?
@@ -85,22 +83,20 @@ public class AlxTopOnBannerAdapter: AlxTopOnBaseAdapter, ATBaseBannerAdapterProt
     private func notifyBannerLoaded(banner: AlxBannerAdView) {
         // 使用 OC 选择器动态调用，避免 Swift 桥接问题
         // Dynamically invoke using ObjC selector to avoid Swift bridging issues
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnBannerAdLoadedWithView:adExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: banner, with: nil)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnBannerAdLoadedWithView:adExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: banner, with: nil)
         }
     }
     
     private func notifyLoadFailed(error: Error) {
         // 使用 OC 选择器动态调用，避免 Swift 桥接问题
         // Dynamically invoke using ObjC selector to avoid Swift bridging issues
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: error, with: nil)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: error, with: nil)
         }
     }
     

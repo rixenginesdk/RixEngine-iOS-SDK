@@ -1,16 +1,16 @@
 //
 //  AlxTopOnBannerDelegate.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>
-#import "AlxToponAdapterCommonHeader.h"
+#import "AlxTopOnAdapterCommonHeader.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AlxTopOnBannerDelegate : NSObject <AlxBannerViewAdDelegate>
 
-@property (nonatomic, strong) ATBannerAdStatusBridge *adStatusBridge;
+@property (nonatomic, strong, nullable) ATBannerAdStatusBridge *adStatusBridge;
 @property (nonatomic, copy, nullable) BOOL (^onAdLoaded)(id<AlxAdDelegate> ad);
 
 @end

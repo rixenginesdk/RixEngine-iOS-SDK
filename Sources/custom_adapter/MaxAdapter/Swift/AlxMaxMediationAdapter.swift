@@ -11,7 +11,7 @@ import AppLovinSDK
 public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewardedAdapter, MAInterstitialAdapter, MANativeAdAdapter, MAAppOpenAdapter {
     
     private static let TAG = "AlxMaxMediationAdapter"
-    private static let ADAPTER_VERSION = "2.2.0"
+    private static let ADAPTER_VERSION = "2.4.0"
     
     private var bannerAd: AlxBannerAdView? = nil
     private var bannerAdDelegate: MAAdViewAdapterDelegate? = nil
@@ -33,9 +33,9 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     
     
     public override func initialize(with parameters: MAAdapterInitializationParameters, completionHandler: @escaping (MAAdapterInitializationStatus, String?) -> Void) {
-        NSLog("%@: initialize", AlxMaxMediationAdapter.TAG)
-        NSLog("%@: max-sdk-version:%@", AlxMaxMediationAdapter.TAG,ALSdk.version())
-        NSLog("%@: alx-max-adapter-version:%@", AlxMaxMediationAdapter.TAG, AlxMaxMediationAdapter.ADAPTER_VERSION)
+        print("\(AlxMaxMediationAdapter.TAG): initialize")
+        print("\(AlxMaxMediationAdapter.TAG): max-sdk-version:\(ALSdk.version())")
+        print("\(AlxMaxMediationAdapter.TAG): alx-max-adapter-version:\(AlxMaxMediationAdapter.ADAPTER_VERSION)")
         if initSdk(for: parameters) {
             completionHandler(.initializedSuccess, nil)
         } else {
@@ -45,7 +45,7 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     
     // 加载 Banner 广告 / Load Banner Ad
     public func loadAdViewAd(for parameters: any MAAdapterResponseParameters, adFormat: MAAdFormat, andNotify delegate: any MAAdViewAdapterDelegate) {
-        NSLog("%@: loadAdViewAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): loadAdViewAd")
         if !AlxMaxMediationAdapter.isInitialized {
             initSdk(for: parameters)
         }
@@ -59,12 +59,11 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
         self.bannerAd?.delegate = self
         self.bannerAd?.refreshInterval = 0
         self.bannerAd?.rootViewController=viewController
-        
         self.bannerAd?.loadAd(adUnitId: adId)
     }
     
     public func loadRewardedAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MARewardedAdapterDelegate) {
-        NSLog("%@: loadRewardedAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): loadRewardedAd")
         if !AlxMaxMediationAdapter.isInitialized {
             initSdk(for: parameters)
         }
@@ -78,19 +77,20 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     }
     
     public func showRewardedAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MARewardedAdapterDelegate) {
-        NSLog("%@: showRewardedAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): showRewardedAd")
         let viewController:UIViewController = parameters.presentingViewController ?? ALUtils.topViewControllerFromKeyWindow()
         DispatchQueue.main.async { [weak self] in
-            if let rewardedAd = self?.rewardedAd, rewardedAd.isReady() {
+            guard let self = self else { return }
+            if let rewardedAd = self.rewardedAd, rewardedAd.isReady() {
                 rewardedAd.showAd(present: viewController)
             } else {
-                NSLog("%@: show reward is empty", AlxMaxMediationAdapter.TAG)
+                print("\(AlxMaxMediationAdapter.TAG): show reward is empty")
             }
         }
     }
     
     public func loadInterstitialAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MAInterstitialAdapterDelegate) {
-        NSLog("%@: loadInterstitialAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): loadInterstitialAd")
         if !AlxMaxMediationAdapter.isInitialized {
             initSdk(for: parameters)
         }
@@ -104,20 +104,20 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     }
     
     public func showInterstitialAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MAInterstitialAdapterDelegate) {
-        NSLog("%@: showInterstitialAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): showInterstitialAd")
         let viewController:UIViewController = parameters.presentingViewController ?? ALUtils.topViewControllerFromKeyWindow()
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             if let interstitial = self.interstitialAd, interstitial.isReady() {
                 interstitial.showAd(present: viewController)
             } else {
-                NSLog("%@: show interstitial is empty", AlxMaxMediationAdapter.TAG)
+                print("\(AlxMaxMediationAdapter.TAG): show interstitial is empty")
             }
         }
     }
     
     public func loadNativeAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MANativeAdAdapterDelegate) {
-        NSLog("%@: loadNativeAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): loadNativeAd")
         if !AlxMaxMediationAdapter.isInitialized {
             initSdk(for: parameters)
         }
@@ -132,7 +132,7 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     
     // 加载 App Open 广告 / Load App Open Ad
     public func loadAppOpenAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MAAppOpenAdapterDelegate) {
-        NSLog("%@: loadAppOpenAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): loadAppOpenAd")
         if !AlxMaxMediationAdapter.isInitialized {
             initSdk(for: parameters)
         }
@@ -157,7 +157,7 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     }
     
     public func showAppOpenAd(for parameters: any MAAdapterResponseParameters, andNotify delegate: any MAAppOpenAdapterDelegate) {
-        NSLog("%@: showAppOpenAd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): showAppOpenAd")
         self.appOpenAdDelegate = delegate
         let viewController: UIViewController = parameters.presentingViewController ?? ALUtils.topViewControllerFromKeyWindow()
         DispatchQueue.main.async { [weak self] in
@@ -165,7 +165,7 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
             if let appOpen = self.appOpenAd, appOpen.isReady() {
                 appOpen.showAd(present: viewController)
             } else {
-                debugPrint("%@: show app open is empty or not ready", AlxMaxMediationAdapter.TAG)
+                debugPrint("\(AlxMaxMediationAdapter.TAG): show app open is empty or not ready")
                 let error = MAAdapterError.adNotReady
                 self.appOpenAdDelegate?.didFailToDisplayAppOpenAdWithError(error)
             }
@@ -173,7 +173,7 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     }
     
     public override func destroy() {
-        NSLog("%@: destroy", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): destroy")
         bannerAd = nil
         bannerAdDelegate = nil
         
@@ -194,12 +194,12 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
     }
     
     public override var sdkVersion: String {
-        NSLog("%@: sdkVersion", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): sdkVersion")
         return AlxSdk.getSDKVersion()
     }
     
     public override var adapterVersion: String {
-        NSLog("%@: adapterVersion", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): adapterVersion")
         return AlxMaxMediationAdapter.ADAPTER_VERSION
     }
     
@@ -222,14 +222,20 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
         
         guard let appid = appid, let sid = sid, let token = token else {
             let errorStr = "initialize alx params: appid or sid or token is empty"
-            NSLog("%@: error: %@", AlxMaxMediationAdapter.TAG, errorStr)
+            print("\(AlxMaxMediationAdapter.TAG): error: \(errorStr)")
             return false
         }
         
-        NSLog("%@: token = %@; appid = %@; sid = %@", AlxMaxMediationAdapter.TAG, token, appid, sid)
+        print("\(AlxMaxMediationAdapter.TAG): token = \(token); appid = \(appid); sid = \(sid)")
+        // 设置 Max 额外参数 / Set extra params from Max settings
+        let settings = ALSdk.shared().settings.extraParameters
+        for (key, value) in settings {
+            print("\(AlxMaxMediationAdapter.TAG): max extra parameters: key = \(key),value = \(value)")
+            AlxSdk.addExtraParameters(key: key, value: value)
+        }
+        self.sdkInfo()
         AlxSdk.initializeSDK(token: token, sid: sid, appId: appid)
         AlxMaxMediationAdapter.isInitialized = true
-        self.sdkInfo()
         
         if let debug, !debug.isEmpty {
             if debug.lowercased() == "true" {
@@ -239,13 +245,6 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
             }
         }
         
-        
-        // 设置 Max 额外参数 / Set extra params from Max settings
-        let settings = ALSdk.shared().settings.extraParameters
-        for (key, value) in settings {
-            NSLog("%@: max extra parameters: key = %@,value = %@", AlxMaxMediationAdapter.TAG, key, value)
-            AlxSdk.addExtraParameters(key: key, value: value)
-        }
         
         // 用户隐私合规设置
         // User Privacy Settings
@@ -326,28 +325,28 @@ public class AlxMaxMediationAdapter: ALMediationAdapter, MAAdViewAdapter, MARewa
 extension AlxMaxMediationAdapter:AlxBannerViewAdDelegate {
     
     public func bannerViewAdLoad(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): bannerViewAdLoad")
         self.bannerAdDelegate?.didLoadAd(forAdView: bannerView)
     }
     
     public func bannerViewAdFailToLoad(_ bannerView: AlxBannerAdView, didFailWithError error: Error) {
-        NSLog("%@: bannerViewAdFailToLoad: %@", AlxMaxMediationAdapter.TAG, error.localizedDescription)
+        print("\(AlxMaxMediationAdapter.TAG): bannerViewAdFailToLoad: \(error.localizedDescription)")
         let error1 = MAAdapterError(code: error.code, errorString: error.localizedDescription)
         self.bannerAdDelegate?.didFailToLoadAdViewAdWithError(error1)
     }
     
     public func bannerViewAdImpression(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdImpression", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): bannerViewAdImpression")
         self.bannerAdDelegate?.didDisplayAdViewAd()
     }
     
     public func bannerViewAdClick(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClick", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): bannerViewAdClick")
         self.bannerAdDelegate?.didClickAdViewAd()
     }
     
     public func bannerViewAdClose(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClose",AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): bannerViewAdClose")
         self.bannerAdDelegate?.didHideAdViewAd()
     }
     
@@ -356,41 +355,41 @@ extension AlxMaxMediationAdapter:AlxBannerViewAdDelegate {
 extension AlxMaxMediationAdapter: AlxInterstitialAdDelegate {
     
     public func interstitialAdLoad(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdLoad")
         self.interstitialAdDelegate?.didLoadInterstitialAd()
     }
     
     public func interstitialAdFailToLoad(_ ad: AlxInterstitialAd, didFailWithError error: Error) {
-        NSLog("%@: interstitialAdFailToLoad : %@", AlxMaxMediationAdapter.TAG,error.localizedDescription)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdFailToLoad : \(error.localizedDescription)")
         let error1=MAAdapterError(code: error.code, errorString: error.localizedDescription)
         self.interstitialAdDelegate?.didFailToLoadInterstitialAdWithError(error1)
     }
     
     public func interstitialAdImpression(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdImpression", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdImpression")
         self.interstitialAdDelegate?.didDisplayInterstitialAd()
     }
     
     public func interstitialAdClick(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdClick", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdClick")
         self.interstitialAdDelegate?.didClickInterstitialAd()
     }
     
     public func interstitialAdClose(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdClose", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdClose")
         self.interstitialAdDelegate?.didHideInterstitialAd()
     }
     
     public func interstitialAdRenderFail(_ ad: AlxInterstitialAd, didFailWithError error: Error) {
-        NSLog("%@: interstitialAdRenderFail", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdRenderFail")
     }
     
     public func interstitialAdVideoStart(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdVideoStart", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdVideoStart")
     }
     
     public func interstitialAdVideoEnd(_ ad: AlxInterstitialAd) {
-        NSLog("%@: interstitialAdVideoEnd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): interstitialAdVideoEnd")
     }
     
 }
@@ -399,46 +398,46 @@ extension AlxMaxMediationAdapter: AlxInterstitialAdDelegate {
 extension AlxMaxMediationAdapter: AlxRewardVideoAdDelegate {
     
     public func rewardVideoAdLoad(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdLoad")
         self.rewardedAdDelegate?.didLoadRewardedAd()
     }
     
     public func rewardVideoAdFailToLoad(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdLoad")
         let error1=MAAdapterError(code: error.code, errorString: error.localizedDescription)
         self.rewardedAdDelegate?.didFailToLoadRewardedAdWithError(error1)
     }
     
     public func rewardVideoAdImpression(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdImpression", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdImpression")
         self.rewardedAdDelegate?.didDisplayRewardedAd()
     }
     
     public func rewardVideoAdClick(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClick", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdClick")
         self.rewardedAdDelegate?.didClickRewardedAd()
     }
     
     public func rewardVideoAdClose(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClose", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdClose")
         self.rewardedAdDelegate?.didHideRewardedAd()
     }
     
     public func rewardVideoAdPlayStart(_ ad:AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayStart", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdPlayStart")
     }
     
     public func rewardVideoAdPlayEnd(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayEnd", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdPlayEnd")
     }
     
     public func rewardVideoAdReward(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdReward", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdReward")
         self.rewardedAdDelegate?.didRewardUser(with: MAReward.init())
     }
     
     public func rewardVideoAdPlayFail(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdPlayFail", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): rewardVideoAdPlayFail")
     }
     
 }
@@ -447,7 +446,7 @@ extension AlxMaxMediationAdapter: AlxRewardVideoAdDelegate {
 extension AlxMaxMediationAdapter: AlxNativeAdLoaderDelegate {
     
     public func nativeAdLoaded(didReceive ads: [AlxNativeAd]) {
-        NSLog("%@: nativeAdLoaded", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): nativeAdLoaded")
         
         guard let nativeAd = ads.first else {
             self.nativeAdDelegate?.didFailToLoadNativeAdWithError(MAAdapterError.noFill)
@@ -464,7 +463,7 @@ extension AlxMaxMediationAdapter: AlxNativeAdLoaderDelegate {
     }
     
     public func nativeAdFailToLoad(didFailWithError error: Error) {
-        NSLog("%@: nativeAdFailToLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): nativeAdFailToLoad")
         let error1=MAAdapterError(code: error.code, errorString: error.localizedDescription)
         self.nativeAdDelegate?.didFailToLoadNativeAdWithError(error1)
     }
@@ -473,56 +472,56 @@ extension AlxMaxMediationAdapter: AlxNativeAdLoaderDelegate {
 
 extension AlxMaxMediationAdapter: AlxNativeAdDelegate {
     public func nativeAdImpression(_ nativeAd:AlxNativeAd) {
-        NSLog("%@: nativeAdImpression", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): nativeAdImpression")
         self.nativeAdDelegate?.didDisplayNativeAd(withExtraInfo: nil)
     }
     
     public func nativeAdClick(_ nativeAd: AlxNativeAd) {
-        NSLog("%@: nativeAdClick", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): nativeAdClick")
         self.nativeAdDelegate?.didClickNativeAd()
     }
     
     public func nativeAdClose(_ nativeAd: AlxNativeAd) {
-        NSLog("%@: nativeAdClose",AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): nativeAdClose")
     }
 }
 
 extension AlxMaxMediationAdapter: AlxSplashAdDelegate {
     
     public func splashAdDidLoad(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidLoad", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdDidLoad")
         self.appOpenAdDelegate?.didLoadAppOpenAd()
     }
     
     public func splashAdDidFailToLoad(_ ad: AlxSplashAd, didFailWithError error: Error) {
-        NSLog("%@: splashAdDidFailToLoad: %@", AlxMaxMediationAdapter.TAG, error.localizedDescription)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdDidFailToLoad: \(error.localizedDescription)")
         let error1 = MAAdapterError(code: (error as NSError).code, errorString: error.localizedDescription)
         self.appOpenAdDelegate?.didFailToLoadAppOpenAdWithError(error1)
     }
     
     public func splashAdDidShow(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidShow", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdDidShow")
         self.appOpenAdDelegate?.didDisplayAppOpenAd()
     }
     
     public func splashAdDidClick(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidClick", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdDidClick")
         self.appOpenAdDelegate?.didClickAppOpenAd()
     }
     
     public func splashAdDidClose(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidClose", AlxMaxMediationAdapter.TAG)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdDidClose")
         self.appOpenAdDelegate?.didHideAppOpenAd()
     }
     
     public func splashAdRenderDidFail(_ ad: AlxSplashAd, didFailWithError error: Error) {
-        NSLog("%@: splashAdRenderDidFail: %@", AlxMaxMediationAdapter.TAG, error.localizedDescription)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdRenderDidFail: \(error.localizedDescription)")
         let error1 = MAAdapterError(code: (error as NSError).code, errorString: error.localizedDescription)
         self.appOpenAdDelegate?.didFailToDisplayAppOpenAdWithError(error1)
     }
     
     public func splashAdCountdown(_ ad: AlxSplashAd, countdown: Int) {
-        NSLog("%@: splashAdCountdown: %ld", AlxMaxMediationAdapter.TAG, countdown)
+        print("\(AlxMaxMediationAdapter.TAG): splashAdCountdown: \(countdown)")
     }
 }
 

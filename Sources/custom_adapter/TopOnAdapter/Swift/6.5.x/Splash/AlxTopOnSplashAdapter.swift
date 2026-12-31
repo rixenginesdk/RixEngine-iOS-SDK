@@ -1,6 +1,6 @@
 //
 //  AlxTopOnSplashAdapter.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  TopOn 6.5.x 新架构
 //
@@ -15,7 +15,7 @@ public class AlxTopOnSplashAdapter: AlxTopOnBaseAdapter, ATBaseSplashAdapterProt
     
     private static let TAG = "AlxTopOnSplashAdapter"
     
-    @objc public var adStatusBridge: ATSplashAdStatusBridge!
+    @objc public var adStatusBridge: ATSplashAdStatusBridge = ATSplashAdStatusBridge()
     
     private var splashAd: AlxSplashAd?
     private var splashDelegate: AlxTopOnSplashDelegate?
@@ -87,20 +87,18 @@ public class AlxTopOnSplashAdapter: AlxTopOnBaseAdapter, ATBaseSplashAdapterProt
     
     // MARK: - 辅助通知方法
     private func notifySplashLoaded(adExtra: [AnyHashable: Any]) {
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnSplashAdLoadedExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: adExtra)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnSplashAdLoadedExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: adExtra)
         }
     }
     
     private func notifyLoadFailed(error: Error) {
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: error, with: nil)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: error, with: nil)
         }
     }
     
@@ -124,7 +122,7 @@ public class AlxTopOnSplashAdapter: AlxTopOnBaseAdapter, ATBaseSplashAdapterProt
     
     // MARK: - 广告展示 (ATBaseSplashAdapterProtocol)
     @objc(showSplashAdInWindow:inViewController:parameter:)
-    public func showSplashAd(in window: UIWindow, in inViewController: UIViewController, parameter: [AnyHashable: Any]?) {
+    public func showSplashAd(in window: UIWindow, in inViewController: UIViewController, parameter: [AnyHashable: Any]) {
         print("\(AlxTopOnSplashAdapter.TAG): showSplashAdInWindow:inViewController:parameter:")
         DispatchQueue.main.async {
             guard let splashAd = self.splashAd else {
@@ -133,20 +131,18 @@ public class AlxTopOnSplashAdapter: AlxTopOnBaseAdapter, ATBaseSplashAdapterProt
             }
             
             // 检查是否有自定义底部视图
-            if let param = parameter {
-                if let customBottom = param[kATSplashExtraNewBottomViewKey] as? UIView {
-                    splashAd.customBottomView = customBottom
-                } else if let customBottom = param[kATSplashExtraContainerViewKey] as? UIView {
-                    splashAd.customBottomView = customBottom
-                }
-                
-                if let v = param["autoCloseOnFinish"] as? Bool {
-                    splashAd.autoCloseOnFinish = v
-                } else if let v = param["auto_close"] as? Bool {
-                    splashAd.autoCloseOnFinish = v
-                } else if let v = param["is_auto_close"] as? Bool {
-                    splashAd.autoCloseOnFinish = v
-                }
+            if let customBottom = parameter[kATSplashExtraNewBottomViewKey] as? UIView {
+                splashAd.customBottomView = customBottom
+            } else if let customBottom = parameter[kATSplashExtraContainerViewKey] as? UIView {
+                splashAd.customBottomView = customBottom
+            }
+            
+            if let v = parameter["autoCloseOnFinish"] as? Bool {
+                splashAd.autoCloseOnFinish = v
+            } else if let v = parameter["auto_close"] as? Bool {
+                splashAd.autoCloseOnFinish = v
+            } else if let v = parameter["is_auto_close"] as? Bool {
+                splashAd.autoCloseOnFinish = v
             }
             
             splashAd.showAd(inWindow: window)

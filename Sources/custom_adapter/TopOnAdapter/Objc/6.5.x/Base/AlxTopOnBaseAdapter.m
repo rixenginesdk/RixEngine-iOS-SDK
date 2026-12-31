@@ -1,9 +1,11 @@
 //
 //  AlxTopOnCustomBaseAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnBaseAdapter.h"
+
+static NSString *const TAG = @"AlxTopOnBaseAdapter";
 
 @interface AlxTopOnBaseAdapter ()
 
@@ -97,8 +99,8 @@
     id winPriceLog = extra[AlxAdConstantKey.BIDDING_WIN_PRICE] ?: (result.winPrice ?: @"");
     if (isWin) {
         id secondPriceLog = extra[AlxAdConstantKey.BIDDING_SECOND_PRICE] ?: (result.secondPrice ?: @"");
-        NSLog(@"notifyBidWin: winPrice=%@;secondPrice=%@", winPriceLog, secondPriceLog);
-        NSLog(@"notifyBidDisplay: isWin=true;displayPrice=%@", winPriceLog);
+        NSLog(@"%@: notifyBidWin: winPrice=%@;secondPrice=%@", TAG, winPriceLog, secondPriceLog);
+        NSLog(@"%@: notifyBidDisplay: isWin=true;displayPrice=%@", TAG, winPriceLog);
     } else {
         id lossReason = extra[AlxAdConstantKey.BIDDING_LOSS_REASON] ?: @"";
         id adnId = extra[AlxAdConstantKey.BIDDING_ADN_ID] ?: @"";
@@ -116,9 +118,9 @@
                 lossPriceLog = @(adPrice);
             }
         }
-        NSLog(@"notifyBidLoss: lossReason=%@; winPrice=%@; adnId=%@",
-              lossReason, winPriceLog, adnId);
-        NSLog(@"notifyBidLoss: lossPrice=%@", lossPriceLog);
+        NSLog(@"%@: notifyBidLoss: lossReason=%@;winPrice=%@;adnId=%@",
+              TAG, lossReason, winPriceLog, adnId);
+        NSLog(@"%@: notifyBidLoss: lossPrice=%@", TAG, lossPriceLog);
     }
     self.pendingBidExtra = extra;
     self.pendingBidWin = @(isWin);
@@ -236,8 +238,10 @@
         }
     }
     id rawFirmId = argument.serverContentDic[@"nw_firm_id"] ?: argument.serverContentDic[@"network_firm_id"];
-    if ([rawFirmId respondsToSelector:@selector(integerValue)]) {
-        return [rawFirmId integerValue];
+    if (rawFirmId && rawFirmId != [NSNull null]) {
+        NSString *firmStr = [[NSString stringWithFormat:@"%@", rawFirmId]
+                             stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        return [firmStr integerValue];
     }
     return 0;
 }
@@ -246,8 +250,10 @@
                                 currentNetworkFirmID:(NSInteger)currentNetworkFirmID {
     NSInteger winnerFirmID = 0;
     id rawWinner = result.userInfoDic[kATWinLossAuthNetworkKey] ?: result.userInfoDic[@"network_firm_id"];
-    if ([rawWinner respondsToSelector:@selector(integerValue)]) {
-        winnerFirmID = [rawWinner integerValue];
+    if (rawWinner && rawWinner != [NSNull null]) {
+        NSString *winnerStr = [[NSString stringWithFormat:@"%@", rawWinner]
+                               stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        winnerFirmID = [winnerStr integerValue];
     }
     if (winnerFirmID > 0) {
         if (currentNetworkFirmID > 0 && winnerFirmID == currentNetworkFirmID) {

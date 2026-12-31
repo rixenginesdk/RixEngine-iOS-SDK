@@ -51,7 +51,7 @@ public class AlxTopOnRewardVideoEvent: ATRewardedVideoCustomEvent,AlxRewardVideo
         print("\(AlxTopOnRewardVideoEvent.TAG): rewardVideoAdClose")
         //let closeType: ATAdCloseType = .unknow
         //self.trackRewardedVideoAdCloseRewarded(isRewarded, extra: [kATADDelegateExtraDismissTypeKey:closeType])
-        self.trackRewardedVideoAdCloseRewarded(isRewarded)
+        self.trackRewardedVideoAdCloseRewarded(isRewarded, extra: [:])
     }
     
     public func rewardVideoAdPlayStart(_ ad:AlxRewardVideoAd) {

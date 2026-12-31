@@ -1,6 +1,6 @@
 //
 //  AlxTopOnBannerDelegate.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnBannerDelegate.h"

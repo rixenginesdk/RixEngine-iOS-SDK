@@ -1,6 +1,6 @@
 //
 //  AlxTopOnAdapterCommonHeader.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #ifndef TopOnCustomAdapterCommonHeader_h

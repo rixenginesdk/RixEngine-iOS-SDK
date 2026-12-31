@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomRewardedVideo.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  LevelPlay RewardedVideo 广告适配器
 //  文档参考: https://docs.unity.com/zh-cn/grow/levelplay/sdk/ios/build-custom-adapter
@@ -22,13 +22,13 @@ public class ISAlxCustomRewardedVideo: ISBaseRewardedVideo {
     // MARK: - ISBaseRewardedVideo
 
     public override func loadAd(with adData: ISAdData, delegate: ISRewardedVideoAdDelegate) {
-        NSLog("%@: loadAd", Self.TAG)
+        print("\(Self.TAG): loadAd")
         self.adDelegate = delegate
         ISAlxCustomAdapter.initSdk(with: adData)
 
         guard let unitId = adData.configuration["unitid"] as? String, !unitId.isEmpty else {
             let msg = "unitid is empty"
-            NSLog("%@: error: %@", Self.TAG, msg)
+            print("\(Self.TAG): error: \(msg)")
             (delegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
                 withErrorType: 2,
                 errorCode: ISAdapterErrors.missingParams.rawValue,
@@ -36,27 +36,26 @@ public class ISAlxCustomRewardedVideo: ISBaseRewardedVideo {
             return
         }
 
-        NSLog("%@: loadAd unitid=%@", Self.TAG, unitId)
+        print("\(Self.TAG): loadAd unitid=\(unitId)")
         let ad = AlxRewardVideoAd()
         ad.delegate = self
         self.rewardedAd = ad
-        
         ad.loadAd(adUnitId: unitId)
     }
 
     public override func isAdAvailable(with adData: ISAdData) -> Bool {
         let ready = rewardedAd?.isReady() ?? false
-        NSLog("%@: isAdAvailable = %@", Self.TAG, ready ? "YES" : "NO")
+        print("\(Self.TAG): isAdAvailable = \(ready ? "YES" : "NO")")
         return ready
     }
 
     public override func showAd(with viewController: UIViewController, adData: ISAdData, delegate: ISRewardedVideoAdDelegate) {
-        NSLog("%@: showAd", Self.TAG)
+        print("\(Self.TAG): showAd")
         self.adDelegate = delegate
 
         guard isAdAvailable(with: adData) else {
             let msg = "ad is not ready"
-            NSLog("%@: error: %@", Self.TAG, msg)
+            print("\(Self.TAG): error: \(msg)")
             (delegate as? ISAlxAdapterFailureReporter)?.adDidFailToShow(withErrorCode: 1000, errorMessage: msg)
             return
         }
@@ -72,12 +71,12 @@ public class ISAlxCustomRewardedVideo: ISBaseRewardedVideo {
 extension ISAlxCustomRewardedVideo: AlxRewardVideoAdDelegate {
 
     public func rewardVideoAdLoad(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdLoad", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdLoad")
         adDelegate?.adDidLoad()
     }
 
     public func rewardVideoAdFailToLoad(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdFailToLoad: %@", Self.TAG, error.localizedDescription)
+        print("\(Self.TAG): rewardVideoAdFailToLoad: \(error.localizedDescription)")
         (adDelegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
             withErrorType: 2,
             errorCode: (error as NSError).code,
@@ -85,39 +84,39 @@ extension ISAlxCustomRewardedVideo: AlxRewardVideoAdDelegate {
     }
 
     public func rewardVideoAdImpression(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdImpression", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdImpression")
         adDelegate?.adDidOpen()
         adDelegate?.adDidBecomeVisible()
     }
 
     public func rewardVideoAdClick(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClick", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdClick")
         adDelegate?.adDidClick()
     }
 
     public func rewardVideoAdClose(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdClose", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdClose")
         adDelegate?.adDidClose()
         rewardedAd = nil
     }
 
     public func rewardVideoAdPlayStart(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayStart", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdPlayStart")
         adDelegate?.adDidStart()
     }
 
     public func rewardVideoAdPlayEnd(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdPlayEnd", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdPlayEnd")
         adDelegate?.adDidEnd()
     }
 
     public func rewardVideoAdReward(_ ad: AlxRewardVideoAd) {
-        NSLog("%@: rewardVideoAdReward", Self.TAG)
+        print("\(Self.TAG): rewardVideoAdReward")
         adDelegate?.adRewarded()
     }
 
     public func rewardVideoAdPlayFail(_ ad: AlxRewardVideoAd, didFailWithError error: Error) {
-        NSLog("%@: rewardVideoAdPlayFail: %@", Self.TAG, error.localizedDescription)
+        print("\(Self.TAG): rewardVideoAdPlayFail: \(error.localizedDescription)")
         (adDelegate as? ISAlxAdapterFailureReporter)?.adDidFailToShow(
             withErrorCode: 1000,
             errorMessage: error.localizedDescription)

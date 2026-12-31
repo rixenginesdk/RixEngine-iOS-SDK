@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomAdapter.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  LevelPlay (Unity IronSource) 自定义网络基础适配器
 //  LevelPlay (Unity IronSource) Custom Network Base Adapter
@@ -30,10 +30,10 @@ public class ISAlxCustomAdapter: ISBaseNetworkAdapter {
     /// Called by LevelPlay during the initialization process (may be called multiple times).
     /// adData.configuration contains app-level parameters configured on the LevelPlay platform: appid / sid / token
     public override func `init`(_ adData: ISAdData, delegate: ISNetworkInitializationDelegate) {
-        NSLog("%@: init", ISAlxCustomAdapter.TAG)
-        NSLog("%@: alx-sdk-version:%@", ISAlxCustomAdapter.TAG, AlxSdk.getSDKVersion())
-        NSLog("%@: unity-levelplay-sdk-version:%@", ISAlxCustomAdapter.TAG, LevelPlay.sdkVersion())
-        NSLog("%@: unity-levelplay-adapter-version:%@", ISAlxCustomAdapter.TAG, AlxLevelPlayMetaInfo.ADAPTER_VERSION)
+        print("\(ISAlxCustomAdapter.TAG): init")
+        print("\(ISAlxCustomAdapter.TAG): alx-sdk-version:\(AlxSdk.getSDKVersion())")
+        print("\(ISAlxCustomAdapter.TAG): unity-levelplay-sdk-version:\(LevelPlay.sdkVersion())")
+        print("\(ISAlxCustomAdapter.TAG): unity-levelplay-adapter-version:\(AlxLevelPlayMetaInfo.ADAPTER_VERSION)")
 
         let appid = adData.configuration["appid"] as? String
         let sid   = adData.configuration["sid"] as? String
@@ -41,7 +41,7 @@ public class ISAlxCustomAdapter: ISBaseNetworkAdapter {
 
         guard let appid, let sid, let token else {
             let msg = "init failed: appid / sid / token is empty"
-            NSLog("%@: %@", ISAlxCustomAdapter.TAG, msg)
+            print("\(ISAlxCustomAdapter.TAG): \(msg)")
             (delegate as? ISAlxInitFailureReporter)?.onInitDidFail(
                 withErrorCode: ISAdapterErrors.missingParams.rawValue,
                 errorMessage: msg)
@@ -49,7 +49,7 @@ public class ISAlxCustomAdapter: ISBaseNetworkAdapter {
         }
 
         if Self._isInitialized {
-            NSLog("%@: already initialized", ISAlxCustomAdapter.TAG)
+            print("\(ISAlxCustomAdapter.TAG): already initialized")
             delegate.onInitDidSucceed()
             return
         }
@@ -57,10 +57,11 @@ public class ISAlxCustomAdapter: ISBaseNetworkAdapter {
         // AlxAds SDK 必须在主线程初始化
         // AlxAds SDK must be initialized on the main thread
         DispatchQueue.main.async {
-            NSLog("%@: initializeSDK token=%@ sid=%@ appid=%@", Self.TAG, token, sid, appid)
+            ISAlxCustomAdapter.setUnitySDKInfo()
+            print("\(Self.TAG): initializeSDK token=\(token) sid=\(sid) appid=\(appid)")
             AlxSdk.initializeSDK(token: token, sid: sid, appId: appid)
             Self._isInitialized = true
-            NSLog("%@: initializeSDK success", ISAlxCustomAdapter.TAG)
+            print("\(ISAlxCustomAdapter.TAG): initializeSDK success")
             delegate.onInitDidSucceed()
         }
     }
@@ -84,15 +85,26 @@ public class ISAlxCustomAdapter: ISBaseNetworkAdapter {
         guard let appid = adData.configuration["appid"] as? String,
               let sid   = adData.configuration["sid"] as? String,
               let token = adData.configuration["token"] as? String else {
-            NSLog("%@: initSdk failed: missing params", TAG)
+            print("\(TAG): initSdk failed: missing params")
             return
         }
+        
         DispatchQueue.main.async {
+            Self.setUnitySDKInfo()
             AlxSdk.initializeSDK(token: token, sid: sid, appId: appid)
             _isInitialized = true
-            NSLog("%@: initSdk success", TAG)
+            print("\(TAG): initSdk success")
         }
     }
+    
+    private static func setUnitySDKInfo() {
+        var data: [String: String] = [:]
+        data["sdk_name"] = "UnityLevelPlay"
+        data["sdk_version"] = LevelPlay.sdkVersion()
+        data["adapter_version"] = AlxLevelPlayMetaInfo.ADAPTER_VERSION
+        AlxSdk.addExtraParameters(key: "alx_adapter", value: data)
+    }
+    
 }
 
 // MARK: - 失败回调协议 / Failure Reporter Protocol

@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeAdapter.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 
 import Foundation
@@ -12,7 +12,7 @@ public class AlxTopOnNativeAdapter: AlxTopOnBaseAdapter, ATBaseNativeAdapterProt
     
     private static let TAG = "AlxTopOnNativeAdapter"
     
-    @objc public var adStatusBridge: ATNativeAdStatusBridge!
+    @objc public var adStatusBridge: ATNativeAdStatusBridge = ATNativeAdStatusBridge()
     
     private var nativeAdLoader: AlxNativeAdLoader?
     private var nativeAd: AlxNativeAd?
@@ -31,14 +31,15 @@ public class AlxTopOnNativeAdapter: AlxTopOnBaseAdapter, ATBaseNativeAdapterProt
         print("\(AlxTopOnNativeAdapter.TAG): loadAD(with:)")
         print("\(AlxTopOnNativeAdapter.TAG): loadAD: isMainThread=\(Thread.current.isMainThread ? "YES" : "NO")")
         
-        DispatchQueue.main.async {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
             self.nativeDelegate = AlxTopOnNativeDelegate()
             self.nativeDelegate.adStatusBridge = self.adStatusBridge
             self.nativeAd = nil
             let bindBiddingAd = self.beginBiddingRequest(with: argument)
-            self.nativeDelegate.onAdLoaded = { [weak self] ad in
+            self.nativeDelegate.onAdLoaded = { ad in
                 guard bindBiddingAd(ad) else { return false }
-                self?.nativeAd = ad as? AlxNativeAd
+                self.nativeAd = ad as? AlxNativeAd
                 return true
             }
             guard let unitId = AlxTopOnBaseManager.parseUnitID(from: argument.serverContentDic), !unitId.isEmpty else {
@@ -77,21 +78,19 @@ public class AlxTopOnNativeAdapter: AlxTopOnBaseAdapter, ATBaseNativeAdapterProt
     // MARK: - 动态调用辅助方法 / Dynamic Invocation Helper Methods
     
     private func notifyNativeAdLoaded(objects: [AlxTopOnNativeObject], adExtra: [AnyHashable: Any]) {
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnNativeAdLoadedArray:adExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: objects, with: adExtra)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnNativeAdLoadedArray:adExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: objects, with: adExtra)
         }
     }
     
     private func notifyLoadFailed(error: Error) {
-        if let bridge = self.adStatusBridge {
-            let emptyDict: [AnyHashable: Any] = [:]
-            let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: error, with: emptyDict)
-            }
+        let bridge = self.adStatusBridge
+        let emptyDict: [AnyHashable: Any] = [:]
+        let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: error, with: emptyDict)
         }
     }
 }

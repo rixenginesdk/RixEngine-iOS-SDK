@@ -1,6 +1,6 @@
 //
 //  AlxMaxMediationAdapter.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <AppLovinSDK/AppLovinSDK.h>

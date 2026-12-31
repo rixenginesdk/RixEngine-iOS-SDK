@@ -1,6 +1,6 @@
 //
 //  AlxTopOnInterstitialEvent.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnInterstitialEvent.h"

@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomInterstitial.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 //  LevelPlay Interstitial 广告适配器
 //

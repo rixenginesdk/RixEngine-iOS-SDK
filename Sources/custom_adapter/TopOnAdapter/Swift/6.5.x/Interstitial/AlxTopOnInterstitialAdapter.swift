@@ -20,7 +20,7 @@ public class AlxTopOnInterstitialAdapter: AlxTopOnBaseAdapter, ATBaseInterstitia
     
     // MARK: - ATBaseInterstitialAdapterProtocol
     
-    @objc public var adStatusBridge: ATInterstitialAdStatusBridge!
+    @objc public var adStatusBridge: ATInterstitialAdStatusBridge = ATInterstitialAdStatusBridge()
     
     // MARK: - 广告加载 / Ad Load
     
@@ -59,21 +59,19 @@ public class AlxTopOnInterstitialAdapter: AlxTopOnBaseAdapter, ATBaseInterstitia
     // MARK: - 动态调用辅助方法 / Dynamic Invocation Helper Methods
     
     private func notifyInterstitialLoaded(adExtra: [AnyHashable: Any]) {
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnInterstitialAdLoadedExtra:")
-            if bridge.responds(to: selector) {
-                bridge.perform(selector, with: adExtra)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnInterstitialAdLoadedExtra:")
+        if bridge.responds(to: selector) {
+            bridge.perform(selector, with: adExtra)
         }
     }
     
     private func notifyLoadFailed(error: Error) {
-        if let bridge = self.adStatusBridge {
-            let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
-            if bridge.responds(to: selector) {
-                let emptyDict: [AnyHashable: Any] = [:]
-                bridge.perform(selector, with: error, with: emptyDict)
-            }
+        let bridge = self.adStatusBridge
+        let selector = NSSelectorFromString("atOnAdLoadFailed:adExtra:")
+        if bridge.responds(to: selector) {
+            let emptyDict: [AnyHashable: Any] = [:]
+            bridge.perform(selector, with: error, with: emptyDict)
         }
     }
     

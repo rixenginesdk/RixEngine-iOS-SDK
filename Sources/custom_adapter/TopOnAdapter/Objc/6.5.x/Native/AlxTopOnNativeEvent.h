@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeEvent.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <AnyThinkSDK/AnyThinkSDK.h>

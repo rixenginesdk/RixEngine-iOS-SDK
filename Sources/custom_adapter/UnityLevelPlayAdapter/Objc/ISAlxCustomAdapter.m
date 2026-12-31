@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 //  LevelPlay (Unity IronSource) 自定义网络基础适配器
 //  LevelPlay (Unity IronSource) Custom Network Base Adapter
@@ -11,7 +11,7 @@
 #import "AlxLevelPlayMetaInfo.h"
 #import <AlxAds/AlxAds-Swift.h>
 
-static NSString *const TAG = @"ISAlxCustomAdapter";
+static NSString *const TAG = @"AlxUnityLevelPlayBaseCustomAdapter";
 
 @implementation ISAlxCustomAdapter
 
@@ -34,6 +34,9 @@ static BOOL _isInitialized = NO;
 /// adData.configuration contains app-level parameters configured on the LevelPlay platform: appid / sid / token
 - (void)init:(ISAdData *)adData delegate:(id<ISNetworkInitializationDelegate>)delegate {
     NSLog(@"%@: init", TAG);
+    NSLog(@"%@: alx-sdk-version:%@", TAG, [AlxSdk getSDKVersion]);
+    NSLog(@"%@: unity-levelplay-sdk-version:%@", TAG, [LevelPlay sdkVersion]);
+    NSLog(@"%@: unity-levelplay-adapter-version:%@", TAG, AlxLevelPlayMetaInfo.ADAPTER_VERSION);
 
     NSString *appid = adData.configuration[@"appid"];
     NSString *sid   = adData.configuration[@"sid"];
@@ -56,6 +59,7 @@ static BOOL _isInitialized = NO;
     // 主线程初始化 AlxAds SDK
     // Initialize AlxAds SDK on the main thread
     dispatch_async(dispatch_get_main_queue(), ^{
+        [ISAlxCustomAdapter setUnitySDKInfo];
         NSLog(@"%@: initializeSDK token=%@ sid=%@ appid=%@", TAG, token, sid, appid);
         [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
         _isInitialized = YES;
@@ -84,14 +88,24 @@ static BOOL _isInitialized = NO;
     NSString *sid   = adData.configuration[@"sid"];
     NSString *token = adData.configuration[@"token"];
     if (!appid || !sid || !token) {
-        NSLog(@"%@: initSdkWithAdData failed: missing params", TAG);
+        NSLog(@"%@: initSdk failed: missing params", TAG);
         return;
     }
     dispatch_async(dispatch_get_main_queue(), ^{
+        [self setUnitySDKInfo];
         [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
         _isInitialized = YES;
-        NSLog(@"%@: initSdkWithAdData success", TAG);
+        NSLog(@"%@: initSdk success", TAG);
     });
+}
+
++ (void)setUnitySDKInfo {
+    NSDictionary *data = @{
+        @"sdk_name": @"UnityLevelPlay",
+        @"sdk_version": [LevelPlay sdkVersion] ?: @"",
+        @"adapter_version": AlxLevelPlayMetaInfo.ADAPTER_VERSION
+    };
+    [AlxSdk addExtraParametersWithKey:@"alx_adapter" value:data];
 }
 
 @end

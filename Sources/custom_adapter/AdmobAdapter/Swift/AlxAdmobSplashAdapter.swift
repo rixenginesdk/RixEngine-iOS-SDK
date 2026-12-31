@@ -1,6 +1,6 @@
 //
 //  AlxAdmobSplashAdapter.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 
 import Foundation
@@ -19,10 +19,10 @@ public class AlxAdmobSplashAdapter: AlxAdmobBaseAdapter, MediationAppOpenAd {
     private var completionHandler: GADMediationAppOpenLoadCompletionHandler? = nil
     
     public func loadAppOpenAd(for adConfiguration: MediationAppOpenAdConfiguration, completionHandler: @escaping GADMediationAppOpenLoadCompletionHandler) {
-        NSLog("%@: loadAppOpenAd", AlxAdmobSplashAdapter.TAG)
+        print("\(AlxAdmobSplashAdapter.TAG): loadAppOpenAd")
         guard let params = AlxAdmobBaseAdapter.parseAdparameter(for: adConfiguration.credentials) else {
             let errorStr = "The parameter field is not found in the adConfiguration object"
-            NSLog("%@: config params is empty", AlxAdmobSplashAdapter.TAG)
+            print("\(AlxAdmobSplashAdapter.TAG): config params is empty")
             self.delegate = completionHandler(nil, self.error(code: -100, msg: errorStr))
             return
         }
@@ -33,12 +33,12 @@ public class AlxAdmobSplashAdapter: AlxAdmobBaseAdapter, MediationAppOpenAd {
         
         guard let adId = params["unitid"] as? String, !adId.isEmpty else {
             let errorStr = "unitid is empty in the parameter configuration"
-            NSLog("%@: error: %@", AlxAdmobSplashAdapter.TAG, errorStr)
+            print("\(AlxAdmobSplashAdapter.TAG): error: \(errorStr)")
             self.delegate = completionHandler(nil, self.error(code: -100, msg: errorStr))
             return
         }
         
-        NSLog("%@: loadAppOpenAd unitid=%@", AlxAdmobSplashAdapter.TAG, adId)
+        print("\(AlxAdmobSplashAdapter.TAG): loadAppOpenAd unitid=\(adId)")
         self.completionHandler = completionHandler
         
         // autoCloseOnFinish 配置（默认 false）
@@ -57,20 +57,18 @@ public class AlxAdmobSplashAdapter: AlxAdmobBaseAdapter, MediationAppOpenAd {
         self.splashAd?.delegate = self
         self.splashAd?.autoCloseOnFinish = autoClose
         
-        
         self.splashAd?.loadAd(adUnitId: adId)
     }
     
     public func present(from viewController: UIViewController) {
-        NSLog("%@: present", AlxAdmobSplashAdapter.TAG)
-        DispatchQueue.main.async {
-            if let splashAd = self.splashAd, splashAd.isReady() {
-                splashAd.showAd(present: viewController)
-            } else {
-                let errorStr = "Splash ad is not ready to present"
-                NSLog("%@: error: %@", AlxAdmobSplashAdapter.TAG, errorStr)
-                self.delegate?.didFailToPresentWithError(self.error(code: -101, msg: errorStr))
-            }
+        print("\(AlxAdmobSplashAdapter.TAG): present")
+        
+        if let splashAd = self.splashAd, splashAd.isReady() {
+            splashAd.showAd(present: viewController)
+        } else {
+            let errorStr = "Splash ad is not ready to present"
+            print("\(AlxAdmobSplashAdapter.TAG): error: \(errorStr)")
+            self.delegate?.didFailToPresentWithError(self.error(code: -101, msg: errorStr))
         }
     }
 }
@@ -79,41 +77,41 @@ public class AlxAdmobSplashAdapter: AlxAdmobBaseAdapter, MediationAppOpenAd {
 extension AlxAdmobSplashAdapter: AlxSplashAdDelegate {
     
     public func splashAdDidLoad(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidLoad", AlxAdmobSplashAdapter.TAG)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdDidLoad")
         if let handler = self.completionHandler {
             self.delegate = handler(self, nil)
         }
     }
     
     public func splashAdDidFailToLoad(_ ad: AlxSplashAd, didFailWithError error: Error) {
-        NSLog("%@: splashAdDidFailToLoad: %@", AlxAdmobSplashAdapter.TAG, error.localizedDescription)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdDidFailToLoad: \(error.localizedDescription)")
         if let handler = self.completionHandler {
             self.delegate = handler(nil, error)
         }
     }
     
     public func splashAdDidShow(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidShow", AlxAdmobSplashAdapter.TAG)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdDidShow")
         self.delegate?.willPresentFullScreenView()
         self.delegate?.reportImpression()
     }
     
     public func splashAdDidClick(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidClick", AlxAdmobSplashAdapter.TAG)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdDidClick")
         self.delegate?.reportClick()
     }
     
     public func splashAdDidClose(_ ad: AlxSplashAd) {
-        NSLog("%@: splashAdDidClose", AlxAdmobSplashAdapter.TAG)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdDidClose")
         self.delegate?.didDismissFullScreenView()
     }
     
     public func splashAdRenderDidFail(_ ad: AlxSplashAd, didFailWithError error: Error) {
-        NSLog("%@: splashAdRenderDidFail: %@", AlxAdmobSplashAdapter.TAG, error.localizedDescription)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdRenderDidFail: \(error.localizedDescription)")
         self.delegate?.didFailToPresentWithError(error)
     }
     
     public func splashAdCountdown(_ ad: AlxSplashAd, countdown: Int) {
-        NSLog("%@: splashAdCountdown: %ld", AlxAdmobSplashAdapter.TAG, countdown)
+        print("\(AlxAdmobSplashAdapter.TAG): splashAdCountdown: \(countdown)")
     }
 }

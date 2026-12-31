@@ -1,6 +1,6 @@
 //
 //  AlxTopOnNativeEvent.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxTopOnNativeEvent.h"
@@ -40,7 +40,7 @@ static NSString *const TAG = @"AlxTopOnNativeEvent";
     assetDic[kATNativeADAssetsCTATextKey] = nativeAd.callToAction ?: @"";
     assetDic[kATNativeADAssetsAdvertiserKey] = nativeAd.adSource ?: @"";
     assetDic[kATNativeADAssetsLogoImageKey] = nativeAd.adLogo ?: @"";
-    assetDic[kATNativeADAssetsContainsVideoFlag] = @(nativeAd.createType == ATNativeADSourceTypeVideo);
+    assetDic[kATNativeADAssetsContainsVideoFlag] = @(nativeAd.createType == AlxNativeAd.Create_Type_Video);
     
     if (nativeAd.images.count == 1) {
         AlxNativeAdImage *mainImage = nativeAd.images.firstObject;

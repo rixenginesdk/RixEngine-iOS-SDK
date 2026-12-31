@@ -1,13 +1,13 @@
 //
 //  AlxMaxMediationAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxMaxMediationAdapter.h"
 #import <AlxAds/AlxAds.h>
 
 static NSString *const TAG = @"AlxMaxMediationAdapter";
-static NSString *const ADAPTER_VERSION = @"2.2.0";
+static NSString *const ADAPTER_VERSION = @"2.4.0";
 
 #pragma mark - MaxAlxNativeAd
 
@@ -144,10 +144,12 @@ static BOOL isInitialized = NO;
 - (void)showRewardedAdForParameters:(id<MAAdapterResponseParameters>)parameters andNotify:(id<MARewardedAdapterDelegate>)delegate {
     NSLog(@"%@: showRewardedAd", TAG);
     UIViewController *viewController = parameters.presentingViewController ?: [ALUtils topViewControllerFromKeyWindow];
-    
+    __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.rewardedAd && [self.rewardedAd isReady]) {
-            [self.rewardedAd showAdWithPresent:viewController];
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        if (strongSelf.rewardedAd && [strongSelf.rewardedAd isReady]) {
+            [strongSelf.rewardedAd showAdWithPresent:viewController];
         } else {
             NSLog(@"%@: show reward is empty", TAG);
         }
@@ -173,10 +175,12 @@ static BOOL isInitialized = NO;
 - (void)showInterstitialAdForParameters:(id<MAAdapterResponseParameters>)parameters andNotify:(id<MAInterstitialAdapterDelegate>)delegate {
     NSLog(@"%@: showInterstitialAd", TAG);
     UIViewController *viewController = parameters.presentingViewController ?: [ALUtils topViewControllerFromKeyWindow];
-    
+    __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.interstitialAd && [self.interstitialAd isReady]) {
-            [self.interstitialAd showAdWithPresent:viewController];
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        if (strongSelf.interstitialAd && [strongSelf.interstitialAd isReady]) {
+            [strongSelf.interstitialAd showAdWithPresent:viewController];
         } else {
             NSLog(@"%@: show interstitial is empty", TAG);
         }
@@ -231,14 +235,16 @@ static BOOL isInitialized = NO;
     NSLog(@"%@: showAppOpenAd", TAG);
     self.appOpenAdDelegate = delegate;
     UIViewController *viewController = parameters.presentingViewController ?: [ALUtils topViewControllerFromKeyWindow];
-    
+    __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.appOpenAd && [self.appOpenAd isReady]) {
-            [self.appOpenAd showAdWithPresent:viewController];
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        if (strongSelf.appOpenAd && [strongSelf.appOpenAd isReady]) {
+            [strongSelf.appOpenAd showAdWithPresent:viewController];
         } else {
             NSLog(@"%@: show app open is empty or not ready", TAG);
             MAAdapterError *error = MAAdapterError.adNotReady;
-            [self.appOpenAdDelegate didFailToDisplayAppOpenAdWithError:error];
+            [strongSelf.appOpenAdDelegate didFailToDisplayAppOpenAdWithError:error];
         }
     });
 }
@@ -260,6 +266,7 @@ static BOOL isInitialized = NO;
     self.nativeAd = nil;
     self.nativeParameters = nil;
     
+    [self.appOpenAd destroy];
     self.appOpenAd = nil;
     self.appOpenAdDelegate = nil;
     
@@ -300,10 +307,17 @@ static BOOL isInitialized = NO;
         return NO;
     }
     
-    NSLog(@"%@: token=%@; appid=%@; sid=%@", TAG, token, appid, sid);
+    NSLog(@"%@: token = %@; appid = %@; sid = %@", TAG, token, appid, sid);
+    // 设置 Max 额外参数 / Set extra params from Max settings
+    NSDictionary *settings = ALSdk.shared.settings.extraParameters;
+    for (NSString *key in settings) {
+        id value = settings[key];
+        NSLog(@"%@: max extra parameters: key = %@,value = %@", TAG, key, value);
+        [AlxSdk addExtraParametersWithKey:key value:value];
+    }
+    [self sdkInfo];
     [AlxSdk initializeSDKWithToken:token sid:sid appId:appid];
     isInitialized = YES;
-    [self sdkInfo];
     
     if (debug.length > 0) {
         if ([debug.lowercaseString isEqualToString:@"true"]) {
@@ -311,14 +325,6 @@ static BOOL isInitialized = NO;
         } else if ([debug.lowercaseString isEqualToString:@"false"]) {
             [AlxSdk setDebug:NO];
         }
-    }
-    
-    // 设置 Max 额外参数 / Set extra params from Max settings
-    NSDictionary *settings = ALSdk.shared.settings.extraParameters;
-    for (NSString *key in settings) {
-        id value = settings[key];
-        NSLog(@"%@: max extra parameters: key= %@,value=%@", TAG, key, value);
-        [AlxSdk addExtraParametersWithKey:key value:value];
     }
     
     // 用户隐私合规 - GDPR 同意处理 / User Privacy - GDPR Consent Handling

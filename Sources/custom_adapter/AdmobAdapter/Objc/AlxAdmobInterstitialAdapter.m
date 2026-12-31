@@ -1,6 +1,6 @@
 //
 //  AlxAdmobInterstitialAdapter.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxAdmobInterstitialAdapter.h"
@@ -56,11 +56,9 @@ static NSString *const TAG = @"AlxAdmobInterstitialAdapter";
 
 - (void)presentFromViewController:(UIViewController *)viewController {
     NSLog(@"%@: present", TAG);
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.interstitialAd && [self.interstitialAd isReady]) {
-            [self.interstitialAd showAdWithPresent:viewController];
-        }
-    });
+    if (self.interstitialAd && [self.interstitialAd isReady]) {
+        [self.interstitialAd showAdWithPresent:viewController];
+    }
 }
 
 #pragma mark - AlxInterstitialAdDelegate

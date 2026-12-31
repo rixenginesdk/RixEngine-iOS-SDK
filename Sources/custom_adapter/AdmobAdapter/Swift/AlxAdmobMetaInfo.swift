@@ -6,6 +6,6 @@ import Foundation
 
 @objc class AlxAdmobMetaInfo: NSObject {
     
-    public static let ADAPTER_VERSION = "2.2.0"
+    public static let ADAPTER_VERSION = "2.4.0"
     
 }

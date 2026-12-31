@@ -1,10 +1,10 @@
 //
 //  AlxTopOnSplashDelegate.h
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import <Foundation/Foundation.h>
-#import "AlxToponAdapterCommonHeader.h"
+#import "AlxTopOnAdapterCommonHeader.h"
 #import <AlxAds/AlxAds-Swift.h>
 
 NS_ASSUME_NONNULL_BEGIN

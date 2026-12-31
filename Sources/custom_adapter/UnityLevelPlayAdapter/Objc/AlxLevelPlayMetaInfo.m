@@ -1,6 +1,6 @@
 //
 //  AlxLevelPlayMetaInfo.m
-//  AlxAds
+//  AlxAdsOCDemo
 //
 
 #import "AlxLevelPlayMetaInfo.h"
@@ -8,11 +8,11 @@
 @implementation AlxLevelPlayMetaInfo
 
 + (NSString *)ADAPTER_VERSION {
-    return @"2.2.0";
+    return @"2.4.0";
 }
 
 + (NSString *)NETWORK_NAME {
-    return @"RixEngine";
+    return @"RixAds";
 }
 
 @end

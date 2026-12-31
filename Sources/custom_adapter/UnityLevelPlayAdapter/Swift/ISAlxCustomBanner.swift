@@ -1,6 +1,6 @@
 //
 //  ISAlxCustomBanner.swift
-//  AlxAds
+//  AlxAdsDemo
 //
 //  LevelPlay Banner 广告适配器
 //  文档参考: https://docs.unity.com/zh-cn/grow/levelplay/sdk/ios/build-custom-adapter
@@ -28,14 +28,14 @@ public class ISAlxCustomBanner: ISBaseBanner {
                                 viewController: UIViewController,
                                 size: ISBannerSize,
                                 delegate: ISBannerAdDelegate) {
-        NSLog("%@: loadAd", Self.TAG)
+        print("\(Self.TAG): loadAd")
         self.adDelegate = delegate
 
         ISAlxCustomAdapter.initSdk(with: adData)
 
         guard let unitId = adData.configuration["unitid"] as? String, !unitId.isEmpty else {
             let msg = "unitid is empty"
-            NSLog("%@: error: %@", Self.TAG, msg)
+            print("\(Self.TAG): error: \(msg)")
             (delegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
                 withErrorType: 2,
                 errorCode: ISAdapterErrors.missingParams.rawValue,
@@ -43,7 +43,7 @@ public class ISAlxCustomBanner: ISBaseBanner {
             return
         }
 
-        NSLog("%@: loadAd unitid=%@", Self.TAG, unitId)
+        print("\(Self.TAG): loadAd unitid=\(unitId)")
 
         let adSize = bannerSize(from: size)
         DispatchQueue.main.async { [weak self] in
@@ -53,14 +53,13 @@ public class ISAlxCustomBanner: ISBaseBanner {
             banner.refreshInterval = 0
             banner.rootViewController = viewController
             self.bannerAdView = banner
-            
             banner.loadAd(adUnitId: unitId)
         }
     }
 
     /// LevelPlay 销毁 Banner
     public override func destroyAd(with adData: ISAdData) {
-        NSLog("%@: destroyAd", Self.TAG)
+        print("\(Self.TAG): destroyAd")
         DispatchQueue.main.async { [weak self] in
             self?.bannerAdView?.destroy()
             self?.bannerAdView = nil
@@ -91,12 +90,12 @@ public class ISAlxCustomBanner: ISBaseBanner {
 extension ISAlxCustomBanner: AlxBannerViewAdDelegate {
 
     public func bannerViewAdLoad(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdLoad", ISAlxCustomBanner.TAG)
+        print("\(ISAlxCustomBanner.TAG): bannerViewAdLoad")
         adDelegate?.adDidLoad(with: bannerView)
     }
 
     public func bannerViewAdFailToLoad(_ bannerView: AlxBannerAdView, didFailWithError error: Error) {
-        NSLog("%@: bannerViewAdFailToLoad: %@", ISAlxCustomBanner.TAG, error.localizedDescription)
+        print("\(ISAlxCustomBanner.TAG): bannerViewAdFailToLoad: \(error.localizedDescription)")
         let nsError = error as NSError
         (adDelegate as? ISAlxAdapterFailureReporter)?.adDidFailToLoad(
             withErrorType: 2,
@@ -105,17 +104,17 @@ extension ISAlxCustomBanner: AlxBannerViewAdDelegate {
     }
 
     public func bannerViewAdImpression(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdImpression", ISAlxCustomBanner.TAG)
+        print("\(ISAlxCustomBanner.TAG): bannerViewAdImpression")
         adDelegate?.adDidOpen()
     }
 
     public func bannerViewAdClick(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClick", ISAlxCustomBanner.TAG)
+        print("\(ISAlxCustomBanner.TAG): bannerViewAdClick")
         adDelegate?.adDidClick()
     }
 
     public func bannerViewAdClose(_ bannerView: AlxBannerAdView) {
-        NSLog("%@: bannerViewAdClose", ISAlxCustomBanner.TAG)
+        print("\(ISAlxCustomBanner.TAG): bannerViewAdClose")
         adDelegate?.adDidDismissScreen()
     }
 }

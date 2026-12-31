@@ -1,6 +1,6 @@
 //
 //  AlxTopOnAdapters-Bridging.h
-//  AlxAds
+//  AlxAdsDemo
 //
 //  Swift 适配器的 OC 桥接头文件
 //
